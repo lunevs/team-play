@@ -29,9 +29,10 @@ for(const {id,entry,cover,banner} of games){
   }
   mkdirSync(folder,{recursive:true})
   const assets=id==='business'?[cover,'city.svg','moves.svg','exchange.css']:[cover]
+  if(id==='island')assets.push('island.css','chart.svg')
   if(banner)assets.push(banner)
   for(const asset of assets)copyFileSync(source+'/assets/'+asset,folder+'/'+asset)
-  if(id==='business'){
+  if(id==='business'||id==='island'){
     for(const subset of ['latin','cyrillic']){
       const file='nunito-'+subset+'-wght-normal.woff2'
       copyFileSync(new URL(import.meta.resolve('@fontsource-variable/nunito/files/'+file)),folder+'/'+file)

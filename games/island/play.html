@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@title@@</title>
+<link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="island.css">
+<body>
+<div id="storage-error" role="alert" hidden></div>
+<main>
+  <header>
+    <h1>@@title@@</h1>
+    <nav>
+      <button onclick="location.assign('/')">← @@mainMenu@@</button>
+      <button onclick="rules()">@@rules@@</button>
+      <button id="setup-open">@@partySetup@@</button>
+      <button id="screen-mode" hidden></button>
+    </nav>
+  </header>
+  <section class="status">
+    <h2 id="day"></h2>
+    <p id="tip"></p>
+  </section>
+  <section class="board">
+    <div id="captain" aria-live="polite"></div>
+    <div id="map"></div>
+    <div id="crews"></div>
+  </section>
+  <footer>
+    <button id="undo" onclick="undo()">↶ @@undo@@</button>
+    <button onclick="log()">@@log@@</button>
+    <button id="go" onclick="depart()">@@sail@@ →</button>
+  </footer>
+</main>
+<div id="dice-stage" role="status" hidden></div>
+<dialog id="popup">
+  <header><h2 id="caption"></h2><button onclick="el('popup').close()">@@close@@ ×</button></header>
+  <div id="content"></div>
+</dialog>
+<dialog id="party-setup" aria-labelledby="setup-title"></dialog>
+<script src="rules.js"></script>
+<script src="language.js"></script>
+<script>
+const el=id=>document.getElementById(id)
+const {routes}=gameModule.view
+const sites=['@@port@@','@@bay@@','@@reef@@','@@lagoon@@','@@lighthouse@@','@@cave@@','@@cliff@@']
+const coords=[[50,55],[50,30],[26,67],[74,67],[50,9],[10,88],[90,88]]
+const design=i=>party.design(match.data,i)
+const escapeName=name=>name.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('@','&#64;')
+const name=t=>t.customName?escapeName(t.name):t.name
+let match,save,selected=0
+
+function popup(title,content){
+  el('caption').innerHTML=localize(title)
+  el('content').innerHTML=localize(content)
+  el('popup').showModal()
+}
+function rules(){
+  popup('@@rules@@','<p>@@routes@@</p><p>@@clashes@@</p><p>@@prizes@@</p>')
+}
+function outcome(t){
+  if(t.delivered)return '@@delivered@@ '+t.delivered
+  if(t.gain)return '+'+t.gain
+  return t.site?'0':'—'
+}
+function log(){
+  const {journal,session}=match.data
+  const rows=journal.map((entry,n)=>{
+    const after=journal[n+1]?.before??session.position
+    return `<h3>@@day@@ ${n+1}</h3>`+after.teams.map(t=>
+      `<p>${name(t)} · ${sites[entry.before.teams[t.id].site]} → ${sites[t.site]} · ${t.roll?'⚄ '+t.roll+' · ':''}${outcome(t)} · @@bank@@ ${t.bank}</p>`
+    ).join('')
+  })
+  popup('@@log@@',rows.reverse().join('')||'@@closeLog@@')
+}
+function undo(){
+  if(match.undo()){
+    selected=-1
+    render()
+  }
+}
+function select(i){
+  selected=i
+  render()
+  if(innerWidth<800)el('captain').scrollIntoView({block:'nearest'})
+}
+function choose(site){
+  const {teams}=match.data.session.position
+  const crew=teams[selected]
+  if(!crew||!routes[crew.site].includes(site)||match.phase()==='finished')return
+  crew.choice=String(site)
+  selected=teams.findIndex(t=>!t.choice)
+  render()
+}
+function depart(){
+  if(match.phase()!=='ready')return
+  const {teams,chests}=match.data.session.position
+  const groups=sites.map((_,site)=>teams.filter(t=>Number(t.choice)===site))
+  const contested=groups.map((group,site)=>({group,site})).filter(({group,site})=>group.length>1&&chests[site].value)
+  if(!contested.length)return resolve([])
+  const fields=contested.map(({group,site})=>`
+    <fieldset>
+      <legend>${sites[site]} · ${chests[site].value} <span class="coin" aria-hidden="true"></span></legend>
+      <p>${group.map(name).join(' · ')}</p>
+      <label><input type="radio" name="site${site}" value="split" checked> @@split@@ · ${chests[site].value/group.length} <span class="coin" aria-hidden="true"></span></label>
+      <label><input type="radio" name="site${site}" value="duel"> @@duel@@</label>
+    </fieldset>`).join('')
+  popup('@@dispute@@',`<form id="disputes"><p>@@clashes@@</p>${fields}<button class="primary">@@end@@ →</button></form>`)
+  el('disputes').onsubmit=event=>{
+    event.preventDefault()
+    const decisions=new FormData(event.target)
+    el('popup').close()
+    resolve(contested.filter(({site})=>decisions.get('site'+site)==='duel').map(({site})=>site))
+  }
+}
+function resolve(duels){
+  const commands=gameModule.commands(match.data.session.position)
+  for(const command of commands){
+    if(duels.includes(Number(command.action)))command.action+='/duel'
+  }
+  const {teams}=match.commit(commands).position
+  selected=0
+  render()
+  if(!match.data.preferences.muted && window.AudioContext){
+    const ctx=new AudioContext()
+    const note=ctx.createOscillator(),amp=ctx.createGain()
+    note.connect(amp).connect(ctx.destination)
+    note.frequency.value=660
+    amp.gain.value=.08
+    amp.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.3)
+    note.onended=()=>ctx.close()
+    note.start()
+    note.stop(ctx.currentTime+.3)
+  }
+  if(teams.some(t=>t.roll)){
+    const rolls=teams.map(t=>({...t,outcome:outcome(t)+' <span class="coin" aria-hidden="true"></span>'}))
+    showDice(rolls,design,i=>name(teams[i]),()=>{})
+  }
+}
+
+function map(teams,chests,active){
+  const lines=routes.flatMap((links,from)=>links.filter(to=>to>from).map(to=>{
+    const [x1,y1]=coords[from],[x2,y2]=coords[to]
+    const live=active&&(from===active.site||to===active.site)
+    return `<line class="${live?'live':''}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`
+  }))
+  const points=sites.map((title,site)=>{
+    const [x,y]=coords[site]
+    const chest=chests[site]
+    const allowed=active&&routes[active.site].includes(site)
+    const occupants=teams.filter(t=>t.site===site)
+    const flags=occupants.map(t=>`<span style="--flag:${design(t.id).light}" title="${name(t).replaceAll('"','&quot;')}">${design(t.id).badge}</span>`).join('')
+    const amount=site===0?'⚓':chest.wait?'↻ '+chest.wait:chest.value+' <span class="coin" aria-hidden="true"></span>'
+    return `<button data-site="${site}" class="site ${site===0?'port':site>3?'far':''}" style="left:${x}%;top:${y}%"
+      onclick="choose(${site})" ${allowed?'':'disabled'}>
+      <b>${title}</b><small>${amount}</small><span class="flags">${flags}</span>
+    </button>`
+  })
+  return `<svg class="paths" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">${lines.join('')}</svg>`+points.join('')
+}
+function render(){
+  if(!match)return
+  const {session}=match.data
+  const {day,teams,chests}=session.position
+  const {finished,winners}=gameModule.results(session)
+  const rounds=session.settings.rounds
+  const active=finished?null:teams[selected]
+  const winning=teams.filter(t=>winners.includes(t.id)).map(name).join(' · ')
+  el('day').innerHTML=localize(finished?(winners.length>1?'@@tie@@':'@@winner@@')+' · '+winning:'@@day@@ '+(day+1)+' / '+rounds)
+  el('tip').textContent=localize(finished?'@@finish@@':day===rounds-1?'@@last@@':day===rounds-2?'@@returnSoon@@':'@@tip@@')
+  el('captain').innerHTML=active?localize(name(active)+' · @@choose@@'):''
+  el('map').innerHTML=localize(map(teams,chests,active))
+  el('crews').innerHTML=localize(teams.map((t,i)=>{
+    const badge=design(i)
+    const next=t.choice?sites[Number(t.choice)]:'@@choose@@'
+    const result=day?'<span class="result">'+(t.roll?'⚄ '+t.roll+' · ':'')+outcome(t)+'</span>':''
+    return `<article style="--flag:${badge.light};--deep:${badge.dark}" class="${active===t?'active':''}">
+      <div class="crew"><strong><span>${badge.badge}</span> ${name(t)}</strong>${result}</div>
+      <div class="stats"><span>@@bank@@ <b>${t.bank}</b></span><span>@@cargo@@ <b>${t.cargo}</b></span></div>
+      <div class="route"><span>${sites[t.site]}</span>
+        ${finished?'':`<button aria-pressed="${active===t}" onclick="select(${i})">→ ${next}</button>`}
+      </div>
+    </article>`
+  }).join(''))
+  el('undo').disabled=!day
+  el('go').hidden=finished
+  el('go').disabled=match.phase()!=='ready'
+  save(match.data)
+}
+mountMatch(gameModule,()=>undefined,(restored,write,fresh)=>{
+  match=restored
+  save=write
+  selected=match.data.session.position.teams.findIndex(t=>!t.choice)
+  render()
+  party.install(()=>match.data,(...args)=>{
+    match=party.configure(match,...args)
+    selected=0
+    render()
+  },fresh)
+})
+</script>
+</body>
+</html>

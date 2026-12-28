@@ -1,0 +1,7 @@
+{
+  "title": "Isla del tesoro",
+  "category": "Estrategia",
+  "description": "Navega en busca de oro. Negocia el reparto del botín o desafía a tus rivales a un duelo.",
+  "instructions": "En cada turno elige una ruta para cada equipo. Si varios barcos van al mismo tesoro, acordad cómo repartirlo o lanzad los dados.",
+  "goal": "Gana el equipo que entregue más oro en el puerto antes del final."
+}

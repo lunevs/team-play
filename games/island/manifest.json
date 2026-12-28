@@ -1,0 +1,21 @@
+{
+  "id": "island",
+  "version": "1.0.0",
+  "order": 4,
+  "teams": 3,
+  "rounds": 12,
+  "minutes": 25,
+  "age": 12,
+  "cover": "cover.webp",
+  "banner": "banner.webp",
+  "entry": "play.html",
+  "rules": "rules.mjs",
+  "limits": {
+    "teams": {"min": 2, "max": 5},
+    "rounds": {"min": 10, "max": 20}
+  },
+  "modes": ["shared-screen"],
+  "difficulty": "medium",
+  "category": "strategy",
+  "scenarios": null
+}

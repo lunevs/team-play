@@ -8,7 +8,7 @@ const output='public/generated'
 const json=file=>JSON.parse(readFileSync(file,'utf8'))
 const games=catalog()
 rmSync(output,{recursive:true,force:true})
-for(const {id,entry,cover} of games){
+for(const {id,entry,cover,banner} of games){
   const source='../../games/'+id
   const folder=output+'/'+id
   const html=readFileSync(source+'/'+entry,'utf8')
@@ -29,6 +29,7 @@ for(const {id,entry,cover} of games){
   }
   mkdirSync(folder,{recursive:true})
   const assets=id==='business'?[cover,'city.svg','moves.svg','exchange.css']:[cover]
+  if(banner)assets.push(banner)
   for(const asset of assets)copyFileSync(source+'/assets/'+asset,folder+'/'+asset)
   if(id==='business'){
     for(const subset of ['latin','cyrillic']){

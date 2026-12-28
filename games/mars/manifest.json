@@ -7,6 +7,7 @@
   "minutes": 30,
   "age": 10,
   "cover": "cover.webp",
+  "banner": "banner.webp",
   "entry": "play.html",
   "rules": "rules.mjs",
   "limits": {

@@ -22,7 +22,10 @@ export function catalog(root=join(process.cwd(),'../..')):Game[]{
     for(const lang of locales){
       translations[lang]=copy.parse(json(join(folder,'locales',lang,'catalog.json')))
     }
-    for(const asset of [join(folder,'assets',game.cover),join(folder,game.entry),join(folder,game.rules),...(game.scenarios?[join(folder,game.scenarios)]:[])]){
+    const files=[join(folder,'assets',game.cover),join(folder,game.entry),join(folder,game.rules)]
+    if(game.banner)files.push(join(folder,'assets',game.banner))
+    if(game.scenarios)files.push(join(folder,game.scenarios))
+    for(const asset of files){
       if(!existsSync(asset))throw Error('Missing file: '+asset)
     }
     games.push({...game,translations})

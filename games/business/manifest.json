@@ -6,7 +6,8 @@
   "rounds": 12,
   "minutes": 30,
   "age": 12,
-  "cover": "cover.svg",
+  "cover": "cover.webp",
+  "banner": "banner.webp",
   "entry": "play.html",
   "rules": "rules.mjs",
   "limits": {

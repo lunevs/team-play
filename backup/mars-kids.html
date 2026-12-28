@@ -1,0 +1,233 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Марс 2050 • Космическая гонка</title>
+<body><main><header><h1>МАРС <em>2050</em></h1><div id="track"></div><nav><button onclick="sound()" id="sound"></button><button onclick="undo()" id="undo">↶ Назад</button><button onclick="reset()">Новая игра</button></nav></header>
+<section id="mission"></section><section id="bases"></section><footer><nav><button onclick="book(0)">Бортовой журнал</button><button onclick="book(1)">Каталог</button><button onclick="book(2)">Правила</button></nav><span id="market"></span><button id="go" onclick="advance()">🚀 Завершить день</button></footer></main>
+<dialog><button class="close" onclick="this.parentElement.close()">Закрыть ×</button><div id="page"></div></dialog><script>
+const buildings=[['solar','Солнечная станция',200,'+25 энергии'],['water','Вододобыча',250,'+25 воды'],['farm','Теплица',250,'+25 еды'],['mine','Шахта',300,'Цена рынка × число шахт'],['shield','Защитный купол',250,'Защита от бурь и метеоритов'],['house','Жилой модуль',200,'+25 жителей; +50 денег, −5 каждого ресурса / день']];
+const rounds=[['Высадка на Марс','Выберите место для базы. Оно определит специализацию колонии.',['Солнечная равнина','Подземный лёд','Горный район']],['Поддержка Земли','Выберите один грант.',['Финансовая поддержка','Стратегические запасы','Промышленный грант']],['Пылевая буря','Приближается мощная буря. Как защитить базу?',['Продолжать работу','Защитить оборудование (100)','Остановить производство']],['Таинственный сигнал','Радар обнаружил объект под поверхностью.',['Экспедиция (150)','Дистанционное исследование (50)','Игнорировать']],['Новые колонисты','Земля предлагает субсидии на развитие колонии. Выберите программу поддержки.',['Расширение колонии','Поддержка производства','Резервные запасы']],['Неизвестная болезнь','Медики обнаружили новую болезнь.',['Купить лекарства (200)','Местное лечение (100)','Карантин']],['Технологический прорыв','Выберите постоянное улучшение за 300 денег.',['Переработка воды','Эффективные батареи','Выращивание растений']],['Сигнал SOS','На борту разбившегося корабля 40 человек. Спасение стоит 400 денег и по 40 каждого ресурса.',['Спасти самостоятельно','Совместная операция','Не участвовать']],['Земля больше не поможет','Финансирование и обычные поставки прекращены.',['Аварийный запас (300)','Модернизация объекта (200)','Сохранить деньги']],['Последнее испытание','Приближается метеоритный поток.',['Экстренная защита (300)','Эвакуация в укрытия','Продолжать работу']]];
+const info=[["Солнечные станции: +10 энергии за день", "Вододобыча: +10 воды за день", "Доход шахт ×1,5"], ["+300 денег", "+40 энергии, воды и еды", "Цена рынка × число шахт и +20 каждого ресурса"], ["−60 энергии и −100 денег без купола", "−100 денег, −15 энергии без купола", "Нет ущерба, но нет производства за день"], ["Кубик: 1–2 потеря 10 людей; 3–4 +400 денег; 5–6 +600 денег", "Цена 50, находка на 100 денег", "Без изменений"], ["+200 денег за каждый жилой модуль (максимум 400)", "+100 денег за каждый производственный объект (максимум 300)", "+40 энергии, воды и еды"], ["200 денег, без потерь", "100 денег, −5 людей", "Бесплатно, −10 людей"], ["300 денег; +20 воды каждый день", "300 денег; +20 энергии каждый день", "300 денег; +20 еды каждый день"], ["400 денег и по 40 ресурсов; награда 600 денег", "Расходы и награда делятся поровну; при нехватке запасов операция отменяется", "Без изменений"], ["300 денег; +50 каждого ресурса", "200 денег; удвоение одного построенного объекта", "Без изменений"], ["300 денег; без ущерба", "−30 воды и еды; нет производства за день", "Без купола: −20 людей, −50 энергии и воды"]];const ids=buildings.map(b=>b[0]),keys=['e','w','f'],labels=['Энергия','Вода','Еда'],letters='АБВ',colors=['#55caff','#ff994b','#72e690'];
+const prices=[0,50,100,150,200,300],names=['Синий феникс','Огненная комета','Зелёный дракон'];
+const risk=[2,1,0,0,0,1,2,0,0,2];
+const odds=[
+ ['−250 монет','без потерь','+400 монет'],
+ ['+10 всего','+40 всего','+100 всего'],
+ ['−300 монет, −80 энергии','без потерь','+500 монет'],
+ ['−10 человек','+400 монет','+600 монет'],
+ ['−100 монет','+300 монет','+800 монет'],
+ ['−15 человек','−5 человек','+15 человек'],
+ ['+5 еды/день','+20 еды/день','+50 еды/день'],
+ ['+100 монет','+600 монет','+1200 монет'],
+ ['+15 всего','+50 всего','+120 всего'],
+ ['−20 человек, −50 воды и энергии','без потерь','+600 монет']
+];
+const chance=['Доход шахт ×1,5','Запасы','Купол отменяет потери','Находка','Субсидия','Лечение','Технология','Награда','Запасы','Купол отменяет потери'];
+info[2][1]='−100 монет и −15 энергии (с куполом только монеты)';
+info[7]=['','Делим затраты и награду 600 поровну','Без изменений'];
+info[8][1]='Удвоить производство одного объекта';
+const fresh=()=>({day:0,teams:names.map(name=>({name,m:1000,p:100,e:100,w:100,f:100,b:[],site:-1,tech:-1,upgrade:'',food:0})),picks:[{},{},{}]});
+const demand=t=>20+5*Math.max(0,Math.ceil((t.p-100)/25));
+const count=(t,k)=>t.b.filter(x=>x===k).length;
+function prod(t,price){
+ const n=k=>count(t,k)+(t.upgrade===k?1:0);
+ return {e:n('solar')*(t.site===0?35:25)+(t.tech===1?20:0),w:n('water')*(t.site===1?35:25)+(t.tech===0?20:0),f:n('farm')*25+t.food,m:n('mine')*price*(t.site===2?1.5:1)};
+}
+const checks=t=>[...keys.map(k=>prod(t,0)[k]>=demand(t)),t.p>=50];
+const ready=t=>checks(t).every(Boolean),score=t=>t.m+10*t.p;
+function fate(random=Math.random){
+ const die=()=>1+Math.floor(random()*6);
+ return {market:die(),teams:names.map(()=>({die:die(),event:Math.floor(random()*100),target:random(),guard:random()}))};
+}
+function incident(t,z){
+ const shield=t.b.includes('shield'),v=z.event;
+ if(v<5){t.m+=500;return 'Артефакт +500 монет'}
+ if(v<11){t.m+=300;return 'Жила минералов +300 монет'}
+ if(v<17){keys.forEach(k=>t[k]+=30);return 'Груз +30 всех ресурсов'}
+ if(v<23){t.p+=15;return 'Прибыли 15 специалистов'}
+ if(v<29){t.f+=50;return 'Урожай +50 еды'}
+ if(v<35){t.e+=50;return 'Солнечная вспышка +50 энергии'}
+ if(v<41){if(shield&&z.guard<.5)return 'Купол защитил технику';t.m-=150;return 'Ремонт −150 монет'}
+ if(v<47){t.w-=40;return 'Утечка −40 воды'}
+ if(v<53){t.e-=50;return 'Замыкание −50 энергии'}
+ if(v<59){t.f-=40;return 'Плесень −40 еды'}
+ if(v<65){
+  if(shield)return 'Купол остановил метеорит';
+  const [k]=t.b.splice(Math.floor(z.target*t.b.length),1);
+  if(k==='house')t.p=Math.max(0,t.p-25);
+  if(!t.b.includes(t.upgrade))t.upgrade='';
+  return 'Метеорит уничтожил объект «'+buildings[ids.indexOf(k)][1]+'»'+(k==='house'?' (−25 жителей)':'');
+ }
+ return 'Спокойный день';
+}
+function resolve(s,z){
+ const next=structuredClone(s),r=s.day,price=prices[z.market-1];
+ const joint=s.picks.flatMap((p,i)=>p.c===1?[i]:[]);
+ const share=(sum,i)=>Math.floor(sum/joint.length)+(joint.indexOf(i)<sum%joint.length?1:0);
+ const possible=joint.every(i=>keys.every(k=>s.teams[i][k]>=share(40,i)));
+ next.teams.forEach((t,i)=>{
+  const {c,b,u}=s.picks[i],roll=z.teams[i].die,l=roll<=2?0:roll===6?2:1;
+  const add=v=>keys.forEach(k=>t[k]+=v);
+  t.b.push(b);t.m-=buildings[ids.indexOf(b)][2];if(b==='house')t.p+=25;
+  const shield=t.b.includes('shield');let stop=false;
+  t.roll=c===risk[r]?roll:0;t.action=letters[c]+' · '+rounds[r][2][c];t.outcome=t.roll?odds[r][l]:info[r][c];
+  switch(r){
+   case 0:t.site=c;if(c===2)t.m+=[-250,0,400][l];break;
+   case 1:if(c===1)add([10,40,100][l]);else{t.m+=c===0?300:150;if(c===2)add(20)}break;
+   case 2:if(c===0){if(!l&&!shield){t.m-=300;t.e-=80}if(!l&&shield)t.outcome='Купол защитил базу';if(l===2)t.m+=500}
+    if(c===1){t.m-=100;if(!shield)t.e-=15}stop=c===2;break;
+   case 3:if(!c){t.m+=[-150,250,450][l];if(!l)t.p-=10}if(c===1)t.m+=50;break;
+   case 4:if(!c)t.m+=[-100,300,800][l];if(c===1)t.m+=Math.min(300,100*t.b.filter(k=>ids.indexOf(k)<4).length);if(c===2)add(40);break;
+   case 5:t.m-=[200,100,0][c];t.p+=[0,[-15,-5,15][l],-10][c];break;
+   case 6:t.tech=c;t.m-=300;if(c===2)t.food=[5,20,50][l];break;
+   case 7:if(c!==2){
+    if(c===0?keys.every(k=>t[k]>=40):possible){
+     t.m+=c===0?[100,600,1200][l]-400:share(600,i)-share(400,i);add(c===0?-40:-share(40,i));
+    }else{t.roll=0;t.outcome='Операция отменена, не хватило запасов'}
+   }break;
+   case 8:if(!c){t.m-=300;add([15,50,120][l])}if(c===1){t.m-=200;t.upgrade=u}break;
+   case 9:if(!c)t.m-=300;if(c===1){stop=true;t.w-=30;t.f-=30}
+    if(c===2){if(!l&&!shield){t.p-=20;t.e-=50;t.w-=50}if(!l&&shield)t.outcome='Купол защитил базу';if(l===2)t.m+=600}break;
+  }
+  t.p=Math.max(0,t.p);
+  const q=prod(t,price),d=demand(t);
+  t.m+=(r<8?100:0)+(d-20)*10+(stop?0:q.m);
+  keys.forEach(k=>t[k]+=(stop?0:q[k])-d);
+  t.event=incident(t,z.teams[i]);let lost=0;
+  keys.forEach(k=>{if(t[k]<0){lost+=10;t[k]=0}});
+  t.p=Math.max(0,t.p-lost);if(lost)t.event+=' · дефицит −'+lost+' чел.';
+ });
+ next.day++;next.price=price;next.picks=[{},{},{}];return next;
+}
+// UI
+const $=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+const saveKey='marsKidsV1';
+function campaign(){return {s:fresh(),past:[],days:Array.from({length:10},()=>fate()),mute:false}}
+let game;try{game=JSON.parse(localStorage.getItem(saveKey))}catch{}
+game??=campaign();
+function save(){try{localStorage.setItem(saveKey,JSON.stringify(game))}catch{}}
+let context;
+function beep(notes){
+ if(game.mute||!window.AudioContext)return;
+ context??=new AudioContext();context.resume();
+ notes.forEach((hz,i)=>{const o=context.createOscillator(),g=context.createGain(),start=context.currentTime+i*.095;
+ o.type=hz<180?'sawtooth':'triangle';o.frequency.value=hz;o.connect(g).connect(context.destination);g.gain.setValueAtTime(.07,start);g.gain.exponentialRampToValueAtTime(.0001,start+.27);o.start(start);o.stop(start+.3)});
+}
+function sound(){game.mute=!game.mute;beep([550,730]);render()}
+function reset(){if(confirm('Начать новую экспедицию?')){game={...campaign(),mute:game.mute};render()}}
+function undo(){if(game.past.length){game.s=game.past.pop();render()}}
+function valid(p){return p.b&&p.c!=null&&(game.s.day!==8||p.c!==1||p.u)}
+function pick(i,key,value){
+ const p=game.s.picks[i];p[key]=value;
+ if(p.u&&!game.s.teams[i].b.concat(p.b).includes(p.u))delete p.u;
+ beep(key==='b'?[140,230]:[630]);render();
+}
+function advance(){
+ if(game.s.day>=10||!game.s.picks.every(valid))return;
+ game.past.push(game.s);game.s=resolve(game.s,game.days[game.s.day]);
+ const s=game.s;
+ beep(s.day===10?[420,535,665,840,1060]:[110,155,310,820,1100,...(s.teams.some(t=>t.event.includes('Метеорит'))?[90,63,43]:[540,720])]);
+ render(true);
+}
+const art=[
+ '<path fill="#a7bcdd" d="M27 30h7v21h12v5H14v-5h13Z"/><path fill="#3465c9" d="M10 8H60L51 40H1Z"/><path stroke="#96eaff" stroke-width="2" d="M22 10L14 38M35 10L27 38M48 10L40 38M7 24H54"/>',
+ '<rect x="3" y="26" width="27" height="30" rx="7" fill="#4ddaff"/><path fill="#e8f8fc" d="M33 55L41 7H48L57 55H50L44 24L39 55Z"/><path stroke="#ffe56f" d="M32 14H56M44 27V57"/><path fill="#3979cd" d="M15 31Q1 48 15 49Q29 48 15 31"/>',
+ '<path fill="#9af4da" d="M2 49A28 30 0 0 1 58 49Z"/><path fill="none" stroke="#358e90" d="M8 31H52M30 20V49M17 49Q17 20 30 20Q44 20 44 49"/><path fill="#55ce54" d="M6 49Q5 34 16 41Q20 27 30 41Q41 28 45 40Q58 36 54 49Z"/><rect x="2" y="48" width="56" height="8" rx="3" fill="#e7eafa"/>',
+ '<path fill="#df7050" d="M4 55V26L20 33V20L33 27V11H44V36H55V55Z"/><path fill="#ffbf39" d="M12 54V38H35V54ZM31 10V5H46V10Z"/><path d="M18 44H29M18 49H29M50 43H55"/>',
+ '<path fill="#6ce3ff" fill-opacity=".55" d="M2 53A28 40 0 0 1 58 53Z"/><path fill="#437eda" d="M16 16L30 10L44 16V30L30 42L16 30Z"/><path fill="#fff" stroke="none" d="M28 17H33V34H28ZM22 23H39V28H22Z"/>',
+ '<rect x="4" y="19" width="52" height="36" rx="12" fill="#fff4da"/><path fill="var(--team,#ec6550)" d="M12 19V12H48V19ZM7 48H53V55H7Z"/><rect x="12" y="26" width="36" height="13" rx="6" fill="#304465"/><path stroke="#ffdf72" d="M18 32H23M28 32H33M38 32H43"/>',
+ '<path fill="#ffb22c" d="M23 38L29 59L38 38Z"/><path fill="var(--team,#ff744b)" d="M22 26L8 48L30 40L52 48L38 26Z"/><path fill="white" d="M21 40Q13 18 30 2Q47 18 39 40Z"/><circle cx="30" cy="21" r="6" fill="#66dfff"/>',
+ '<path fill="white" d="M16 55V34H44V55H35V46H25V55Z"/><rect fill="white" x="9" y="4" width="42" height="35" rx="16"/><rect x="14" y="11" width="32" height="21" rx="10" fill="#21375b"/><path stroke="#81faff" d="M22 18L30 16"/><path stroke="var(--team,#ff8051)" d="M19 41H41"/>',
+ '<path stroke="#ffe96d" d="M30 13V2"/><circle cx="30" cy="4" r="3" fill="#ff8454"/><rect x="4" y="13" width="52" height="36" rx="13" fill="#e8effa"/><rect x="9" y="18" width="42" height="25" rx="10" fill="#172442"/><path stroke="#5efbff" stroke-width="5" d="M20 26V32M40 26V32"/><path stroke="#57efff" fill="none" d="M26 35Q30 39 34 35"/><path fill="#ff9048" d="M19 49H41L36 57H24Z"/>'
+];
+const draw=(n,cls='')=>`<svg class="${cls}" viewBox="0 0 60 60" stroke="#192342" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${art[n]}</svg>`;
+const drone='<svg class="lander" viewBox="0 0 90 46" stroke="#212647" stroke-width="3"><path d="M10 8H80M16 8V20L72 20V8" fill="none"/><rect x="25" y="11" width="40" height="30" rx="8" fill="white"/><path stroke="#ef3542" stroke-width="6" d="M45 16V36M35 26H55"/></svg>';
+const sky=[
+ draw(6,'lander'),'<b>🪂</b>','<b>≋ ≋ ≋</b>','<b>◉ )))</b>',draw(6,'lander'),drone,'<b>⚡ ⌬ ⚡</b>',draw(6,'wreck')+'<b class="sos">SOS</b>',draw(6,'depart'),'<b>☄</b>','<b>★</b>'
+];
+function landscape(t,i,p){
+ const structures=t.b.concat(p.b||[]).filter(k=>k!=='shield');
+ return `<div class="land day${game.s.day}">
+ <svg class="terrain" viewBox="0 0 440 140" preserveAspectRatio="none">
+ <circle cx="${90+i*104}" cy="49" r="31" fill="#ffd69b"/><path fill="#ad4853" d="M0 56L56 14 87 18 99 40 146 59 237 51 283 27 315 22 334 42 376 37 440 12V140H0"/>
+ <path fill="#ed7950" d="M0 60L56 14 42 45 87 18 62 56 153 61 245 52 315 22 291 52 364 49 440 12V140H0"/>
+ <path fill="#ffac65" d="M0 71Q60 52 193 79T440 52V140H0"/>
+ <path fill="#d76241" d="M0 75Q100 65 225 92T440 60V140H0"/><path fill="#fa8551" d="M0 99Q138 74 220 107T440 85V140H0"/>
+ <path stroke="#954044" fill="none" stroke-width="4" d="M14 126H42M332 92h26M200 129h18M66 88h22"/>
+ </svg>${sky[game.s.day]}
+ <div class="flag">${['✦','☄','◆'][i]}</div>${draw(6,'ship')}${draw(7,'person')+`<span class="mood">${t.roll===6?'🤩':t.roll&&t.roll<=2?'😵':t.event?.includes('−')?'😱':'👍'}</span>`}
+ ${structures.map((k,j)=>`<div class="unit ${j===structures.length-1?'latest':''} ${j>=t.b.filter(x=>x!=='shield').length?'ghost':''}" style="left:${19+j%5*15+(j>=5?4:0)}%;bottom:${j>=5?3:31}%">${draw(ids.indexOf(k))}</div>`).join('')}
+ ${t.b.includes('shield')||p.b==='shield'?`<div class="dome ${p.b==='shield'?'ghost':''}"></div>`:''}</div>`;
+}
+const short=['Станция','Скважина','Теплица','Шахта','Купол','Жильё'];
+const bot=['Кто взял с собой лопату?','Ура! Посылка с Земли!','Я только помыл панели!','Надеюсь, это пицца!','Кто займёт верхнюю койку?','У роботов тоже бывает насморк?','Обновляю мозги…','Держитесь, мы рядом!','Теперь мы сами по себе!','Каски на антенны!','Время считать монеты!'];
+const sign=n=>n>0?'+'+n:String(n);
+function base(t,i,s){
+ const p=s.picks[i],end=s.day===10,q=prod(t,s.price??0),req=demand(t),ok=checks(t),old=game.past.at(-1)?.teams[i];
+ const stats=['m','p',...keys].map((k,j)=>{
+ const d=j>1?q[k]-req:j===0?(req-20)*10+(s.day<8?100:0):0;
+ const change=old?t[k]-old[k]:0;
+ return `<div class="stat ${j>1&&t[k]+d<0||t[k]<0?'alert':''}"><small>${['🪙 Деньги','👨‍🚀 Люди','⚡ Энергия','💧 Вода','🌱 Еда'][j]}</small><strong>${t[k]}</strong>
+ <div class="meter"><i style="width:${Math.max(0,Math.min(100,t[k]/[2000,200,150,150,150][j]*100))}%"></i></div>
+ <small class="${d<0?'neg':'pos'}">${end?'':j===1?'':sign(d)+'/д'+(!j&&t.b.includes('mine')?' + рынок':'')}</small>
+ ${change?`<b class="delta ${change>0?'pos':'neg'}">${sign(change)}</b>`:''}</div>`
+ }).join('');
+ return `<article style="--team:${colors[i]}">
+ <div class="head"><span class="badge">${['✦','☄','◆'][i]}</span><input aria-label="Название колонии ${i+1}" maxlength="23" value="${esc(t.name)}" oninput="game.s.teams[${i}].name=this.value;save()"><b title="Деньги + жители × 10">★ ${score(t)}</b></div>
+ ${landscape(t,i,p)}
+ <div class="inner"><div class="stats">${stats}</div>
+ <div class="check">${ready(t)?'<b>★ Автономная база</b>':ok.map((v,j)=>`<span class="${v?'pos':'neg'}" title="${j<3?q[keys[j]]+' из '+req+' в день':t.p+' из 50'}">${v?'✓':'×'} ${[...labels,'Люди'][j]}</span>`).join('')}</div>
+ ${s.day?`<div class="event" title="${esc(t.outcome)}">${t.roll?'🎲 '+t.roll+' '+t.outcome+' · ':t.outcome.startsWith('Операция')?'Спасение отменено · ':''}${t.event}</div>`:''}
+ ${end?`<p>${ready(t)?'Готова к самостоятельной жизни':'До автономности не хватило ресурсов или жителей'}</p>`:`
+ <div class="row">${[0,1,2].map(c=>`<button aria-pressed="${p.c===c}" onclick="pick(${i},'c',${c})">${letters[c]}${risk[s.day]===c?' ⚄':''}</button>`).join('')}</div>
+ <div class="grid">${buildings.map(([k,title,cost,effect],j)=>`<button title="${title} · ${effect}" aria-pressed="${p.b===k}" onclick="pick(${i},'b','${k}')" ${k==='shield'&&t.b.includes(k)?'disabled':''}>${draw(j)}<span>${short[j]}<small>🪙 ${cost}</small></span>${count(t,k)?'<sup>'+count(t,k)+'</sup>':''}</button>`).join('')}</div>
+ ${s.day===8&&p.c===1?`<select aria-label="Что улучшить" onchange="pick(${i},'u',this.value)"><option value="">Что улучшить?</option>${ids.slice(0,4).filter(k=>t.b.includes(k)||k===p.b).map(k=>`<option value="${k}" ${k===p.u?'selected':''}>${short[ids.indexOf(k)]}</option>`).join('')}</select>`:`<div class="hint">${p.b?buildings[ids.indexOf(p.b)][3]:'Выберите решение и постройку'}</div>`}
+ `}</div></article>`;
+}
+function fit(){
+ const m=document.querySelector('main');m.style.zoom=1;
+ if(innerWidth>=960){for(let i=0;i<3;i++){
+ const ratio=(innerHeight-5)/m.getBoundingClientRect().height;
+ if(ratio>=1)break;m.style.zoom=Number(m.style.zoom)*ratio;
+ }}
+}
+function render(newDay=false){
+ save();const s=game.s,r=s.day,end=r===10;
+ $('sound').textContent=game.mute?'Звук выкл.':'Звук вкл.';
+ $('undo').disabled=!r;
+ $('track').innerHTML=rounds.map((x,i)=>`<span class="${i<r?'done':i===r?'now':''}" title="${x[0]}">${i+1}</span>`).join('');
+ const winners=s.teams.filter(ready).sort((a,b)=>score(b)-score(a));
+ const title=end?(winners.length?'🏆 '+winners.filter(t=>score(t)===score(winners[0])).map(t=>esc(t.name)).join(' и '):'Ни одна база не стала автономной'):rounds[r][0];
+ $('mission').innerHTML=`<div class="brief">${draw(8,'robot')}<div><h2>${end?'Финиш':'День '+(r+1)} · ${title}</h2><p>${end?'Итоговые очки = деньги + жители × 10':rounds[r][1]}</p></div><aside>БОЛТ-2050 · ${esc(r<10&&s.teams.some(t=>t.w<demand(t))?'Кто опять принимал душ?!':r<10&&s.teams.some(t=>t.m<0)?'Долги! Придётся продать мои запчасти…':bot[r])}</aside></div>
+ ${end?'':`<div class="options">${rounds[r][2].map((name,j)=>`<div class="${j===risk[r]?'risk':''}"><b>${letters[j]}) ${name}</b>${j===risk[r]?`<small>🎲 ${chance[r]} · 1–2: ${odds[r][0]} · 3–5: ${odds[r][1]} · 6: ${odds[r][2]}</small>`:`<small>${info[r][j]}</small>`}</div>`).join('')}</div>`}</div>`;
+ $('bases').innerHTML=s.teams.map((t,i)=>base(t,i,s)).join('');
+ $('market').textContent=r?'День '+r+' · ⚄ '+game.days[r-1].market+' · Шахта '+s.price+' 🪙':'Шахта · 0–300 🪙 за день';
+ $('go').hidden=end;$('go').disabled=!s.picks.every(valid);
+ document.body.classList.toggle('arrival',newDay);
+ fit();
+}
+function book(n){
+ const s=game.s,h=[...game.past,s];
+ $('page').innerHTML=n===1?'<h2>Каталог строительства</h2>'+buildings.map(([k,name,cost,effect],j)=>`<p class="item">${draw(j)} ${name} · ${cost} 🪙 · ${effect}</p>`).join(''):n===2?`<h2>Как победить</h2>
+ <p>За 10 дней постройте автономную колонию. Нужно минимум 50 жителей и достаточно ежедневного производства энергии, воды и еды. Среди таких баз побеждает самая богатая с учётом населения. Каждый житель стоит 10 очков, каждая монета — одно.</p>
+ <p>Выберите А, Б или В и одну постройку для каждой команды. Постройки работают сразу. Можно брать беспроцентный кредит. Земля даёт по 100 монет в дни 1–8. За каждые начатые 25 жителей сверх 100 доход растёт на 50, а расход каждого ресурса — с базовых 20 ещё на 5. За каждый дефицит теряете 10 человек.</p>
+ <p>Решения с кубиком дают каждой команде отдельный бросок. «Всего» означает энергию, воду и еду. Цена добычи общая, определяется после выбора. За грань от 1 до 6 шахта приносит 0, 50, 100, 150, 200 или 300 монет. В горах цена в полтора раза выше. Прогноз под деньгами не включает добычу.</p>
+ <p>После производства возможны бонус (30%), крупная находка (5%), неприятность (30%) или тихий день (35%). Купол отменяет ущерб от бурь и метеоритов и вдвое снижает риск поломки. Метеорит может разрушить один объект, вместе с жилым модулем база теряет 25 жителей.</p>
+ <p>При совместном спасении затраты и награда делятся между участниками. Если кому-то не хватает запасов, операция отменяется. Отмена хода сохраняет броски дня.</p>`:
+ '<h2>Бортовой журнал</h2>'+(!s.day?'<p>Записи появятся после первого дня.</p>':'')+s.teams.map((t,i)=>`<h3>${esc(t.name)}</h3><div class="scroll"><table><tr><th>День</th>${h.map(x=>'<th>'+x.day+'</th>').join('')}</tr>${['m','p',...keys].map((k,j)=>`<tr><th>${['Деньги','Жители',...labels][j]}</th>${h.map(x=>'<td>'+x.teams[i][k]+'</td>').join('')}</tr>`).join('')}</table></div>`).join('')+
+ h.slice(1).reverse().map(x=>`<h3>День ${x.day} · ${rounds[x.day-1][0]} · шахта ${x.price} 🪙</h3>${x.teams.map((t,i)=>`<p>${esc(t.name)} · ${t.action} · ${t.roll?'🎲 '+t.roll+' · ':''}${t.outcome} · ${buildings[ids.indexOf(h[x.day-1].picks[i].b)][1]} · ${t.event} · ★ ${score(t)}</p>`).join('')}`).join('');
+ document.querySelector('dialog').showModal();
+}
+window.addEventListener('resize',fit);
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f8fbff;background:radial-gradient(ellipse at 50% 110%,#632d56,transparent 70%),radial-gradient(#80a5d94d 1px,transparent 1.5px) 0 0/43px 53px,#10132e;font:600 16px/1.23 "Trebuchet MS",Arial,sans-serif}main{width:97%;max-width:1700px;margin:auto;padding:14px 0;display:grid;gap:14px}header,footer,nav,#track,.brief,.head,.check,.item{display:flex;align-items:center;gap:10px}header,footer,.check{justify-content:space-between}h1,h2,p{margin:0}h1,h2,.head input,strong,#go{font-family:"Arial Black",Arial,sans-serif;font-weight:1000}h1{font-size:32px;letter-spacing:-1px;font-style:italic;text-shadow:0 4px #77466b}em{color:#ff9952}button,input,select{font:inherit;color:inherit}button,select{background:linear-gradient(#364775,#263561);border:2px solid #526292;border-radius:12px;padding:8px 12px;box-shadow:0 3px #090d22;cursor:pointer;font-weight:800}button:hover:enabled{filter:brightness(1.18);transform:translateY(-1px)}button:disabled{opacity:.5;cursor:default}button:active:enabled{transform:translateY(2px)}#track{gap:5px}#track span{display:grid;place-items:center;border-radius:50%;background:#2a3459;color:#a1b5e6;width:29px;height:29px;font-size:14px}#track .now{background:#ff9b52;color:#241733;box-shadow:0 0 0 3px #733c4b}#track .done{background:#23565e;color:#85ffea}
+#mission,dialog{background:#212b50;border:2px solid #475682;border-radius:18px;padding:10px 14px}.robot{width:58px;flex:none}.brief{margin-bottom:8px}.brief p{color:#cbd7fc;font-size:15px}.brief aside{font-size:14px;margin-left:auto;color:#80eeff;background:#10233e;padding:9px 13px;border-radius:14px 14px 14px 2px}.options,#bases,.row,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.options>div{background:#374678;border:2px solid #50649a;border-radius:12px;padding:8px 12px}.options .risk{background:#503647;border-color:#ffb64c}.risk b{color:#ffdb80}.options small,.grid small{display:block;margin-top:3px;font-size:14px}.options small{color:#e0e8ff}
+#bases{gap:15px}article{border-radius:20px;border:3px solid var(--team);background:#202848;overflow:hidden;box-shadow:0 5px #070c21}.head{background:var(--team);color:#122345;padding:6px 12px}.head input{flex:1;width:0;font-size:20px;background:none;border:0}.head b{background:#111c3e;color:#ffdb60;border-radius:18px;padding:5px 12px}.badge{font-size:26px}.land{height:clamp(112px,16vh,185px);position:relative;overflow:hidden;background:linear-gradient(#93457a,#ff9774 50%)}.land>*{position:absolute}.terrain{inset:0;width:100%;height:100%}.ship{bottom:11%;left:1%;width:16%;height:73%}.flag{left:18%;bottom:35%;color:#10132e;background:var(--team);border:2px solid #1d2547;padding:0 5px;transform:skewY(-8deg)}.flag:after{content:'';position:absolute;left:-2px;top:100%;height:27px;border-left:3px solid #1d2547}.person{left:13%;height:30%;bottom:2%}.unit{width:16%;height:55%;filter:drop-shadow(0 4px #923d3d)}.unit svg{width:100%;height:100%}.dome{inset:1% 2% 5%;border:3px solid #96fffc;border-radius:60% 60% 10% 10%/100% 100% 10% 10%;background:#20d5ff28;box-shadow:inset 0 8px 18px #4eeaffaa}.ghost{opacity:.52;filter:brightness(1.5)}.land>b,.lander,.depart,.wreck{right:8%;top:3%;height:30%;font-size:28px}.wreck{transform:rotate(120deg);top:21%}.day2:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(170deg,#ffad4b55 0 5px,#ffbc6433 5px 14px)}.day3 b{color:#7affbd;text-shadow:0 0 12px lime}.day9{background:#501c52}.day9 b{color:#fff1a2;text-shadow:-60px -8px #ff9c39,-130px 2px #ff8142}.day6 b{filter:drop-shadow(0 0 10px cyan)}
+.inner{padding:9px;display:grid;gap:8px}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.stat{position:relative;text-align:center;background:#151d39;padding:6px 0;border-radius:10px;--ink:#ffdb63}.stat:nth-child(2){--ink:#c1caff}.stat:nth-child(3){--ink:#ffb434}.stat:nth-child(4){--ink:#55cdff}.stat:nth-child(5){--ink:#76ee83}.stat small{font-size:12px;color:var(--ink);display:block}.stat strong{font-size:22px}.meter{height:4px;background:#343c61;margin:3px 8px;border-radius:5px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ink)}.stat.alert{box-shadow:inset 0 0 0 2px #ff5367}.check,.event,.hint{font-size:14px;text-align:center}.check{justify-content:space-around;gap:3px}.check b,.grid small{color:#ffd15e}.event{color:#fff2cd;background:#3a3659;padding:4px;border-radius:8px}.neg{color:#ff939e!important}.pos{color:#81f4c4!important}.hint{color:#cddbf8}.row,.grid{gap:7px}.row button{font-size:19px;padding:5px}.grid button{font-size:14px;display:flex;align-items:center;justify-content:center;gap:3px;padding:5px 2px;position:relative}.grid svg{width:34%;max-width:52px}.grid sup{position:absolute;top:-5px;right:-3px;background:#121934;border-radius:50%;width:18px;line-height:18px;color:white}.inner [aria-pressed=true]{border-color:var(--team);box-shadow:inset 0 0 0 2px var(--team);background:#101937}.row [aria-pressed=true]{background:var(--team);color:#121938}.row [aria-pressed=true]:before{content:'✓ '}.inner select{width:100%;padding:2px}#go{background:linear-gradient(#ffc054,#ff7629);border-color:#ffcf76;color:#371b2b;box-shadow:0 4px #a13935;font-size:21px;padding:10px 22px}#market{color:#ffd878}dialog{color:white;width:min(94%,980px);max-height:85vh;padding:22px}dialog::backdrop{background:#080d25cc}.close{float:right}dialog p{margin:12px 0}.item svg{width:50px;flex:none}.scroll{overflow:auto}table{width:100%;border-collapse:collapse}th,td{border:1px solid #56699a;padding:6px;text-align:center}
+.delta{display:none}.arrival .delta{display:block;position:absolute;left:15%;top:0;padding:4px 7px;border-radius:10px;background:#101634;animation:float 1.8s forwards}.arrival .latest,.arrival .person{animation:build .55s}.arrival .lander,.arrival .land>b,.arrival .wreck,.day0 .lander{animation:land .9s}.arrival .depart{animation:land 1s reverse forwards}.arrival .day2:after{animation:wind 1s}.arrival .robot{animation:build .6s}
+@keyframes land{from{translate:25px -65px}to{translate:0 0}}@keyframes build{from{translate:0 28px;opacity:0}70%{translate:0 -6px}}@keyframes wind{to{background-position:220px 0}}@keyframes float{to{translate:0 -50px;opacity:0}}
+@media(max-width:1180px){body{font-size:14px}h1{font-size:26px}#track span{width:22px;height:22px}.grid button,.stat small{font-size:12px}.grid svg{width:26%}.brief aside{max-width:25%}.check{font-size:12px}.head input{font-size:17px}.grid small{font-size:12px}.grid button{flex-direction:column}.stat strong{font-size:18px}}
+@media(max-width:959px){header,footer,.brief,nav{flex-wrap:wrap}#bases,.options{grid-template-columns:1fr}.brief aside{max-width:100%;margin:0}.grid button{flex-direction:row}.grid svg{width:30%}#track{order:3}.land{height:145px}#go{width:100%}button{padding:7px}.inner{padding:6px}main{max-width:640px}.stats small{font-size:11px}.check{font-size:11px}.stat strong{font-size:16px}nav{gap:5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.arrival .delta{display:none}}
+.mood{display:none;left:14%;bottom:27%;font-size:22px}.arrival .mood{display:block;animation:float 1.6s forwards}.land .sos{font-size:14px;color:#fff;text-shadow:0 2px #471526}.day7:after{content:'●';position:absolute;right:6%;top:12%;color:#46304a;opacity:.65;text-shadow:5px -10px 4px #342338,12px -20px 6px #1a1634}.day3 b{top:24%;right:45%;font-size:20px}.arrival .event{animation:reveal .7s}.arrival .day9 b{animation:meteor .85s}.arrival .day6 b{animation:blink .22s 3}
+@keyframes meteor{from{translate:55px -40px}to{translate:0 0}}@keyframes blink{50%{opacity:.4}}@keyframes reveal{from{background:#c26335;transform:scale(.95)}}
+@media(prefers-reduced-motion:reduce){.arrival .mood{display:none}}
+</style><script>render()</script></body></html>

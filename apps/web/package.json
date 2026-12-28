@@ -1,0 +1,22 @@
+{
+  "name": "@party/web",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "predev": "node --experimental-strip-types prepare.mjs",
+    "prebuild": "node --experimental-strip-types prepare.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@fontsource-variable/unbounded": "^5.3.1",
+    "@party/i18n": "*",
+    "@party/ui": "*",
+    "lucide-react": "^1.96.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "4.6.7"
+  },
+  "type": "module"
+}

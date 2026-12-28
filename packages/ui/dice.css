@@ -1,0 +1,12 @@
+#dice-stage:not([hidden]){position:fixed;inset:0;z-index:1000;display:flex;flex-wrap:wrap;align-content:safe center;justify-content:center;gap:12px;padding:12px;overflow:auto;background:#080d25d9;backdrop-filter:blur(4px);--size:clamp(42px,9vmin,82px)}
+.roll-card{color:white;width:clamp(136px,17vw,218px);background:linear-gradient(#293966,#121935);border:2px solid var(--accent);border-radius:20px;text-align:center;padding:12px 6px;box-shadow:0 6px 0 #070a21;animation:rollEnter .2s ease-out}
+.roll-card b{display:block;color:var(--accent);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.die-space{perspective:480px;margin:calc(var(--size)*.55) auto;width:var(--size)}
+.die{width:var(--size);height:var(--size);position:relative;transform-style:preserve-3d;animation:tumble 1.2s cubic-bezier(.18,.55,.3,1) both}
+.die-face{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center;padding:8%;border-radius:16%;background:linear-gradient(135deg,white,var(--accent));box-shadow:inset 0 0 0 2px #fff9;backface-visibility:hidden}
+.die-face i{background:#141b3e;border-radius:50%;width:72%;aspect-ratio:1}
+.roll-value{animation:rollEnter .2s 1.15s both;overflow-wrap:anywhere}
+.roll-value strong{display:block;color:#ffdb63;font-size:26px}
+@keyframes rollEnter{from{opacity:0;transform:translateY(10px) scale(.8)}}
+@keyframes tumble{from{transform:rotateX(-560deg) rotateY(-760deg)}to{transform:rotateX(var(--x)) rotateY(var(--y))}}
+@media(max-width:600px),(max-height:500px){#dice-stage:not([hidden]){gap:6px;padding:4px;--size:40px}.roll-card{width:30%;font-size:12px;padding:6px 3px}.roll-value strong{font-size:18px}}

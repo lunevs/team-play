@@ -1,0 +1,121 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Марс 2050</title><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700&family=Unbounded:wght@600;800&display=swap&subset=cyrillic" rel="stylesheet"><style>
+/* Coolors: 8e5572 · 443850 · d8d2e1 · f1edee · 58bc82 */
+:root{--plum:#443850;--rose:#8e5572;--lavender:#d8d2e1;--ivory:#f1edee;--green:#58bc82;--bg:var(--plum);--s1:color-mix(in srgb,var(--plum) 88%,var(--ivory));--s2:color-mix(in srgb,var(--plum) 76%,var(--lavender));--line:color-mix(in srgb,var(--plum) 55%,var(--lavender));--tx:var(--ivory);--mut:var(--lavender);--action:var(--green);--good:var(--green);--bad:#f0a9bb;--warning-bg:#8e557240}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 Onest,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:460px;background:radial-gradient(110% 100% at 85% -15%,#8e557266 0,#443850 45%,transparent 75%);pointer-events:none;z-index:-1}
+main{max-width:1320px;margin:auto;padding:28px 28px 140px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:10px 16px;transition:background .15s,border-color .15s}
+button:hover:not(:disabled){border-color:var(--action)}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--lavender);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:16px}
+.planet{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--ivory),var(--rose) 55%,var(--plum));box-shadow:0 0 44px #8e557266}
+h1{font:800 30px Unbounded,system-ui,sans-serif;margin:0}
+.tools{display:flex;gap:10px}
+.progress{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;margin:26px 0 30px}
+.progress span{height:8px;border-radius:4px;background:var(--s2)}
+.progress .done{background:var(--rose)}.progress .now{background:var(--action);box-shadow:0 0 14px #58bc8266}
+.stage{background:var(--s1);border:1px solid var(--line);border-radius:26px;padding:36px}
+.kicker{margin:0 0 6px;color:var(--action);font-weight:700}
+h2{font:700 36px/1.15 Unbounded,system-ui,sans-serif;margin:0 0 12px}
+h3{font:700 16px Onest,system-ui,sans-serif;margin:0 0 10px;color:var(--mut)}
+.lead{font-size:20px;color:var(--mut);max-width:60ch;margin:0 0 28px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.choice{background:var(--s2);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.choice i{font:700 18px Unbounded,sans-serif;font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--action);display:grid;place-items:center;color:var(--plum)}
+.choice b{font-size:21px;line-height:1.25}
+.choice span{color:var(--mut);font-size:16px}
+.final{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.final div{background:var(--s2);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.final span{font:700 26px Unbounded,sans-serif;color:var(--green)}.final small{color:var(--mut)}
+.teams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:30px 0}
+.team{background:var(--s1);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:24px;padding:24px}
+.thead{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.thead input{flex:1;min-width:0;background:transparent;border:0;border-bottom:2px dashed transparent;font:700 20px Unbounded,sans-serif;padding:4px 0}
+.thead input:hover,.thead input:focus{border-bottom-color:var(--line);outline:0}
+.rank{background:var(--s2);border-radius:20px;padding:4px 12px;font-size:14px;white-space:nowrap}
+.site-icon{font-size:26px;cursor:help}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.stat{background:var(--s2);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;min-width:0}
+.stat.warning{background:var(--warning-bg);box-shadow:inset 0 0 0 1px #f0a9bb66}
+.w3{grid-column:span 3}.w2{grid-column:span 2}
+.stat small{color:var(--mut);font-size:14px;white-space:nowrap}
+.stat b{font:700 28px Unbounded,sans-serif;margin:2px 0}
+.w2 b{font-size:22px}
+.delta{font-size:14px;color:var(--mut)}.delta.pos{color:var(--good)}.delta.neg{color:var(--bad)}
+.objects{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px;min-height:34px}
+.objects span{background:var(--s2);border-radius:20px;padding:4px 12px;font-size:14px}
+.step{margin-top:20px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.seg button{font:700 20px Unbounded,sans-serif;padding:14px 0}
+.build{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.build button{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 0}
+.build button span{font-size:28px;line-height:1.1}.build button small{font-size:14px;color:var(--mut)}
+.build button .build-count{position:absolute;top:3px;right:5px;min-width:18px;padding:1px 4px;border-radius:8px;background:#443850ee;color:var(--tx);font:700 12px/1.3 Onest,system-ui,sans-serif}
+button.selected{background:var(--action);border-color:var(--green);color:var(--plum)}
+button.selected small{color:var(--plum)}
+.muted{color:var(--mut);font-size:15px;margin:10px 0 0;min-height:44px}
+select{width:100%;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:10px}
+.panel{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:20px 24px;margin:0 0 16px}
+#log:empty{display:none}
+#log p{margin:6px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px}
+details>*:not(summary){margin-top:14px}
+.catalog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cat{display:flex;gap:14px;align-items:center;background:var(--s2);border-radius:16px;padding:14px}
+.cat>span{font-size:34px}.cat div{flex:1}.cat b,.cat small{display:block}.cat small{color:var(--mut)}.cat em{font-style:normal;font-weight:700;white-space:nowrap}
+.log{white-space:pre-line;color:var(--mut)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#443850ee;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:14px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;z-index:5}
+#error{color:var(--bad);margin:0;font-weight:600}#error:empty{display:none}
+button.primary{background:var(--action);border:0;color:var(--plum);font:700 18px Onest,sans-serif;padding:16px 32px;border-radius:16px;white-space:nowrap}
+button.primary:hover:not(:disabled){background:color-mix(in srgb,var(--green) 80%,var(--ivory))}
+@media(max-width:1100px){.teams{grid-template-columns:1fr}.catalog-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){main{padding:16px 16px 150px}.stage{padding:22px}h2{font-size:26px}.choices,.final,.catalog-grid{grid-template-columns:1fr}.bar{padding:12px 16px}}
+
+.daily-panel{margin-top:16px}.daily-scroll{overflow-x:auto}.daily-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.daily-table th,.daily-table td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.daily-table th:first-child{text-align:left}.daily-table thead th{color:var(--mut)}.daily-table .daily-team th{text-align:left;color:var(--tx);background:var(--s2);font-size:16px}.daily-table .daily-delta.pos{color:var(--good)}.daily-table .daily-delta.neg{color:var(--bad)}.daily-table th:last-child,.daily-table td:last-child{font-weight:700;border-left:1px solid var(--line)}.daily-table .daily-warning{background:var(--warning-bg);color:var(--bad)}
+
+/* Four-column game dashboard */
+main{max-width:1800px;padding:18px 20px 100px}
+.progress{margin:16px 0 18px}
+.game-layout{display:grid;grid-template-columns:minmax(240px,0.95fr) minmax(0,3fr);gap:14px;align-items:stretch;margin-bottom:16px}
+.game-layout .stage{padding:20px 16px;border:2px solid var(--action);background:linear-gradient(145deg,#8e55724d,var(--s1) 65%);box-shadow:0 0 24px #58bc821a;border-radius:20px;min-width:0}
+.game-layout h2{font-size:clamp(19px,1.8vw,30px);overflow-wrap:anywhere}
+.game-layout .lead{font-size:16px;margin-bottom:16px}
+.game-layout .choices,.game-layout .final{grid-template-columns:1fr;gap:10px}
+.game-layout .choice{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;padding:12px;border:1px solid var(--line);border-radius:12px}
+.game-layout .choice i{width:30px;height:30px;font-size:14px;grid-row:span 2}
+.game-layout .choice b{font-size:16px;align-self:center}.game-layout .choice span{font-size:14px;grid-column:2}
+.game-layout .teams{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+.team{padding:14px 10px;border-radius:18px;min-width:0}.thead{gap:5px;margin-bottom:12px}.thead input{font-size:clamp(12px,1.15vw,19px)}.rank{font-size:11px;padding:3px 6px}.site-icon{font-size:20px}
+.stats{gap:5px}.stat{padding:8px 5px;border-radius:10px}.stat small{font-size:clamp(10px,0.9vw,14px)}.stat b{font-size:24px}.w2 b{font-size:19px}.delta{font-size:12px}.objects{gap:4px;margin:10px 0 0;min-height:26px}.objects span{font-size:12px;padding:3px 7px}.step{margin-top:12px}.step h3{margin-bottom:6px}.seg,.build{gap:6px}.seg button{padding:9px 0;font-size:17px}.build button{padding:6px 0}.build button span{font-size:24px}.muted{font-size:12px;min-height:34px;margin-top:6px}.panel{padding:12px 16px;margin-bottom:10px}#log{font-size:13px}#log p{margin:2px 0}.bar{padding:10px 20px}
+@media(max-width:1000px){.game-layout{grid-template-columns:1fr}.game-layout .choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.game-layout .teams,.game-layout .choices{grid-template-columns:1fr}.stat small{font-size:14px}.thead input{font-size:18px}}
+</style><main><header class="top"><div class="brand"><div class="planet"></div><h1>Марс 2050</h1></div><div class="tools"><button onclick="undo()">↶ Назад</button><button onclick="resetGame()">Новая игра</button></div></header><div id="progress" class="progress"></div><div class="game-layout"><section class="stage" id="mission"></section><div id="teams" class="teams"></div></div><section class="panel" id="log"></section><details class="panel"><summary>Каталог строительства (один объект за раунд)</summary><div id="catalog" class="catalog-grid"></div></details><details class="panel"><summary>Правила игры</summary><p>Один объект за раунд. Деньги могут уходить в минус — это кредит без процентов. Производство начинается сразу. Жилой модуль сразу добавляет 25 жителей. Цветные значения под запасами показывают регулярный чистый баланс следующего дня без разовых событий и строительства. До 8-го раунда Земля даёт 100 денег. Базовое потребление каждого ресурса — 20 за раунд; каждые дополнительные 25 жителей добавляют 5 потребления и 50 денег дохода. Дефицит каждого ресурса стоит 10 жителей. Побеждает самая богатая колония с минимум 50 жителями и автономным производством всех трёх ресурсов. Если таких нет, победителя нет.</p></details><details class="panel"><summary>История экспедиции</summary><div id="history"></div></details><section class="panel daily-panel"><h3>Ресурсы по дням</h3><div class="daily-scroll" id="daily"></div></section></main><div class="bar"><div><div id="status"></div><p id="error"></p></div><button class="primary" id="advance" onclick="advance()">Подвести итоги раунда</button></div><script>
+const buildings=[['solar','Солнечная станция',200,'+25 энергии'],['water','Вододобыча',250,'+25 воды'],['farm','Теплица',250,'+25 еды'],['mine','Шахта',300,'+150 денег'],['shield','Защитный купол',250,'Защита от бурь и метеоритов'],['house','Жилой модуль',200,'+25 жителей; +50 денег, −5 каждого ресурса / день']];
+const rounds=[['Высадка на Марс','Выберите место для базы. Оно определит специализацию колонии.',['Солнечная равнина','Подземный лёд','Горный район']],['Поддержка Земли','Выберите один грант.',['Финансовая поддержка','Стратегические запасы','Промышленный грант']],['Пылевая буря','Приближается мощная буря. Как защитить базу?',['Продолжать работу','Защитить оборудование (100)','Остановить производство']],['Таинственный сигнал','Радар обнаружил объект под поверхностью.',['Экспедиция (150)','Дистанционное исследование (50)','Игнорировать']],['Новые колонисты','Земля предлагает субсидии на развитие колонии. Выберите программу поддержки.',['Расширение колонии','Поддержка производства','Резервные запасы']],['Неизвестная болезнь','Медики обнаружили новую болезнь.',['Купить лекарства (200)','Местное лечение (100)','Карантин']],['Технологический прорыв','Выберите постоянное улучшение за 300 денег.',['Переработка воды','Эффективные батареи','Выращивание растений']],['Сигнал SOS','На борту разбившегося корабля 40 человек. Спасение стоит 400 денег и по 40 каждого ресурса.',['Спасти самостоятельно','Совместная операция','Не участвовать']],['Земля больше не поможет','Финансирование и обычные поставки прекращены.',['Аварийный запас (300)','Модернизация объекта (200)','Сохранить деньги']],['Последнее испытание','Приближается метеоритный поток.',['Экстренная защита (300)','Эвакуация в укрытия','Продолжать работу']]];
+const info=[["Солнечные станции: +10 энергии за день", "Вододобыча: +10 воды за день", "Шахты: +75 денег за день"], ["+300 денег", "+40 энергии, воды и еды", "+150 денег и +20 каждого ресурса"], ["−60 энергии и −100 денег без купола", "−100 денег, −15 энергии без купола", "Нет ущерба, но нет производства за день"], ["Кубик: 1–2 потеря 10 людей; 3–4 +400 денег; 5–6 +600 денег", "Цена 50, находка на 100 денег", "Без изменений"], ["+200 денег за каждый жилой модуль (максимум 400)", "+100 денег за каждый производственный объект (максимум 300)", "+40 энергии, воды и еды"], ["200 денег, без потерь", "100 денег, −5 людей", "Бесплатно, −10 людей"], ["300 денег; +20 воды каждый день", "300 денег; +20 энергии каждый день", "300 денег; +20 еды каждый день"], ["400 денег и по 40 ресурсов; награда 600 денег", "Расходы и награда делятся поровну; при нехватке запасов операция отменяется", "Без изменений"], ["300 денег; +50 каждого ресурса", "200 денег; удвоение одного построенного объекта", "Без изменений"], ["300 денег; без ущерба", "−30 воды и еды; нет производства за день", "Без купола: −20 людей, −50 энергии и воды"]];const fresh=()=>({r:0,teams:Array.from({length:3},(_,i)=>({name:'Колония '+(i+1),m:1000,e:100,w:100,f:100,p:100,b:{},site:-1,tech:-1,upgrade:''})),history:[]});let state=fresh(),past=[];try{let x=JSON.parse(localStorage.getItem('mars2050v6'));if(x){state=x.state;past=x.past||[]}}catch{};const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const save=()=>{try{localStorage.setItem('mars2050v6',JSON.stringify({state,past}))}catch{}};const n=(t,k)=>t.b[k]||0;const extra=t=>Math.max(0,Math.ceil((t.p-100)/25));const need=t=>20+5*extra(t);function prod(t){let q=k=>n(t,k)+(t.upgrade===k?1:0);return {e:q('solar')*(25+(t.site===0?10:0))+(t.tech===1?20:0),w:q('water')*(25+(t.site===1?10:0))+(t.tech===0?20:0),f:q('farm')*25+(t.tech===2?20:0),m:q('mine')*(150+(t.site===2?75:0))}}function score(t){return t.m}function eligible(t){let q=prod(t);return t.p>=50&&['e','w','f'].every(k=>q[k]>=need(t))}const opts=(a)=>a.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('');const art={solar:'☀️',water:'💧',farm:'🌱',mine:'⛏️',shield:'🛡️',house:'🏠'};
+function chooseBuild(i,j,btn){const b=buildings[j],was=btn.classList.contains('selected');btn.parentElement.querySelectorAll('button').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false')});if(was){$('b'+i).value='';$('bs'+i).textContent='Объект не выбран';return}$('b'+i).value=b[0];btn.classList.add('selected');btn.setAttribute('aria-pressed','true');$('bs'+i).innerHTML='<b>'+esc(b[1])+'</b> · '+b[2]+' 💰<br>'+esc(b[3])}
+function chooseDecision(i,j,btn){$('c'+i).value=j;btn.parentElement.querySelectorAll('button').forEach(x=>{const on=x===btn;x.classList.toggle('selected',on);x.setAttribute('aria-pressed',String(on))})}
+function render(){const r=state.r,fin=r===10,rank=t=>1+state.teams.filter(a=>score(a)>score(t)).length;
+$('progress').innerHTML=rounds.map((x,i)=>`<span class="${i<r?'done':i===r?'now':''}" title="${i+1}. ${esc(x[0])}"></span>`).join('');
+const w=[...state.teams].filter(eligible).sort((a,b)=>score(b)-score(a))[0];
+$('mission').innerHTML=fin?`<p class="kicker">Миссия завершена</p><h2>${w?'🏆 '+esc(w.name):'Победителя нет'}</h2><p class="lead">${w?'Самая богатая колония, которая смогла прожить сама.':'Ни одна колония не стала автономной.'}</p><div class="final">${[...state.teams].sort((a,b)=>score(b)-score(a)).map(t=>`<div><b>${esc(t.name)}</b><span>${score(t)} 💰</span><small>${eligible(t)?'автономна':'не автономна'}</small></div>`).join('')}</div>`:`<p class="kicker">Раунд ${r+1} из 10</p><h2>${rounds[r][0]}</h2><p class="lead">${rounds[r][1]}</p><div class="choices">${rounds[r][2].map((c,i)=>`<div class="choice"><i>${'АБВ'[i]}</i><b>${c}</b><span>${info[r][i]}</span></div>`).join('')}</div>`;
+$('teams').innerHTML=state.teams.map((t,i)=>{const q=prod(t),ds={m:q.m+50*extra(t)+(r<8?100:0),e:q.e-need(t),w:q.w-need(t),f:q.f-need(t)};
+const st=(k,ico,lab,cls)=>`<div class="stat ${cls}${(k==='m'?t[k]<0:['e','w','f'].includes(k)&&t[k]<=0)?' warning':''}"><small>${ico} ${lab}</small><b>${t[k]}</b>${k==='p'?'':`<span class="delta ${ds[k]<0?'neg':ds[k]>0?'pos':''}">${ds[k]>0?'+':''}${ds[k]}/д</span>`}</div>`;
+return `<article class="team" style="--accent:${['#8e5572','#d8d2e1','#58bc82'][i]}"><div class="thead"><input aria-label="Название команды" value="${esc(t.name)}" onchange="state.teams[${i}].name=this.value;save()">${t.site<0?'':`<span class="site-icon" title="${esc(rounds[0][2][t.site]+' · '+info[0][t.site])}">${['☀️','🧊','⛰️'][t.site]}</span>`}</div><div class="stats">${st('m','💰','Деньги','w3')}${st('p','👨‍🚀','Люди','w3')}${st('e','⚡','Энергия','w2')}${st('w','💧','Вода','w2')}${st('f','🌱','Еда','w2')}</div>${fin?'':`<div class="step"><h3>Решение</h3><input type="hidden" id="c${i}" value=""><div class="seg">${rounds[r][2].map((v,j)=>`<button type="button" aria-pressed="false" title="${esc(v)}" onclick="chooseDecision(${i},${j},this)">${'АБВ'[j]}</button>`).join('')}</div></div><div class="step"><h3>Строительство</h3><input type="hidden" id="b${i}" value=""><div class="build" role="group">${buildings.map((b,j)=>`<button type="button" aria-pressed="false" title="${esc(b[1])}" ${(b[0]==='shield'&&n(t,b[0]))?'disabled':''} onclick="chooseBuild(${i},${j},this)"><span>${art[b[0]]}</span><small>${b[2]}</small>${n(t,b[0])?`<span class="build-count" aria-label="Построено: ${n(t,b[0])}">${n(t,b[0])}</span>`:''}</button>`).join('')}</div><p class="muted" id="bs${i}">Объект не выбран</p></div>${r===8?`<div class="step"><h3>Что улучшить</h3><select id="up${i}">${opts([['','— Выберите —'],...buildings.filter(b=>['solar','water','farm','mine'].includes(b[0])).map(b=>[b[0],b[1]])])}</select></div>`:''}`}</article>`}).join('');
+renderDaily();$('advance').disabled=fin;$('status').textContent=fin?'Все раунды завершены':'Каждая колония выбирает решение и объект';
+const last=state.history.at(-1);$('log').innerHTML=last?`<h3>Итоги раунда ${last.r}: ${esc(rounds[last.r-1][0])}</h3>`+last.lines.map(l=>`<p>${esc(l)}</p>`).join(''):'';
+$('history').innerHTML=state.history.slice().reverse().map(h=>`<details><summary>Раунд ${h.r} — ${rounds[h.r-1][0]}</summary><p class="log">${esc(h.lines.join('\n'))}</p></details>`).join('');$('error').textContent='';}
+function renderDaily(){
+const days=Array.from({length:10},(_,i)=>i+1),snapshots=new Map(past.map(s=>[s.r,s]));snapshots.set(state.r,state);
+const initial=snapshots.get(0)||fresh();
+const resources=[['m','💰 Деньги'],['p','👨‍🚀 Люди'],['e','⚡ Энергия'],['w','💧 Вода'],['f','🌱 Еда']];
+const totalCell=(k,v)=>{const warning=k==='m'?v<0:['e','w','f'].includes(k)&&v<=0;return `<td${warning?' class="daily-warning"':''}>${esc(v)}</td>`};
+$('daily').innerHTML='<table class="daily-table"><thead><tr><th scope="col">Команда / ресурс</th><th scope="col">Старт</th>'+days.map(d=>`<th scope="col">День ${d}</th>`).join('')+'<th scope="col">Итого</th></tr></thead>'+state.teams.map((t,i)=>'<tbody><tr class="daily-team"><th colspan="13" scope="rowgroup">'+esc(t.name)+'</th></tr>'+resources.map(([k,label])=>'<tr><th scope="row">'+label+'</th>'+totalCell(k,initial.teams[i][k])+days.map(d=>{const current=d<=state.r?snapshots.get(d)?.teams[i]?.[k]:undefined,previous=snapshots.get(d-1)?.teams[i]?.[k];if(current===undefined||previous===undefined)return '<td>—</td>';const delta=current-previous;return `<td class="daily-delta ${delta>0?'pos':delta<0?'neg':''}">${delta>0?'+':''}${delta}</td>`}).join('')+totalCell(k,t[k])+'</tr>').join('')+'</tbody>').join('')+'</table>';
+}
+function advance(){let r=state.r;if(r>=10)return;let next=JSON.parse(JSON.stringify(state)),lines=[],choices=[];try{next.teams.forEach((t,i)=>{let c=$('c'+i).value;if(c==='')throw Error(t.name+': выберите решение');c=+c;choices.push(c);let b=buildings.find(b=>b[0]===$('b'+i).value);let eventCost=({2:[0,100,0],3:[150,50,0],5:[200,100,0],6:[300,300,300],8:[300,200,0],9:[300,0,0]}[r]?.[c]||0);if(!b)throw Error(t.name+': выберите объект строительства');let cost=b[2]+eventCost;t.m-=cost;if(b[0]!=='none')t.b[b[0]]=n(t,b[0])+1;if(b[0]==='house')t.p+=25;let stop=false,msg='АБВ'[c];switch(r){case 0:t.site=c;msg+=' — бонус места активирован';break;case 1:if(c===0)t.m+=300;if(c===1){t.e+=40;t.w+=40;t.f+=40}if(c===2){t.m+=150;t.e+=20;t.w+=20;t.f+=20};break;case 2:if(c===2)stop=true;else if(!n(t,'shield')){t.e-=c===0?60:15;if(c===0)t.m-=100}break;case 3:if(c===0){let d=1+Math.floor(Math.random()*6);msg+=' — кубик '+d;if(d<=2)t.p-=10;else if(d<=4)t.m+=400;else{t.m+=600}}if(c===1)t.m+=100;break;case 4:if(c===0)t.m+=Math.min(400,200*n(t,'house'));if(c===1)t.m+=Math.min(300,100*['solar','water','farm','mine'].reduce((a,k)=>a+n(t,k),0));if(c===2){t.e+=40;t.w+=40;t.f+=40}break;case 5:if(c===1){t.p-=5}if(c===2)t.p-=10;break;case 6:t.tech=c;msg+=' — технология открыта';break;case 8:if(c===0){t.e+=50;t.w+=50;t.f+=50}if(c===1){let u=$('up'+i).value;if(!u||!n(t,u))throw Error(t.name+': выберите построенный производственный объект');t.upgrade=u}break;case 9:if(c===1){t.f-=30;t.w-=30;stop=true}if(c===2&&!n(t,'shield')){t.p-=20;t.e-=50;t.w-=50}break;}t.stop=stop;t.msg=msg;});if(r===7){let joint=next.teams.filter((t,i)=>choices[i]===1);let solo=next.teams.filter((t,i)=>choices[i]===0);let groups=[...solo.map(t=>[t]),...(joint.length?[joint]:[])];for(let g of groups){let k=g.length,shares=g.map((t,i)=>({m:Math.floor(400/k)+(i<400%k?1:0),v:Math.floor(40/k)+(i<40%k?1:0),reward:Math.floor(600/k)+(i<600%k?1:0)}));let ok=g.every((t,i)=>['e','w','f'].every(x=>t[x]>=shares[i].v));g.forEach((t,i)=>{let a=shares[i];if(ok){t.m+=a.reward-a.m;for(let x of ['e','w','f'])t[x]-=a.v;t.msg+=' — спасение успешно'}else t.msg+=' — ресурсов для спасения не хватило'})}}next.teams.forEach(t=>{let q=prod(t),d=need(t);t.m+= (r<8?100:0)+50*extra(t)+(t.stop?0:q.m);let loss=0;for(let k of ['e','w','f']){t[k]+=(t.stop?0:q[k])-d;if(t[k]<0){loss+=10;t[k]=0}}t.p=Math.max(0,t.p-loss);lines.push(t.name+': '+t.msg+(loss?' · дефицит: −'+loss+' жителей':'')+' · '+score(t)+' денег');delete t.stop;delete t.msg});}catch(e){$('error').textContent=e.message;return}past.push(JSON.parse(JSON.stringify(state)));next.r++;next.history.push({r:next.r,lines});state=next;save();render();}function undo(){if(past.length&&confirm('Отменить последний раунд?')){state=past.pop();save();render()}}function resetGame(){if(confirm('Начать заново? Все результаты будут удалены.')){state=fresh();past=[];save();render()}}$('catalog').innerHTML=buildings.map(b=>`<div class="cat"><span aria-hidden="true">${art[b[0]]}</span><div><b>${b[1]}</b><small>${b[3]}${['solar','water','farm','mine'].includes(b[0])?' / день':''}</small></div><em>${b[2]} 💰</em></div>`).join('');
+const _adv=advance;advance=function(){const k=state.r;_adv();if(state.r!==k)scrollTo({top:0,behavior:'smooth'})};
+render();</script></html>

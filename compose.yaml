@@ -1,0 +1,36 @@
+services:
+  dev:
+    build:
+      context: .
+      target: dev
+    ports:
+      - "127.0.0.1:${DEV_PORT:-3000}:3000"
+    develop:
+      watch:
+        - action: sync
+          path: ./apps/web
+          target: /app/apps/web
+          ignore: [node_modules/, .next/, out/, public/generated/, package.json]
+        - action: sync+restart
+          path: ./games
+          target: /app/games
+        - action: sync+restart
+          path: ./packages
+          target: /app/packages
+          ignore: ["**/node_modules/"]
+        - action: sync
+          path: ./tests
+          target: /app/tests
+        - action: rebuild
+          path: ./package-lock.json
+        - action: rebuild
+          path: ./package.json
+  web:
+    profiles: [production]
+    build:
+      context: .
+      target: production
+    environment:
+      PORT: ${PORT:-8080}
+    ports:
+      - "127.0.0.1:${PORT:-8080}:${PORT:-8080}"

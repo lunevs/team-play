@@ -1,0 +1,339 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>@@fortressDefense@@ • @@battleOfTheBanners@@</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#85cee2;color:#302338;font: bold 16px/1.24 "Trebuchet MS",Arial,sans-serif}button,input{font:inherit;color:inherit}button,summary{cursor:pointer}button{background:linear-gradient(#fffbdd,#f6d691);border:3px solid #392539;border-radius:13px;box-shadow:0 4px #392539,inset 0 3px #fff9;transition:transform .12s;padding:8px 15px;font-weight:900}button:hover:enabled{filter:brightness(1.08);transform:translateY(-2px)}button:active:enabled{transform:translateY(3px);box-shadow:none}button:disabled{opacity:.55;cursor:default}button:focus-visible,input:focus-visible{outline:4px solid #ffbd24}
+#world{position:fixed;inset:0;width:100%;height:100%;z-index:-1}main{width:min(96%,1460px);margin:auto;padding:12px 0;display:grid;gap:12px}header,footer,.name,.track,.stats,.choices,.title,.road{display:flex;align-items:center;gap:10px}header,footer{justify-content:space-between}h1,h2,h3,p{margin:0}h1,h2,.name input,.choice,.go,.stamp,.result{font-family:"Arial Rounded MT Bold","Arial Black",Arial,sans-serif;font-weight:1000}h1{color:#fff5c6;font-size:34px;letter-spacing:-1px;text-transform:uppercase;-webkit-text-stroke:5px #31243a;paint-order:stroke fill;text-shadow:0 4px #31243a;transform:rotate(-2deg)}header nav{display:flex;gap:9px}.track{justify-content:space-around;position:relative;flex:1;isolation:isolate}.track:before{content:'';position:absolute;width:93%;border-top:4px dashed #563b49aa;z-index:-1}.road{width:85%;margin:auto;justify-content:center}.road svg{width:60px;height:50px}.shield{position:relative;width:35px;height:37px;display:grid;place-items:center;filter:drop-shadow(0 2px #37253a)}.shield:before{content:'';position:absolute;inset:0;background:#fff0bc;clip-path:polygon(0 0,100% 0,94% 68%,50% 100%,6% 68%);z-index:-1}.shield.done:before{background:#78d491}.now:before{background:#ffbf26}.now{transform:scale(1.18)}.now svg{position:absolute;right:80%;width:39px}
+#teams,.cards{display:grid;grid-template-columns:1fr 1fr;gap:22px}.team{--c:#217ed6;--d:#154597;position:relative;min-width:0}.team+ .team{--c:#ea4640;--d:#9c2536}.scene{display:block;width:100%;height:clamp(135px,22vh,250px);margin-bottom:-15px}.board,.card,.paper,dialog{border:3px solid #382538;border-radius:18px;box-shadow:0 5px #392539, inset 0 0 0 4px #fff4bd;background:#ffe6ac}.board{position:relative;padding:8px 12px 12px;background:linear-gradient(var(--c),var(--d));box-shadow:0 5px #34223a,inset 0 0 0 3px #ffffff55}.name input{width:0;flex:1;background:none;border:0;color:white;text-shadow:0 2px #32243a;font-size:23px}.name svg{width:46px;height:45px;margin-top:-6px}.score{background:#ffc832;border:3px solid #563039;border-radius:50px;padding:2px 13px;font-size:22px;box-shadow:inset 0 3px #fff5a2}.stats,.choices{gap:8px;margin-top:7px}.stat{flex:1;position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;background:#f7ebd1;border-radius:12px;padding:5px;border:2px solid #412c41;text-align:center}.stat:nth-child(2){background:#ffdf94}.stat:nth-child(3){background:#ffbd8d}.stat:nth-child(4){background:#ddc6ff}.stat svg{width:40px;grid-row:span 2}.stat small{font-size:13px}.stat b{font-size:24px;line-height:1}.stat.low{outline:3px solid #ff4231}.choice{flex:1;font-size:21px;padding:4px}.choice.selected{background:#ffca26;box-shadow:inset 0 0 0 3px white,0 3px #34223a}.selected:before{content:'✓ '}.fallen .board,.fallen .scene{filter:grayscale(.85);opacity:.55}.stamp{position:absolute;left:50%;top:63%;width:max-content;transform:translate(-50%,-50%) rotate(-10deg);color:#b41822;background:#fff6dded;border:7px double;padding:8px;font-size:clamp(18px,2.6vw,38px);animation:stamp .35s}
+.paper{padding:12px 16px;background:linear-gradient(110deg,#fff4cb,#ffda8a);margin-top:4px}.title{margin-bottom:9px}h2{font-size:25px;flex-shrink:0}.title p{font-size:15px;color:#674433}.cards{grid-template-columns:repeat(3,1fr);gap:12px}.card{position:relative;padding:10px;background:#fff9df;border-color:#6b4636;box-shadow:0 3px #ac7745;display:flex;flex-direction:column;justify-content:center;gap:6px}.card.risk{border-color:#ac640a;box-shadow:0 3px #945717,inset 0 0 0 3px #ffcf39;background:#fff1b6}.card h3{display:flex;align-items:center;gap:8px;font-size:18px}.card svg{width:65px;flex:none}.risk h3{padding-right:27px}.risk svg{width:43px}.corner{position:absolute;right:9px;top:4px;font-size:30px;transform:rotate(12deg)}.fx{font-size:15px}.out{display:flex;gap:6px;align-items:center;font-size:14px;padding:3px;border-radius:6px}.out b{min-width:31px;text-align:center;background:#ae3830;color:white;border-radius:5px;padding:2px}.out:nth-child(2) b{background:#23764d}.out:last-child{background:#ffce35}.out:last-child b{background:#673810}.out span{cursor:help}.pos{color:#17673a}.neg{color:#ac2430}footer{margin:3px 0}.go{background:linear-gradient(#fff057,#ffa913);font-size:22px;padding:9px 36px}.error{color:#a51b23;background:#fff6d5;border-radius:8px;padding:5px}.error:empty{display:none}dialog{width:min(96%,1100px);max-height:85vh;padding:22px;color:inherit}dialog::backdrop{background:#221b37aa}dialog header{margin-bottom:15px}#tabs{display:flex;gap:12px;margin:14px 0}.active{background:#ffbf31}#history-table{overflow:auto}table{border-collapse:collapse;width:100%;background:#fff8dd}td,th{padding:7px;border:1px solid #dab578;text-align:center}#notes{line-height:1.7;margin-top:15px}
+.result,.bubble{position:absolute;top:5%;left:2%;background:#fff9df;border:3px solid;border-radius:16px;padding:7px 10px;max-width:34%;text-align:center;box-shadow:0 3px #392539;z-index:2}.result{animation:none}.result strong{font-size:42px;display:block;line-height:1}.bubble{left:auto;right:0;font-size:14px}.bubble svg{width:50px;display:block;margin:auto}.delta{position:absolute;right:0;top:0;background:white;border-radius:20px;padding:4px;animation:rise 2s forwards}.win{background:#ffce22}.good{background:#88ec9d}.bad{background:#ff9983}.fresh .bad~.scene{animation:shake .32s}.fresh .result{animation:pop .4s}.fresh .good~.scene{filter:drop-shadow(0 0 13px #69ff94)}.fresh .bad~.scene{filter:drop-shadow(0 0 14px #ff422e)}.particle{position:fixed;pointer-events:none;z-index:5;color:#ffdb22;font-size:27px;animation:fall 1.7s forwards}.final{text-align:center;padding:12px}.final h2{font-size:32px}.final svg{width:74px}
+@keyframes rise{to{transform:translateY(-48px);opacity:0}}@keyframes shake{25%,75%{transform:translateX(-6px)}50%{transform:translateX(6px)}}@keyframes pop{from{transform:scale(.4)}}@keyframes stamp{from{opacity:0;scale:1.4}}@keyframes fall{to{transform:translate(var(--dx),55vh) rotate(500deg);opacity:0}}
+@media(max-width:1100px){h1{font-size:27px}.stat svg{width:29px}.card h3{font-size:16px}.out{font-size:13px}.card svg{width:43px}.stat small{font-size:12px}}
+@media(max-width:820px){main{width:95%;gap:10px}header,footer,.title{flex-wrap:wrap;justify-content:center}header nav{flex-wrap:wrap;justify-content:center}button{padding:7px;font-size:14px}.road{width:100%}.road>svg{display:none}.track{gap:3px}.now svg{top:-18px;right:0;width:25px;height:25px}.shield{font-size:13px;width:27px;height:29px}.cards,#teams{grid-template-columns:1fr}.paper{padding:10px}.title{justify-content:start}.scene{height:145px}.stat{display:flex;flex-direction:column}.stat svg{width:26px}.name input{font-size:17px}.score{font-size:17px;padding:3px 6px}.stats,.name{gap:4px}.board{padding:7px}.bubble,.result{font-size:12px}.bubble svg{width:32px}.go{order:-1;width:100%}.card h3{font-size:17px}.out{font-size:14px}.stat small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<svg id="world" viewBox="0 0 1440 860" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5ec2f6"/><stop offset=".55" stop-color="#fffbbc"/></linearGradient>
+<g id="cloud" fill="#fffce9"><path d="M0 50Q0 24 32 26Q55 -28 99 18Q139 0 146 35Q177 30 184 50Z"/></g>
+<g id="pine"><path fill="#367264" d="M0 0l-28 68h12l-21 39h74L16 68h12Z"/><path fill="#235457" d="M0 0v107h37L16 68h12Z"/></g></defs>
+<path fill="url(#sky)" d="M0 0H1440V860H0Z"/><circle cx="718" cy="220" r="85" fill="#fff8b9"/>
+<use href="#cloud" x="15" y="102"/><use href="#cloud" x="807" y="130"/><use href="#cloud" x="1240" y="80"/>
+<path fill="#7ca8be" d="M0 180L90 245 205 119 363 280 490 169 711 340 937 189 1060 290 1245 147 1440 290V500H0"/>
+<path fill="#f3ffff" d="M141 189L205 119 269 184 223 169 205 185 185 163ZM1190 190L1245 147 1310 195 1255 178 1231 192 1220 177Z"/>
+<path fill="#4a9983" d="M0 240Q220 310 360 241T730 320Q1050 182 1440 260V860H0"/>
+<path fill="#aace54" d="M0 342Q270 209 701 343Q1180 198 1440 336V860H0"/>
+<path fill="#70af51" d="M0 329Q261 268 720 388Q1250 241 1440 320V860H0"/>
+<path fill="#e4bd72" d="M720 315Q600 450 689 530T465 860H1100Q650 630 763 535T720 315"/>
+<g id="woods"></g></svg>
+<div id="storage-error" role="alert" hidden></div><main><header><h1>@@fortressDefense@@</h1><nav><button type="button" class="main-menu" onclick="location.assign('/')">← @@mainMenu@@</button><button id="audio" onclick="soundToggle()"></button><button id="toggle-effects" onclick="toggleEffects()"></button><button id="undo-btn" onclick="undoTurn()">↶ @@back@@</button><button id="setup-open">⚙ @@partySetup@@</button><button id="screen-mode" hidden>⛶</button></nav></header>
+<div class="road"><div id="progress" class="track"></div><svg viewBox="0 0 74 60" stroke="#35233a" stroke-width="4" fill="#ab6336"><path d="M10 43H64V50H10ZM21 43L36 17 52 43Z"/><path d="M10 13L64 39" stroke-width="7"/><circle cx="12" cy="10" r="8" fill="#696378"/><circle cx="20" cy="51" r="8"/><circle cx="54" cy="51" r="8"/></svg></div>
+<section id="teams"></section><section id="mission" class="paper"></section>
+<footer><button onclick="document.querySelector('dialog').showModal()">@@battleLog@@</button><div id="error" role="alert" class="error"></div><button class="go" onclick="applyTurn()">@@endTurn@@ ➜</button></footer></main>
+<div id="dice-stage" role="status" hidden></div>
+<dialog><header><h2>@@battleLog@@</h2><button onclick="this.closest('dialog').close()">@@close@@ ×</button></header>
+<p>@@holdOutFor10Turns@@ = @@wallsSuppliesFuelMorale2@@.</p>
+<div id="tabs"></div><div id="history-table"></div><div id="notes"></div></dialog><dialog id="party-setup" aria-labelledby="setup-title"></dialog><link rel="stylesheet" href="settings.css">
+<style>
+header nav{flex-wrap:wrap}
+
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --castle-panel:#192337;
+  --castle-edge:#526885;
+  --castle-text:#fff2d2;
+}
+[data-theme=dark] body {background:#09142b;color:var(--castle-text)}
+[data-theme=dark] #world {filter:brightness(.37) saturate(.78) hue-rotate(22deg)}
+[data-theme=dark] :is(.paper,dialog,.bubble,.result,.delta,table) {
+  background:var(--castle-panel);
+  color:var(--castle-text);
+  border-color:var(--castle-edge);
+  box-shadow:0 5px 18px #080e2080;
+}
+[data-theme=dark] button {
+  background:linear-gradient(#384962,#23324c);
+  color:var(--castle-text);
+  border-color:var(--castle-edge);
+  box-shadow:0 3px #0a1123;
+}
+[data-theme=dark] .board {
+  background:linear-gradient(color-mix(in srgb,var(--c) 50%,#172339),#121d30);
+  border-color:var(--c);
+}
+[data-theme=dark] :is(.stat,.card) {
+  background:#22324a;
+  border-color:var(--castle-edge);
+  box-shadow:0 3px #0e1828;
+}
+[data-theme=dark] .card.risk {background:#392d27;border-color:#e9a741}
+[data-theme=dark] .out:last-child {background:#674618}
+[data-theme=dark] .title p {color:#d5e2f5}
+[data-theme=dark] .pos {color:#85f1ac}
+[data-theme=dark] .neg {color:#ff9b98}
+[data-theme=dark] :is(.score,.active,.choice.selected,.go,.win) {
+  color:#321f1b;
+  background:linear-gradient(#ffdf75,#ffaf29);
+  border-color:#ffc54d;
+}
+[data-theme=dark] .good {background:#164831}
+[data-theme=dark] .bad {background:#702934}
+[data-theme=dark] :is(td,th) {border-color:var(--castle-edge)}
+[data-theme=dark] #party-setup :is(input,select) {background:#23324c;color:var(--castle-text)}
+</style><script src="rules.js"></script><script src="language.js"></script><script>
+function teamName(t){return t.customName?esc(t.name).replaceAll('@','&#64;'):esc(t.name)}
+
+const {scene,START,LETTERS,TURNS,RISKS,RESOURCE_NAMES,describeEffect,freshTeams,score,updateFallenTeams}=gameModule.view
+let match,persist,state
+function session(){return match.data.session}
+function availableChoices(i){return gameModule.actions(session(),state.teams[i].id).map(c=>c.action)}
+function decisions(){return gameModule.commands(session().position)}
+function migrateFortress(old){
+ if(old.version!==1)throw Error('Unknown fortress save')
+ const previous=old.state
+ const snapshots=[...previous.history,previous]
+ upgradeSave(previous,snapshots,freshTeams().map(t=>t.name))
+ const {turnIndex,teams,history,muted,showEffects,tabTeamId}=previous
+ const overrides={}
+ for(const team of teams)for(const step of team.steps){
+   const roll=Number(step.note.match(/🎲 ([1-6])/)?.[1])
+   if(!roll)continue
+   const entry=overrides[step.turn-1]??={draws:{}}
+   entry.draws['die:'+team.id]=(roll-0.5)/6
+ }
+ return {position:{turnIndex,teams},history,preferences:{muted,showEffects,tabTeamId},overrides}
+}
+function bindPosition(){
+ state={showEffects:true,tabTeamId:0,error:'',...match.data.preferences,...session().position}
+}
+function saveGame(){
+ const {muted,showEffects,tabTeamId}=state
+ match.data.preferences={...match.data.preferences,muted,showEffects,tabTeamId}
+ return persist(match.data)
+}
+
+    function selectChoice(teamIndex, choice) {
+      if (state.teams[teamIndex].fallen || !availableChoices(teamIndex).includes(choice)) return;
+      playSound('wood'); state.teams[teamIndex].choice = choice;
+      state.error = '';
+      render();
+    }
+
+    function toggleEffects() {
+      state.showEffects = !state.showEffects;
+      render();
+    }
+
+    function resolveTurn(deferRender=false) {
+      updateFallenTeams(state)
+      const current=session(), commands=decisions()
+      const error=gameModule.validate(current,commands)
+      if(error){
+        if(error==='finished')return
+        state.error=error==='invalid-action'?'@@chooseABOrC@@.':error
+        render()
+        return
+      }
+      match.commit(commands)
+      bindPosition()
+      if(deferRender)saveGame()
+      else render()
+      return true
+    }
+
+    function undoTurn() {
+      if(!match.undo())return
+      bindPosition()
+      render()
+    }
+
+    const fmt = (v) => v > 0 ? `<span class="pos">+${v}</span>` : v < 0 ? `<span class="neg">${v}</span>` : '0';
+
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+const svg=art=>`<svg viewBox="0 0 64 64" aria-hidden="true" stroke="#38263b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#ffbc30">${art}</svg>`;
+const icons=[
+'<path fill="#c7c9dd" d="M10 55L14 23 9 20V7H20V14H27V7H37V14H44V7H55V20L50 23 54 55Z"/><path fill="#605169" d="M26 55V40Q32 30 38 40V55M16 24H49M17 32H24M40 44H52"/>',
+'<path fill="#fff6db" d="M24 36L11 44Q0 41 4 51L10 53Q14 65 21 55L20 50 32 42Z"/><path fill="#d96525" d="M15 35Q31 -7 53 12Q74 34 32 49Z"/><path stroke="#ffce69" stroke-width="6" d="M30 25Q37 15 43 17"/>',
+'<path fill="#ff5d20" d="M31 3Q60 20 54 43Q43 67 17 54Q1 42 15 19L21 29Q33 16 31 3Z"/><path fill="#ffe551" stroke="none" d="M28 56Q16 48 32 28Q33 38 39 37Q48 54 28 56"/>',
+'<path fill="#dadff2" d="M14 44L46 7 58 5 56 18 21 50Z"/><path d="M8 33L32 54M10 56L20 45" stroke-width="7"/><path fill="#eee5ff" d="M50 44L18 7 6 5 8 18 43 50Z"/><path d="M56 33L32 54M54 56L44 45" stroke-width="7"/>',
+'<path d="M21 13H5Q4 36 24 34M43 13H59Q60 36 40 34M29 37V51H17V59H47V51H35V37"/><path d="M14 6H50Q50 43 32 43Q14 43 14 6Z"/><path fill="#fff6a6" d="M32 12L36 20 44 21 38 27 39 34 32 30 25 34 26 27 20 21 28 20Z"/>'
+];
+icons.push(
+ '<path stroke="#744022" stroke-width="9" d="M12 57L41 20"/><path fill="#aebccc" d="M12 17L27 1 61 29 46 46Z"/><path stroke="white" d="M27 9L48 26"/>',
+ '<path fill="#a45a22" d="M6 18Q32 7 58 18V51Q32 63 6 51Z"/><path fill="#534559" d="M6 18L18 5 30 10 44 3 58 18Q32 30 6 18Z"/><path d="M7 31Q32 41 57 31M7 45Q32 55 57 45"/>',
+ '<path d="M12 59V5" stroke-width="6"/><path fill="#e73735" d="M13 7Q28 1 58 11L45 23 58 38Q32 26 13 34Z"/>'
+);
+function knight(mood=0,prop=0){
+return svg(`<path fill="#e94b37" d="M26 15Q16 -3 48 3L55 14 39 10 32 19Z"/><path fill="#8899b9" d="M7 61Q8 44 30 44T56 61Z"/><rect x="11" y="17" width="41" height="35" rx="16" fill="#ffc78c"/><path fill="#bdcee0" d="M7 33Q10 11 31 11T56 33L36 30 31 37 26 30Z"/><path stroke="white" d="M18 23L23 19"/><path d="M21 36v2m19-2v2M24 44q7 ${mood<0?-7:8} 14 0" fill="none"/><g transform="translate(37 31) scale(.49)">${icons[prop]}</g>`);
+}
+function crest(i){
+ return svg(`<path fill="#ffe181" d="M4 6H60L56 40Q49 54 32 61Q15 54 8 40Z"/><text x="32" y="41" font-size="34" text-anchor="middle" fill="#34223a" stroke="none">${party.design(match.data,i).badge}</text>`)
+}
+function castle(t){
+ const high=t.walls>=15,broken=t.walls<10,ruin=t.fallen,low=t.walls<5;
+ const flag='<path d="M0 0V-33" /><path fill="var(--c)" d="M0 -32Q13 -39 33 -29L24 -21 31 -14Q18 -21 0 -15Z"/>';
+ function tower(x,h,roof){
+ return `<g transform="translate(${x} ${171-h})"><path fill="#e9d6bd" d="M-27 0H27L31 ${h}H-31Z"/><path fill="#af9fa5" stroke="none" d="M9 2H25L29 ${h-2}H14Z"/>${roof?`<g transform="translate(0 -31)">${flag}</g><path fill="var(--c)" d="M-36 7L0 -37 36 7Z"/><path stroke="var(--d)" d="M-22 -4H23M-10 -19H11"/>`:'<path fill="#f5e7ce" d="M-33 10V-13H-19V-5H-6V-13H6V-5H19V-13H33V10Z"/>'}
+ ${h>48?'<path fill="#453649" d="M-5 41V24Q0 15 5 24V41Z"/><path stroke="#9c7d78" d="M-23 48H-11M12 52H23"/>':''}</g>`;
+ }
+ return `<svg class="scene" viewBox="0 0 340 185" aria-hidden="true" stroke="#39263c" stroke-width="4" stroke-linejoin="round">
+ <ellipse cx="170" cy="172" rx="162" ry="11" fill="#42734c" stroke="none"/>
+ ${ruin?'':tower(170,high?98:90,true)}
+ ${high&&!ruin?tower(101,86,true)+tower(239,86,true):''}
+ <path fill="#c4b4b2" d="M48 168V89H74V76H94V89H117V76H139V89H159V76H181V89H202V76H224V89H246V76H266V89H292V168Z" transform="${ruin?'translate(0 126) scale(1 .25)':''}"/>
+ ${tower(53,ruin?24:high?100:80,!broken)}${tower(287,ruin?30:broken?47:83,!broken)}
+ ${ruin?'':`<path fill="#f3dfc2" d="M125 171V116Q170 69 215 116V171Z"/><path fill="#83442a" d="M143 171V131Q170 101 197 131V171Z"/><path d="M170 119V170M144 140H157M182 140H196M143 158H157M182 158H196"/><path fill="var(--c)" d="M91 99H115V131L103 142 91 131ZM225 99H249V131L237 142 225 131Z"/>`}
+ ${broken&&!ruin?'<path fill="none" d="M43 10l12 13-12 10 18 17" transform="translate(0 90)"/><path fill="#544557" d="M250 164l18-23 14 23Z"/>':''}
+ ${low||ruin?'<g fill="#544659" opacity=".78" stroke="none"><circle cx="283" cy="98" r="16"/><circle cx="275" cy="76" r="21"/><circle cx="299" cy="49" r="24"/></g><path fill="#ff7629" d="M266 119L271 87 282 99 291 73 305 119Z"/>':''}
+ </svg>`;
+}
+$('woods').innerHTML=localize(Array.from({length:26},(_,i)=>`<use href="#pine" transform="translate(${i%2?1440-i*24:i*24} ${202+i*4}) scale(${.6+i%4*.18})"/>`).join(''));
+let audio, busy=false, feedback=false, timer;
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function playSound(type){
+ if(state.muted||!window.AudioContext)return;
+ audio??=new AudioContext();
+ if(audio.state==='suspended')audio.resume();
+ const tones={wood:[210,112],dice:[401,254,337,203,421,239],gold:[990,1360,1780],fall:[103,82,69,45],victory:[392,523,659,784,1046]}[type];
+ tones.forEach((freq,i)=>{
+ const o=audio.createOscillator(),g=audio.createGain(),start=audio.currentTime+i*(type==='victory'?.14:.065);
+ o.type=type==='fall'?'sawtooth':'triangle';o.frequency.value=freq;
+ g.gain.setValueAtTime(.085,start);g.gain.exponentialRampToValueAtTime(.0001,start+(['wood','dice'].includes(type)?.08:.46));
+ o.connect(g).connect(audio.destination);o.start(start);o.stop(start+.5);
+ });
+}
+function soundToggle(){state.muted=!state.muted;playSound('wood');render()}
+function burst(x){
+ if(reduced())return;
+ for(let i=0;i<36;i++){
+ const el=document.createElement('span');el.className='particle';el.textContent=localize(['★','🪙','✦','🎉'][i%4]);
+ el.style.cssText=`left:${x+Math.random()*25-12}%;top:${Math.random()*26}%;--dx:${Math.random()*320-160}px`;
+ document.body.append(el);setTimeout(()=>el.remove(),1800);
+ }
+}
+const faces='⚀⚁⚂⚃⚄⚅';
+function applyTurn(){
+ if(busy)return;
+ if(gameModule.results(session()).finished)return
+ const fallen=state.teams.map(t=>t.fallen)
+ if(!resolveTurn(true))return
+ const rolls=state.teams.map(t=>{
+   const step=t.steps.at(-1)
+   return step?.turn===state.turnIndex&&step.roll?step:null
+ })
+ clearTimeout(timer);
+ function settle(){
+ busy=false
+ feedback=true;render();feedback=false;
+ if(state.teams.some((t,i)=>t.fallen&&!fallen[i]))playSound('fall');
+ if(state.turnIndex===session().settings.rounds&&state.teams.some(t=>!t.fallen)){burst(50);playSound('victory')}
+ document.querySelectorAll('.win').forEach(el=>{burst(el.closest('.team')===document.querySelector('.team')?25:75);playSound('gold')});
+ timer=setTimeout(()=>document.querySelectorAll('.bubble,.delta').forEach(el=>el.remove()),2700);
+ }
+ if(!rolls.some(Boolean)||reduced()){settle();return}
+ busy=true
+ playSound('dice')
+ showDice(rolls,i=>party.design(match.data,i),i=>teamName(state.teams[i]),settle)
+}
+function reaction(t){
+ const step=t.steps.at(-1);
+ if(!step||step.turn!==state.turnIndex||t.fallen)return '';
+ const n=step.roll??Number(step.note.match(/🎲 (\d)/)?.[1]||0);
+ const tier=step.tier??(n===6?2:n<4?0:1)
+ const line=tier===2?'@@whatAHaul@@!':t.walls<5?'@@whereDidOurTowerGo@@?!':t.supplies<4?'@@porridgeWithoutOatsAgain@@?':n&&tier===0?'@@myHelmetSCrooked@@!':t.spirit>=10?'@@weCanTakeThemBarehanded@@!':'';
+ return (n?`<div class="result ${tier===2?'win':tier===0?'bad':'good'}"><strong>${faces[n-1]}</strong>${tier===2?'@@jackpot@@!':tier===0?'@@failed@@!':'@@success@@!'}</div>`:'')+(feedback&&line?`<div class="bubble">${knight(tier===0?-1:1,3)}${line}</div>`:'');
+}
+function illustration(r,j,item){
+ if(r!==0)return knight(1,item);
+ if(j===1)return svg('<path fill="#f6a86a" d="M8 28Q2 53 29 58Q58 58 52 27Z"/><path fill="#863782" d="M5 28Q10 5 25 7L39 3 35 11Q49 10 55 30Z"/><path fill="none" d="M15 34L21 37M34 37L41 34M19 44Q27 51 37 41"/><g transform="translate(36 33) scale(.45)">'+icons[6]+'</g>');
+ if(j===2)return knight(1,7).replace('M21 36v2m19-2v2','M19 37h5m14 0h5').replace('</svg>','<text x="44" y="21" stroke="none" fill="#532952" font-size="18">Z</text></svg>');
+ return knight(1,5);
+}
+function card(k,j){
+ const r=scene(state),opt=TURNS[r].options[k],risk=RISKS[r],dice=risk[0]===k;
+ const item=[[5,6,7],[3,0,3],[1,3,0],[2,0,2],[2,2,0],[3,2,0],[1,1,1],[0,3,3],[3,0,2],[2,0,3]][TURNS[r].illustration][j];
+ return `<div class="card ${dice?'risk':''}">${dice?'<span class="corner">⚄</span>':''}<h3>${illustration(TURNS[r].illustration,j,item)}${LETTERS[k]}) ${opt.title}</h3>
+ ${!state.showEffects?'':dice?'<div>'+[1,3,5].map((n,i)=>`<div class="out"><b>${TURNS[r].ranges[i]}</b><span title="${risk[n]}">${describeEffect(risk[n+1])}</span></div>`).join('')+'</div>':`<div class="fx">${opt.effect}</div>`}</div>`;
+}
+function teamCard(t,i,finished){
+ const last=t.steps.at(-1),choices=finished?[]:availableChoices(i);
+ const design=party.design(match.data,i)
+ return `<article style="--c:${design.dark};--d:color-mix(in srgb,${design.dark},black 28%)" class="team ${feedback?'fresh':''} ${t.fallen?'fallen':''}">${reaction(t)}${castle(t)}<div class="board">
+ <div class="name">${crest(i)}<input aria-label="@@teamName@@ ${i+1}" value="${teamName(t)}" maxlength="30" oninput="state.teams[${i}].customName=true;state.teams[${i}].name=this.value;saveGame()" ${t.fallen?'disabled':''}><span class="score">★ ${score(t)}</span></div>
+ <div class="stats">${Object.keys(RESOURCE_NAMES).map((key,j)=>{
+ const delta=feedback&&last?.turn===state.turnIndex?last[['dWalls','dSupplies','dEnergy','dSpirit'][j]]:0;
+ return `<div class="stat ${t[key]<3?'low':''}">${svg(icons[j])}<small>${RESOURCE_NAMES[key]}${j===3?' ×2':''}</small><b>${t[key]}</b>${delta?`<span class="delta">${fmt(delta)}</span>`:''}</div>`
+ }).join('')}</div>
+ ${finished||t.fallen?'':`<div class="choices">${Object.keys(LETTERS).map(k=>`<button class="choice ${t.choice===k?'selected':''}" aria-pressed="${t.choice===k}" ${choices.includes(k)?'':'disabled'} onclick="selectChoice(${i},'${k}')">${LETTERS[k]}</button>`).join('')}</div>`}</div>
+ ${t.fallen?'<div class="stamp">@@fortressFallen@@</div>':''}</article>`;
+}
+function fit(){
+ const board=document.querySelector('main');
+ board.style.zoom=1;
+ if(innerWidth>820)board.style.zoom=Math.min(1,(innerHeight-3)/board.offsetHeight);
+}
+window.addEventListener('resize',fit);
+function render(){
+ if(!match)return
+ party.paint(match.data)
+ updateFallenTeams(state);saveGame();
+ const result=gameModule.results(session()),live=state.teams.filter(t=>result.winners.includes(t.id));
+ const r=scene(state),end=result.finished
+ const route=state.schedule?.ids??state.route??TURNS.slice(0,10)
+ $('audio').textContent=localize(state.muted?'@@soundOff@@.':'@@soundOn@@.');
+ $('undo-btn').disabled=!match.data.journal.length;
+ $('toggle-effects').textContent=localize(state.showEffects?'@@hideEffects@@':'@@showEffects@@');
+ $('progress').innerHTML=localize(route.map((t,i)=>`<span aria-label="@@turn@@ ${i+1}" class="shield ${i<state.turnIndex?'done':i===state.turnIndex?'now':''}">${i===state.turnIndex?knight():''}${i+1}</span>`).join(''));
+ $('teams').innerHTML=localize(state.teams.map((t,i)=>teamCard(t,i,end)).join(''));
+ $('error').textContent=localize(state.error);
+ document.querySelector('.go').hidden=end;
+ if(end){
+ const draw=live.length>1;
+ $('mission').innerHTML=localize(`<div class="final">${live.length?svg(icons[4]):''}<h2>${!live.length?'@@bothFortressesFell@@':draw?'@@draw@@! '+live.map(teamName).join(', '):'⚑ @@winner@@ — '+teamName(live[0])+'!'}</h2></div>`);
+ }else $('mission').innerHTML=localize(`<div class="title"><h2>${TURNS[r].title}</h2><p>${TURNS[r].desc}</p></div><div class="cards">${Object.keys(LETTERS).map(card).join('')}</div>`);
+ fit();
+      document.getElementById('tabs').innerHTML = localize(state.teams.map(t =>
+        `<button type="button" class="tab ${t.id === state.tabTeamId ? 'active' : ''}" onclick="state.tabTeamId=${t.id};render()">${teamName(t)} (${score(t)}★)</button>`
+      ).join(''));
+
+      const team = state.teams.find(t => t.id === state.tabTeamId) || state.teams[0];
+      const start = state.start ?? START;
+      const startScore = score(start);
+      document.getElementById('history-table').innerHTML = localize(`
+        <table>
+          <thead>
+            <tr>
+              <th>@@resource@@</th>
+              <th>@@start@@</th>
+              ${team.steps.map(s => `<th>@@turn@@ ${s.turn}</th>`).join('')}
+              <th>@@total@@</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>@@choice@@</td><td>—</td>${team.steps.map(s => `<td><strong>${s.choice}</strong></td>`).join('')}<td>${team.steps.length}/${session().settings.rounds}</td></tr>
+            <tr><td>@@walls@@</td><td>${start.walls}</td>${team.steps.map(s => `<td>${fmt(s.dWalls)}</td>`).join('')}<td>${team.walls}</td></tr>
+            <tr><td>@@supplies@@</td><td>${start.supplies}</td>${team.steps.map(s => `<td>${fmt(s.dSupplies)}</td>`).join('')}<td>${team.supplies}</td></tr>
+            <tr><td>@@fuel@@</td><td>${start.energy}</td>${team.steps.map(s => `<td>${fmt(s.dEnergy)}</td>`).join('')}<td>${team.energy}</td></tr>
+            <tr><td>@@morale@@</td><td>${start.spirit}</td>${team.steps.map(s => `<td>${fmt(s.dSpirit)}</td>`).join('')}<td>${team.spirit}</td></tr>
+            <tr><td>@@score@@ ★</td><td>${startScore}</td>${team.steps.map(s => `<td>${fmt(s.dWalls + s.dSupplies + s.dEnergy + s.dSpirit * 2)}</td>`).join('')}<td>${score(team)}</td></tr>
+          </tbody>
+        </table>
+      `);
+
+      document.getElementById('notes').innerHTML = localize(team.steps.length
+        ? [...team.steps].reverse().map(s => `<div><strong>@@turn@@ ${s.turn} [${s.choice}]:</strong> ${esc(s.note)}</div>`).join('')
+        : '<div>@@historyWillAppearAfterThe@@.</div>');
+    }
+
+    mountMatch(gameModule,migrateFortress,(restored,write,fresh)=>{
+      match=restored
+      persist=write
+      bindPosition()
+      render()
+      party.install(()=>match.data,(...args)=>{
+        match=party.configure(match,...args)
+        bindPosition()
+        render()
+      },fresh)
+    })
+  </script>
+</body>
+</html>

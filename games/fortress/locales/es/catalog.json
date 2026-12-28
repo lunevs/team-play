@@ -1,0 +1,7 @@
+{
+  "title": "Defensa de la fortaleza",
+  "category": "Estrategia",
+  "description": "Refuerza las murallas, administra las provisiones y resiste hasta el fin del asedio.",
+  "instructions": "En cada ronda cada equipo elige una de tres órdenes. A veces conviene cooperar o arriesgarse a tirar el dado.",
+  "goal": "Una fortaleza cae cuando se queda sin opciones. Las que resisten suman murallas, provisiones, combustible y el doble de la moral. Gana el equipo con más puntos."
+}

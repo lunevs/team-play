@@ -1,0 +1,6983 @@
+{
+  "$schema": "../../packages/engine/scenarios/pack.schema.json",
+  "version": 1,
+  "templates": {
+    "scouting": {
+      "rule": "scouting",
+      "illustration": "scouting",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@reinforceThePalisadeAndGates@@",
+          "effect": "-2 @@supplies3Walls@@",
+          "delta": {
+            "walls": 3,
+            "supplies": -2
+          }
+        },
+        {
+          "id": "B",
+          "label": "@@buyPitchAndCoalFor@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@badBargain@@",
+              "delta": {
+                "supplies": -3,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@usefulSupplies@@",
+              "delta": {
+                "supplies": -2,
+                "energy": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@fuelCaravan@@",
+              "delta": {
+                "supplies": 4,
+                "energy": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "@@inspectTheGarrison@@",
+          "effect": "-1 @@supplies1Morale@@",
+          "delta": {
+            "supplies": -1,
+            "spirit": 1
+          }
+        }
+      ]
+    },
+    "skirmish": {
+      "rule": "skirmish",
+      "illustration": "skirmish",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@fireBackFromTheWalls@@",
+          "effect": "-2 @@fuel1Walls1Morale@@",
+          "delta": {
+            "walls": -1,
+            "energy": -2,
+            "spirit": 1
+          }
+        },
+        {
+          "id": "B",
+          "label": "@@takeCoverBehindShields@@",
+          "effect": "-2 @@walls1Supplies@@",
+          "delta": {
+            "walls": -2,
+            "supplies": 1
+          }
+        },
+        {
+          "id": "C",
+          "label": "@@sendOutTheCavalry@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@raidRepelled@@",
+              "delta": {
+                "supplies": -3,
+                "walls": -2,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@enemyRetreated@@",
+              "delta": {
+                "supplies": -2,
+                "spirit": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@capturedAnEnemyConvoy@@",
+              "delta": {
+                "supplies": 10,
+                "energy": 4,
+                "spirit": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "caravan": {
+      "rule": "caravan",
+      "illustration": "caravan",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@splitTheCargoFairlyAlliance@@)",
+          "effect": "@@both@@ [@@choiceA@@]: +3 @@supplies2Fuel1Morale@@"
+        },
+        {
+          "id": "B",
+          "label": "@@seizeTheConvoy@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@theConvoyWasATrap@@",
+              "delta": {
+                "energy": -3,
+                "spirit": -2
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@convoyCaptured@@",
+              "delta": {
+                "energy": -2,
+                "supplies": 5
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@richSpoils@@",
+              "delta": {
+                "supplies": 12,
+                "energy": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "@@guardYourWalls@@",
+          "effect": "+1 @@walls1Fuel@@",
+          "delta": {
+            "walls": 1,
+            "energy": 1
+          }
+        }
+      ]
+    },
+    "rain": {
+      "rule": "rain",
+      "illustration": "rain",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@coverTheStoresAndDry@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@fuelSoaked@@",
+              "delta": {
+                "energy": -4,
+                "supplies": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@storesSaved@@",
+              "delta": {
+                "energy": -2,
+                "supplies": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@foundADryReserve@@",
+              "delta": {
+                "supplies": 8,
+                "energy": 6
+              }
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "@@sealTheCracksWithMortar@@",
+          "effect": "-2 @@supplies3Walls@@",
+          "delta": {
+            "walls": 3,
+            "supplies": -2
+          }
+        },
+        {
+          "id": "C",
+          "label": "@@standWatchWithTorches@@",
+          "effect": "-1 @@fuel1Supplies2Walls@@",
+          "delta": {
+            "walls": 2,
+            "supplies": -1,
+            "energy": -1
+          }
+        }
+      ]
+    },
+    "beacon": {
+      "rule": "beacon",
+      "illustration": "beacon",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@lightUpTheNeighboringApproaches@@",
+          "effect": "-2 @@fuel2MoraleBoth@@ [@@choiceA@@]: +1 @@walls@@)"
+        },
+        {
+          "id": "B",
+          "label": "@@saveFuelForYourself@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@fuelSpoiled@@",
+              "delta": {
+                "energy": -2,
+                "spirit": -2
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@fuelSaved@@",
+              "delta": {
+                "energy": 3
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@secretStorehouseFound@@",
+              "delta": {
+                "energy": 12,
+                "supplies": 3
+              }
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "@@reinforceGatesAndBarricades@@",
+          "effect": "-1 @@supplies2Walls@@",
+          "delta": {
+            "walls": 2,
+            "supplies": -1
+          }
+        }
+      ]
+    },
+    "siege": {
+      "rule": "siege",
+      "illustration": "siege",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@launchACounterattack@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@counterattackFailed@@",
+              "delta": {
+                "walls": -4,
+                "supplies": -2,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeEnginesDestroyed@@",
+              "delta": {
+                "walls": -2,
+                "supplies": -1,
+                "spirit": 5
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@enemyGearCaptured@@",
+              "delta": {
+                "walls": 6,
+                "supplies": 6,
+                "energy": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "@@setFireToTheApproaches@@",
+          "effect": "-4 @@fuel2Walls1Morale@@",
+          "delta": {
+            "walls": 2,
+            "energy": -4,
+            "spirit": 1
+          }
+        },
+        {
+          "id": "C",
+          "label": "@@retreatToTheInnerWalls@@",
+          "effect": "-3 @@walls2Fuel@@",
+          "delta": {
+            "walls": -3,
+            "energy": 2
+          }
+        }
+      ]
+    },
+    "provisions": {
+      "rule": "provisions",
+      "illustration": "provisions",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@shareRationsEqually@@",
+          "effect": "-2 @@supplies3Morale@@",
+          "delta": {
+            "supplies": -2,
+            "spirit": 3
+          }
+        },
+        {
+          "id": "B",
+          "label": "@@raidForSupplies@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@ambush@@",
+              "delta": {
+                "energy": -2,
+                "spirit": -2
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@suppliesDelivered@@",
+              "delta": {
+                "supplies": 4,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@largeStorehouseFound@@",
+              "delta": {
+                "supplies": 14,
+                "energy": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "@@strictRationing@@",
+          "effect": "-1 @@fuel2Supplies2Morale@@",
+          "delta": {
+            "supplies": 2,
+            "energy": -1,
+            "spirit": -2
+          }
+        }
+      ]
+    },
+    "sabotage": {
+      "rule": "sabotage",
+      "illustration": "sabotage",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@setTrapsAndPostGuards@@",
+          "effect": "-2 @@fuel1Supplies3Walls@@",
+          "delta": {
+            "walls": 3,
+            "supplies": -1,
+            "energy": -2
+          }
+        },
+        {
+          "id": "B",
+          "label": "@@soundTheAlarm@@",
+          "effect": "-2 @@morale2Walls1Fuel@@",
+          "delta": {
+            "walls": 2,
+            "energy": 1,
+            "spirit": -2
+          }
+        },
+        {
+          "id": "C",
+          "label": "@@scoutTheEnemyPositions@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@scoutsAmbushed@@",
+              "delta": {
+                "energy": -3,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@enemyPlansRevealed@@",
+              "delta": {
+                "energy": -1,
+                "walls": 2,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@secretEnemyPassageFound@@",
+              "delta": {
+                "walls": 8,
+                "supplies": 4,
+                "spirit": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "volley": {
+      "rule": "volley",
+      "illustration": "volley",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@holdTheWallAtAll@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@enemyBrokeThrough@@",
+              "delta": {
+                "walls": -4,
+                "energy": -3,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@wallHeld@@",
+              "delta": {
+                "walls": -2,
+                "energy": -1,
+                "spirit": 5
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@assaultRepelled@@",
+              "delta": {
+                "walls": 7,
+                "energy": 5,
+                "spirit": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "@@reinforceTheMainTower@@",
+          "effect": "-2 @@supplies3Walls1Morale@@",
+          "delta": {
+            "walls": 3,
+            "supplies": -2,
+            "spirit": -1
+          }
+        },
+        {
+          "id": "C",
+          "label": "@@fireTogetherAtTheSiege@@",
+          "effect": "@@both@@ [@@choiceC@@]: -2 @@fuel1Supplies4Walls@@"
+        }
+      ]
+    },
+    "dawn": {
+      "rule": "dawn",
+      "illustration": "dawn",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@lightAllBeaconsAndHold@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@beaconsWentOut@@",
+              "delta": {
+                "energy": -4,
+                "supplies": -2,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@helpSpottedTheSignal@@",
+              "delta": {
+                "energy": -2,
+                "spirit": 5
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@reinforcementsBroughtSupplies@@",
+              "delta": {
+                "supplies": 8,
+                "energy": 8,
+                "spirit": 4
+              }
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "@@barricadeThePassages@@",
+          "effect": "-2 @@morale3Walls1Supplies@@",
+          "delta": {
+            "walls": 3,
+            "supplies": 1,
+            "spirit": -2
+          }
+        },
+        {
+          "id": "C",
+          "label": "@@raiseBannersOnTheWalls@@",
+          "effect": "-2 @@walls3Morale1Fuel@@",
+          "delta": {
+            "walls": -2,
+            "energy": 1,
+            "spirit": 3
+          }
+        }
+      ]
+    },
+    "patrol": {
+      "rule": "guard",
+      "illustration": "scouting",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@patrolFree@@",
+          "effect": "+1 @@morale@@",
+          "delta": {
+            "spirit": 1
+          }
+        },
+        {
+          "id": "B",
+          "label": "@@buyPitchAndCoalFor@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@badBargain@@",
+              "delta": {
+                "supplies": -3,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@usefulSupplies@@",
+              "delta": {
+                "supplies": -2,
+                "energy": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@fuelCaravan@@",
+              "delta": {
+                "supplies": 4,
+                "energy": 10
+              }
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "@@inspectTheGarrison@@",
+          "effect": "-1 @@supplies1Morale@@",
+          "delta": {
+            "supplies": -1,
+            "spirit": 1
+          }
+        }
+      ]
+    },
+    "pantry": {
+      "rule": "provisions",
+      "illustration": "provisions",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@pantryFree@@",
+          "effect": "+1 @@morale@@",
+          "delta": {
+            "spirit": 1
+          }
+        },
+        {
+          "id": "B",
+          "label": "@@raidForSupplies@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@ambush@@",
+              "delta": {
+                "energy": -2,
+                "spirit": -2
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@suppliesDelivered@@",
+              "delta": {
+                "supplies": 4,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@largeStorehouseFound@@",
+              "delta": {
+                "supplies": 14,
+                "energy": 2
+              }
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "label": "@@strictRationing@@",
+          "effect": "-1 @@fuel2Supplies2Morale@@",
+          "delta": {
+            "supplies": 2,
+            "energy": -1,
+            "spirit": -2
+          }
+        }
+      ]
+    },
+    "hail": {
+      "rule": "rain",
+      "illustration": "rain",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@coverTheStoresAndDry@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@fuelSoaked@@",
+              "delta": {
+                "energy": -4,
+                "supplies": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@storesSaved@@",
+              "delta": {
+                "energy": -2,
+                "supplies": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@foundADryReserve@@",
+              "delta": {
+                "supplies": 8,
+                "energy": 6
+              }
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "label": "@@hailFree@@",
+          "effect": "+1 @@morale@@",
+          "delta": {
+            "spirit": 1
+          }
+        },
+        {
+          "id": "C",
+          "label": "@@standWatchWithTorches@@",
+          "effect": "-1 @@fuel1Supplies2Walls@@",
+          "delta": {
+            "walls": 2,
+            "supplies": -1,
+            "energy": -1
+          }
+        }
+      ]
+    },
+    "tracks": {
+      "rule": "sabotage",
+      "illustration": "sabotage",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@tracksFree@@",
+          "effect": "+1 @@morale@@",
+          "delta": {
+            "spirit": 1
+          }
+        },
+        {
+          "id": "B",
+          "label": "@@soundTheAlarm@@",
+          "effect": "-2 @@morale2Walls1Fuel@@",
+          "delta": {
+            "walls": 2,
+            "energy": 1,
+            "spirit": -2
+          }
+        },
+        {
+          "id": "C",
+          "label": "@@scoutTheEnemyPositions@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@scoutsAmbushed@@",
+              "delta": {
+                "energy": -3,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@enemyPlansRevealed@@",
+              "delta": {
+                "energy": -1,
+                "walls": 2,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@secretEnemyPassageFound@@",
+              "delta": {
+                "walls": 8,
+                "supplies": 4,
+                "spirit": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "bells": {
+      "rule": "scouting",
+      "illustration": "scouting",
+      "choices": [
+        {
+          "label": "@@ordergate@@",
+          "delta": {
+            "walls": 4,
+            "supplies": -2
+          },
+          "effect": "+4 @@walls@@, -2 @@supplies@@",
+          "id": "A"
+        },
+        {
+          "label": "@@riskBells@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -1,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": -1,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 2,
+                "spirit": 5
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@orderfeast@@",
+          "delta": {
+            "supplies": -2,
+            "energy": -1,
+            "spirit": 3
+          },
+          "effect": "-2 @@supplies@@, -1 @@fuel@@, +3 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "barge": {
+      "rule": "scouting",
+      "illustration": "scouting",
+      "choices": [
+        {
+          "label": "@@orderchain@@",
+          "delta": {
+            "walls": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@walls@@, -1 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@riskBarge@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "supplies": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": -1,
+                "supplies": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 2,
+                "supplies": 10
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@orderration@@",
+          "delta": {
+            "supplies": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@supplies@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "timber": {
+      "rule": "scouting",
+      "illustration": "scouting",
+      "choices": [
+        {
+          "label": "@@orderbrace@@",
+          "delta": {
+            "walls": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@walls@@, -2 @@fuel@@",
+          "id": "A"
+        },
+        {
+          "label": "@@riskTimber@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "energy": -1,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "energy": 4,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "energy": 10,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@orderfire@@",
+          "delta": {
+            "energy": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@fuel@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "muster": {
+      "rule": "scouting",
+      "illustration": "scouting",
+      "choices": [
+        {
+          "label": "@@ordertrain@@",
+          "delta": {
+            "walls": 1,
+            "supplies": -2,
+            "spirit": 1
+          },
+          "effect": "+1 @@walls@@, -2 @@supplies@@, +1 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@riskMuster@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": 3,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 8,
+                "energy": 2
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@orderstone@@",
+          "delta": {
+            "walls": 3,
+            "supplies": -1,
+            "spirit": -1
+          },
+          "effect": "+3 @@walls@@, -1 @@supplies@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "orchard": {
+      "rule": "rain",
+      "illustration": "rain",
+      "choices": [
+        {
+          "label": "@@riskOrchard@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -1,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": 4,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 10,
+                "energy": 2
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderration@@",
+          "delta": {
+            "supplies": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@supplies@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderpatrol@@",
+          "delta": {
+            "walls": -1,
+            "supplies": -1,
+            "spirit": 2
+          },
+          "effect": "-1 @@walls@@, -1 @@supplies@@, +2 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "bridge": {
+      "rule": "siege",
+      "illustration": "siege",
+      "choices": [
+        {
+          "label": "@@riskBridge@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": 3,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 8,
+                "energy": 2
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderchain@@",
+          "delta": {
+            "walls": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@walls@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@ordergate@@",
+          "delta": {
+            "walls": 4,
+            "supplies": -2
+          },
+          "effect": "+4 @@walls@@, -2 @@supplies@@",
+          "id": "C"
+        }
+      ]
+    },
+    "kiln": {
+      "rule": "provisions",
+      "illustration": "provisions",
+      "choices": [
+        {
+          "label": "@@orderfire@@",
+          "delta": {
+            "energy": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@fuel@@, -1 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@riskKiln@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -1,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": -1,
+                "energy": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 2,
+                "energy": 10
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@orderbrace@@",
+          "delta": {
+            "walls": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@walls@@, -2 @@fuel@@",
+          "id": "C"
+        }
+      ]
+    },
+    "piper": {
+      "rule": "sabotage",
+      "illustration": "sabotage",
+      "choices": [
+        {
+          "label": "@@orderfeast@@",
+          "delta": {
+            "supplies": -2,
+            "energy": -1,
+            "spirit": 3
+          },
+          "effect": "-2 @@supplies@@, -1 @@fuel@@, +3 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@ordertrain@@",
+          "delta": {
+            "walls": 1,
+            "supplies": -2,
+            "spirit": 1
+          },
+          "effect": "+1 @@walls@@, -2 @@supplies@@, +1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskPiper@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": -1,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 2,
+                "spirit": 5
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "goats": {
+      "rule": "skirmish",
+      "illustration": "skirmish",
+      "choices": [
+        {
+          "label": "@@orderpatrol@@",
+          "delta": {
+            "walls": -1,
+            "supplies": -1,
+            "spirit": 2
+          },
+          "effect": "-1 @@walls@@, -1 @@supplies@@, +2 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderhay@@",
+          "delta": {
+            "walls": -1,
+            "supplies": 2,
+            "energy": 1
+          },
+          "effect": "-1 @@walls@@, +2 @@supplies@@, +1 @@fuel@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskGoats@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -1,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": 4,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 10,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "crane": {
+      "rule": "rain",
+      "illustration": "rain",
+      "choices": [
+        {
+          "label": "@@riskCrane@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": 3,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 8,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderstone@@",
+          "delta": {
+            "walls": 3,
+            "supplies": -1,
+            "spirit": -1
+          },
+          "effect": "+3 @@walls@@, -1 @@supplies@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderbrace@@",
+          "delta": {
+            "walls": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@walls@@, -2 @@fuel@@",
+          "id": "C"
+        }
+      ]
+    },
+    "rafts": {
+      "rule": "siege",
+      "illustration": "siege",
+      "choices": [
+        {
+          "label": "@@riskRafts@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "energy": -1,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "energy": 4,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "energy": 10,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderchain@@",
+          "delta": {
+            "walls": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@walls@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderfire@@",
+          "delta": {
+            "energy": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@fuel@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "banner": {
+      "rule": "provisions",
+      "illustration": "provisions",
+      "choices": [
+        {
+          "label": "@@ordertrain@@",
+          "delta": {
+            "walls": 1,
+            "supplies": -2,
+            "spirit": 1
+          },
+          "effect": "+1 @@walls@@, -2 @@supplies@@, +1 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@riskBanner@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -1,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": -1,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 2,
+                "spirit": 5
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@orderpatrol@@",
+          "delta": {
+            "walls": -1,
+            "supplies": -1,
+            "spirit": 2
+          },
+          "effect": "-1 @@walls@@, -1 @@supplies@@, +2 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "fish": {
+      "rule": "sabotage",
+      "illustration": "sabotage",
+      "choices": [
+        {
+          "label": "@@orderration@@",
+          "delta": {
+            "supplies": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@supplies@@, -1 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderchain@@",
+          "delta": {
+            "walls": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@walls@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskFish@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "supplies": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": -1,
+                "supplies": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 2,
+                "supplies": 10
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "ditch": {
+      "rule": "skirmish",
+      "illustration": "skirmish",
+      "choices": [
+        {
+          "label": "@@orderdig@@",
+          "delta": {
+            "walls": 4,
+            "supplies": -2,
+            "spirit": -1
+          },
+          "effect": "+4 @@walls@@, -2 @@supplies@@, -1 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderbrace@@",
+          "delta": {
+            "walls": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@walls@@, -2 @@fuel@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskDitch@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "supplies": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": 3,
+                "supplies": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 8,
+                "supplies": 2
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "tar": {
+      "rule": "rain",
+      "illustration": "rain",
+      "choices": [
+        {
+          "label": "@@riskTar@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": -1,
+                "energy": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 2,
+                "energy": 10
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderfire@@",
+          "delta": {
+            "energy": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@fuel@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderration@@",
+          "delta": {
+            "supplies": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@supplies@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "oath": {
+      "rule": "siege",
+      "illustration": "siege",
+      "choices": [
+        {
+          "label": "@@riskOath@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "energy": -1,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "energy": -1,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "energy": 2,
+                "spirit": 5
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderfeast@@",
+          "delta": {
+            "supplies": -2,
+            "energy": -1,
+            "spirit": 3
+          },
+          "effect": "-2 @@supplies@@, -1 @@fuel@@, +3 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@ordertrain@@",
+          "delta": {
+            "walls": 1,
+            "supplies": -2,
+            "spirit": 1
+          },
+          "effect": "+1 @@walls@@, -2 @@supplies@@, +1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "flock": {
+      "rule": "provisions",
+      "illustration": "provisions",
+      "choices": [
+        {
+          "label": "@@orderhay@@",
+          "delta": {
+            "walls": -1,
+            "supplies": 2,
+            "energy": 1
+          },
+          "effect": "-1 @@walls@@, +2 @@supplies@@, +1 @@fuel@@",
+          "id": "A"
+        },
+        {
+          "label": "@@riskFlock@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -1,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": 4,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 10,
+                "energy": 2
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@orderration@@",
+          "delta": {
+            "supplies": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@supplies@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "quarry": {
+      "rule": "sabotage",
+      "illustration": "sabotage",
+      "choices": [
+        {
+          "label": "@@orderstone@@",
+          "delta": {
+            "walls": 3,
+            "supplies": -1,
+            "spirit": -1
+          },
+          "effect": "+3 @@walls@@, -1 @@supplies@@, -1 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderpatrol@@",
+          "delta": {
+            "walls": -1,
+            "supplies": -1,
+            "spirit": 2
+          },
+          "effect": "-1 @@walls@@, -1 @@supplies@@, +2 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskQuarry@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": 3,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 8,
+                "energy": 2
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "peat": {
+      "rule": "skirmish",
+      "illustration": "skirmish",
+      "choices": [
+        {
+          "label": "@@orderdig@@",
+          "delta": {
+            "walls": 4,
+            "supplies": -2,
+            "spirit": -1
+          },
+          "effect": "+4 @@walls@@, -2 @@supplies@@, -1 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderfire@@",
+          "delta": {
+            "energy": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@fuel@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskPeat@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -1,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": -1,
+                "energy": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 2,
+                "energy": 10
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "falcon": {
+      "rule": "rain",
+      "illustration": "rain",
+      "choices": [
+        {
+          "label": "@@riskFalcon@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": -1,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 2,
+                "spirit": 5
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderpatrol@@",
+          "delta": {
+            "walls": -1,
+            "supplies": -1,
+            "spirit": 2
+          },
+          "effect": "-1 @@walls@@, -1 @@supplies@@, +2 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderfeast@@",
+          "delta": {
+            "supplies": -2,
+            "energy": -1,
+            "spirit": 3
+          },
+          "effect": "-2 @@supplies@@, -1 @@fuel@@, +3 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "bee": {
+      "rule": "siege",
+      "illustration": "siege",
+      "choices": [
+        {
+          "label": "@@riskBee@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -1,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": 4,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 10,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderration@@",
+          "delta": {
+            "supplies": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@supplies@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@ordersmoke@@",
+          "delta": {
+            "supplies": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@supplies@@, -2 @@fuel@@",
+          "id": "C"
+        }
+      ]
+    },
+    "smith": {
+      "rule": "provisions",
+      "illustration": "provisions",
+      "choices": [
+        {
+          "label": "@@orderbrace@@",
+          "delta": {
+            "walls": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@walls@@, -2 @@fuel@@",
+          "id": "A"
+        },
+        {
+          "label": "@@riskSmith@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": 3,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 8,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@ordertrain@@",
+          "delta": {
+            "walls": 1,
+            "supplies": -2,
+            "spirit": 1
+          },
+          "effect": "+1 @@walls@@, -2 @@supplies@@, +1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "shed": {
+      "rule": "sabotage",
+      "illustration": "sabotage",
+      "choices": [
+        {
+          "label": "@@orderfire@@",
+          "delta": {
+            "energy": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@fuel@@, -1 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderhay@@",
+          "delta": {
+            "walls": -1,
+            "supplies": 2,
+            "energy": 1
+          },
+          "effect": "-1 @@walls@@, +2 @@supplies@@, +1 @@fuel@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskShed@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "energy": -1,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "energy": 4,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "energy": 10,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "riddle": {
+      "rule": "skirmish",
+      "illustration": "skirmish",
+      "choices": [
+        {
+          "label": "@@orderfeast@@",
+          "delta": {
+            "supplies": -2,
+            "energy": -1,
+            "spirit": 3
+          },
+          "effect": "-2 @@supplies@@, -1 @@fuel@@, +3 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderpatrol@@",
+          "delta": {
+            "walls": -1,
+            "supplies": -1,
+            "spirit": 2
+          },
+          "effect": "-1 @@walls@@, -1 @@supplies@@, +2 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskRiddle@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -1,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": -1,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 2,
+                "spirit": 5
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "mole": {
+      "rule": "siege",
+      "illustration": "siege",
+      "choices": [
+        {
+          "label": "@@riskMole@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "supplies": -2
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": 3,
+                "supplies": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 8,
+                "supplies": 2
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderdig@@",
+          "delta": {
+            "walls": 4,
+            "supplies": -2,
+            "spirit": -1
+          },
+          "effect": "+4 @@walls@@, -2 @@supplies@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderstone@@",
+          "delta": {
+            "walls": 3,
+            "supplies": -1,
+            "spirit": -1
+          },
+          "effect": "+3 @@walls@@, -1 @@supplies@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "salt": {
+      "rule": "caravan",
+      "illustration": "caravan",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@shareStores@@",
+          "effect": "@@both@@ [@@choiceA@@]: +3 @@supplies2Fuel1Morale@@"
+        },
+        {
+          "label": "@@riskSalt@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -1,
+                "spirit": -2
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": 4,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 10,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@orderration@@",
+          "delta": {
+            "supplies": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@supplies@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "wax": {
+      "rule": "sabotage",
+      "illustration": "sabotage",
+      "choices": [
+        {
+          "label": "@@orderfire@@",
+          "delta": {
+            "energy": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@fuel@@, -1 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderwatch@@",
+          "delta": {
+            "walls": 1,
+            "energy": -1
+          },
+          "effect": "+1 @@walls@@, -1 @@fuel@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskWax@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -2,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": -1,
+                "energy": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 2,
+                "energy": 10
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "mask": {
+      "rule": "skirmish",
+      "illustration": "skirmish",
+      "choices": [
+        {
+          "label": "@@orderwatch@@",
+          "delta": {
+            "walls": 1,
+            "energy": -1
+          },
+          "effect": "+1 @@walls@@, -1 @@fuel@@",
+          "id": "A"
+        },
+        {
+          "label": "@@ordertrain@@",
+          "delta": {
+            "walls": 1,
+            "supplies": -2,
+            "spirit": 1
+          },
+          "effect": "+1 @@walls@@, -2 @@supplies@@, +1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskMask@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -2,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": -1,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 2,
+                "spirit": 5
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "ladder": {
+      "rule": "rain",
+      "illustration": "rain",
+      "choices": [
+        {
+          "label": "@@riskLadder@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "energy": -2
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": 3,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 8,
+                "energy": 2
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderarch@@",
+          "delta": {
+            "walls": 2,
+            "energy": -2,
+            "spirit": 1
+          },
+          "effect": "+2 @@walls@@, -2 @@fuel@@, +1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderstone@@",
+          "delta": {
+            "walls": 3,
+            "supplies": -1,
+            "spirit": -1
+          },
+          "effect": "+3 @@walls@@, -1 @@supplies@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "rats": {
+      "rule": "siege",
+      "illustration": "siege",
+      "choices": [
+        {
+          "label": "@@riskRats@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -2,
+                "supplies": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": -1,
+                "supplies": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 2,
+                "supplies": 10
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderration@@",
+          "delta": {
+            "supplies": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@supplies@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@ordersmoke@@",
+          "delta": {
+            "supplies": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@supplies@@, -2 @@fuel@@",
+          "id": "C"
+        }
+      ]
+    },
+    "pine": {
+      "rule": "beacon",
+      "illustration": "beacon",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@lightUpTheNeighboringApproaches@@",
+          "effect": "-2 @@fuel2MoraleBoth@@ [@@choiceA@@]: +1 @@walls@@)"
+        },
+        {
+          "label": "@@riskPine@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "energy": -1,
+                "spirit": -2
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "energy": 4,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "energy": 10,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@orderpatrol@@",
+          "delta": {
+            "walls": -1,
+            "supplies": -1,
+            "spirit": 2
+          },
+          "effect": "-1 @@walls@@, -1 @@supplies@@, +2 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "drums": {
+      "rule": "sabotage",
+      "illustration": "sabotage",
+      "choices": [
+        {
+          "label": "@@orderwatch@@",
+          "delta": {
+            "walls": 1,
+            "energy": -1
+          },
+          "effect": "+1 @@walls@@, -1 @@fuel@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderfeast@@",
+          "delta": {
+            "supplies": -2,
+            "energy": -1,
+            "spirit": 3
+          },
+          "effect": "-2 @@supplies@@, -1 @@fuel@@, +3 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskDrums@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -2,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": -1,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 2,
+                "spirit": 5
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "lime": {
+      "rule": "skirmish",
+      "illustration": "skirmish",
+      "choices": [
+        {
+          "label": "@@orderbrace@@",
+          "delta": {
+            "walls": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@walls@@, -2 @@fuel@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderdig@@",
+          "delta": {
+            "walls": 4,
+            "supplies": -2,
+            "spirit": -1
+          },
+          "effect": "+4 @@walls@@, -2 @@supplies@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskLime@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "spirit": -2
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": 3,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 8,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "well": {
+      "rule": "rain",
+      "illustration": "rain",
+      "choices": [
+        {
+          "label": "@@riskWell@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -1,
+                "energy": -2
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": 4,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 10,
+                "energy": 2
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderration@@",
+          "delta": {
+            "supplies": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@supplies@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderdig@@",
+          "delta": {
+            "walls": 4,
+            "supplies": -2,
+            "spirit": -1
+          },
+          "effect": "+4 @@walls@@, -2 @@supplies@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "oil": {
+      "rule": "caravan",
+      "illustration": "caravan",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@shareStores@@",
+          "effect": "@@both@@ [@@choiceA@@]: +3 @@supplies2Fuel1Morale@@"
+        },
+        {
+          "label": "@@riskOil@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -2,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": -1,
+                "energy": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 2,
+                "energy": 10
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@orderfire@@",
+          "delta": {
+            "energy": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@fuel@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "ghost": {
+      "rule": "provisions",
+      "illustration": "provisions",
+      "choices": [
+        {
+          "label": "@@orderwatch@@",
+          "delta": {
+            "walls": 1,
+            "energy": -1
+          },
+          "effect": "+1 @@walls@@, -1 @@fuel@@",
+          "id": "A"
+        },
+        {
+          "label": "@@riskGhost@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "energy": -2,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "energy": -1,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "energy": 2,
+                "spirit": 5
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@ordertrain@@",
+          "delta": {
+            "walls": 1,
+            "supplies": -2,
+            "spirit": 1
+          },
+          "effect": "+1 @@walls@@, -2 @@supplies@@, +1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "wheels": {
+      "rule": "sabotage",
+      "illustration": "sabotage",
+      "choices": [
+        {
+          "label": "@@orderarch@@",
+          "delta": {
+            "walls": 2,
+            "energy": -2,
+            "spirit": 1
+          },
+          "effect": "+2 @@walls@@, -2 @@fuel@@, +1 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderbrace@@",
+          "delta": {
+            "walls": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@walls@@, -2 @@fuel@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskWheels@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "supplies": -2
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": 3,
+                "supplies": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 8,
+                "supplies": 2
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "bakery": {
+      "rule": "skirmish",
+      "illustration": "skirmish",
+      "choices": [
+        {
+          "label": "@@ordersmoke@@",
+          "delta": {
+            "supplies": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@supplies@@, -2 @@fuel@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderration@@",
+          "delta": {
+            "supplies": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@supplies@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskBakery@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -1,
+                "spirit": -2
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": 4,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 10,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "coal": {
+      "rule": "rain",
+      "illustration": "rain",
+      "choices": [
+        {
+          "label": "@@riskCoal@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -2,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": -1,
+                "energy": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 2,
+                "energy": 10
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderfire@@",
+          "delta": {
+            "energy": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@fuel@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderdig@@",
+          "delta": {
+            "walls": 4,
+            "supplies": -2,
+            "spirit": -1
+          },
+          "effect": "+4 @@walls@@, -2 @@supplies@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "horn": {
+      "rule": "beacon",
+      "illustration": "beacon",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@lightUpTheNeighboringApproaches@@",
+          "effect": "-2 @@fuel2MoraleBoth@@ [@@choiceA@@]: +1 @@walls@@)"
+        },
+        {
+          "label": "@@riskHorn@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -2,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": -1,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 2,
+                "spirit": 5
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@ordertrain@@",
+          "delta": {
+            "walls": 1,
+            "supplies": -2,
+            "spirit": 1
+          },
+          "effect": "+1 @@walls@@, -2 @@supplies@@, +1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "sluice": {
+      "rule": "provisions",
+      "illustration": "provisions",
+      "choices": [
+        {
+          "label": "@@orderchain@@",
+          "delta": {
+            "walls": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@walls@@, -1 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@riskSluice@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "energy": -2
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": 3,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 8,
+                "energy": 2
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@orderdig@@",
+          "delta": {
+            "walls": 4,
+            "supplies": -2,
+            "spirit": -1
+          },
+          "effect": "+4 @@walls@@, -2 @@supplies@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "deer": {
+      "rule": "sabotage",
+      "illustration": "sabotage",
+      "choices": [
+        {
+          "label": "@@orderpatrol@@",
+          "delta": {
+            "walls": -1,
+            "supplies": -1,
+            "spirit": 2
+          },
+          "effect": "-1 @@walls@@, -1 @@supplies@@, +2 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderarch@@",
+          "delta": {
+            "walls": 2,
+            "energy": -2,
+            "spirit": 1
+          },
+          "effect": "+2 @@walls@@, -2 @@fuel@@, +1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskDeer@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -2,
+                "supplies": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": -1,
+                "supplies": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 2,
+                "supplies": 10
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "barrels": {
+      "rule": "skirmish",
+      "illustration": "skirmish",
+      "choices": [
+        {
+          "label": "@@ordersmoke@@",
+          "delta": {
+            "supplies": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@supplies@@, -2 @@fuel@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderfire@@",
+          "delta": {
+            "energy": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@fuel@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskBarrels@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "energy": -1,
+                "spirit": -2
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "energy": 4,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "energy": 10,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "hostage": {
+      "rule": "caravan",
+      "illustration": "caravan",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@shareStores@@",
+          "effect": "@@both@@ [@@choiceA@@]: +3 @@supplies2Fuel1Morale@@"
+        },
+        {
+          "label": "@@riskHostage@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -2,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": -1,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 2,
+                "spirit": 5
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@orderwatch@@",
+          "delta": {
+            "walls": 1,
+            "energy": -1
+          },
+          "effect": "+1 @@walls@@, -1 @@fuel@@",
+          "id": "C"
+        }
+      ]
+    },
+    "breach": {
+      "rule": "provisions",
+      "illustration": "provisions",
+      "choices": [
+        {
+          "label": "@@orderstone@@",
+          "delta": {
+            "walls": 3,
+            "supplies": -1,
+            "spirit": -1
+          },
+          "effect": "+3 @@walls@@, -1 @@supplies@@, -1 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@riskBreach@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "supplies": -3
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": 3,
+                "supplies": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 8,
+                "supplies": 2
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@orderbrace@@",
+          "delta": {
+            "walls": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@walls@@, -2 @@fuel@@",
+          "id": "C"
+        }
+      ]
+    },
+    "grain": {
+      "rule": "sabotage",
+      "illustration": "sabotage",
+      "choices": [
+        {
+          "label": "@@orderration@@",
+          "delta": {
+            "supplies": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@supplies@@, -1 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderpatrol@@",
+          "delta": {
+            "walls": -1,
+            "supplies": -1,
+            "spirit": 2
+          },
+          "effect": "-1 @@walls@@, -1 @@supplies@@, +2 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskGrain@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -1,
+                "spirit": -2
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": 4,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 10,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "embers": {
+      "rule": "skirmish",
+      "illustration": "skirmish",
+      "choices": [
+        {
+          "label": "@@orderfire@@",
+          "delta": {
+            "energy": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@fuel@@, -1 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@ordersmoke@@",
+          "delta": {
+            "supplies": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@supplies@@, -2 @@fuel@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskEmbers@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -3,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": -1,
+                "energy": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 2,
+                "energy": 10
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "mutiny": {
+      "rule": "rain",
+      "illustration": "rain",
+      "choices": [
+        {
+          "label": "@@riskMutiny@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -3,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": -1,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 2,
+                "spirit": 5
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderfeast@@",
+          "delta": {
+            "supplies": -2,
+            "energy": -1,
+            "spirit": 3
+          },
+          "effect": "-2 @@supplies@@, -1 @@fuel@@, +3 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderwatch@@",
+          "delta": {
+            "walls": 1,
+            "energy": -1
+          },
+          "effect": "+1 @@walls@@, -1 @@fuel@@",
+          "id": "C"
+        }
+      ]
+    },
+    "boulder": {
+      "rule": "siege",
+      "illustration": "siege",
+      "choices": [
+        {
+          "label": "@@riskBoulder@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "energy": -3
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": 3,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 8,
+                "energy": 2
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderarch@@",
+          "delta": {
+            "walls": 2,
+            "energy": -2,
+            "spirit": 1
+          },
+          "effect": "+2 @@walls@@, -2 @@fuel@@, +1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderdig@@",
+          "delta": {
+            "walls": 4,
+            "supplies": -2,
+            "spirit": -1
+          },
+          "effect": "+4 @@walls@@, -2 @@supplies@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "smuggler": {
+      "rule": "caravan",
+      "illustration": "caravan",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@shareStores@@",
+          "effect": "@@both@@ [@@choiceA@@]: +3 @@supplies2Fuel1Morale@@"
+        },
+        {
+          "label": "@@riskSmuggler@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -3,
+                "supplies": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": -1,
+                "supplies": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 2,
+                "supplies": 10
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@orderration@@",
+          "delta": {
+            "supplies": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@supplies@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "roof": {
+      "rule": "sabotage",
+      "illustration": "sabotage",
+      "choices": [
+        {
+          "label": "@@orderbrace@@",
+          "delta": {
+            "walls": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@walls@@, -2 @@fuel@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderfire@@",
+          "delta": {
+            "energy": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@fuel@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskRoof@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "energy": -1,
+                "spirit": -2
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "energy": 4,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "energy": 10,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "captain": {
+      "rule": "skirmish",
+      "illustration": "skirmish",
+      "choices": [
+        {
+          "label": "@@ordertrain@@",
+          "delta": {
+            "walls": 1,
+            "supplies": -2,
+            "spirit": 1
+          },
+          "effect": "+1 @@walls@@, -2 @@supplies@@, +1 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderfeast@@",
+          "delta": {
+            "supplies": -2,
+            "energy": -1,
+            "spirit": 3
+          },
+          "effect": "-2 @@supplies@@, -1 @@fuel@@, +3 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskCaptain@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -3,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": -1,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 2,
+                "spirit": 5
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "spikes": {
+      "rule": "rain",
+      "illustration": "rain",
+      "choices": [
+        {
+          "label": "@@riskSpikes@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "spirit": -2
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": 3,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 8,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderdig@@",
+          "delta": {
+            "walls": 4,
+            "supplies": -2,
+            "spirit": -1
+          },
+          "effect": "+4 @@walls@@, -2 @@supplies@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderarch@@",
+          "delta": {
+            "walls": 2,
+            "energy": -2,
+            "spirit": 1
+          },
+          "effect": "+2 @@walls@@, -2 @@fuel@@, +1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "casks": {
+      "rule": "siege",
+      "illustration": "siege",
+      "choices": [
+        {
+          "label": "@@riskCasks@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -1,
+                "energy": -3
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": 4,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 10,
+                "energy": 2
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderration@@",
+          "delta": {
+            "supplies": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@supplies@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderchain@@",
+          "delta": {
+            "walls": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@walls@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "siegecamp": {
+      "rule": "beacon",
+      "illustration": "beacon",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@lightUpTheNeighboringApproaches@@",
+          "effect": "-2 @@fuel2MoraleBoth@@ [@@choiceA@@]: +1 @@walls@@)"
+        },
+        {
+          "label": "@@riskSiegecamp@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -3,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": -1,
+                "energy": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 2,
+                "energy": 10
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@ordersmoke@@",
+          "delta": {
+            "supplies": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@supplies@@, -2 @@fuel@@",
+          "id": "C"
+        }
+      ]
+    },
+    "traitor": {
+      "rule": "sabotage",
+      "illustration": "sabotage",
+      "choices": [
+        {
+          "label": "@@orderwatch@@",
+          "delta": {
+            "walls": 1,
+            "energy": -1
+          },
+          "effect": "+1 @@walls@@, -1 @@fuel@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderpatrol@@",
+          "delta": {
+            "walls": -1,
+            "supplies": -1,
+            "spirit": 2
+          },
+          "effect": "-1 @@walls@@, -1 @@supplies@@, +2 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskTraitor@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "energy": -3,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "energy": -1,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "energy": 2,
+                "spirit": 5
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "ice": {
+      "rule": "skirmish",
+      "illustration": "skirmish",
+      "choices": [
+        {
+          "label": "@@orderchain@@",
+          "delta": {
+            "walls": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@walls@@, -1 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderarch@@",
+          "delta": {
+            "walls": 2,
+            "energy": -2,
+            "spirit": 1
+          },
+          "effect": "+2 @@walls@@, -2 @@fuel@@, +1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskIce@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "supplies": -3
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": 3,
+                "supplies": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 8,
+                "supplies": 2
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "pigeon": {
+      "rule": "rain",
+      "illustration": "rain",
+      "choices": [
+        {
+          "label": "@@riskPigeon@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -1,
+                "spirit": -2
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": 4,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 10,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderpatrol@@",
+          "delta": {
+            "walls": -1,
+            "supplies": -1,
+            "spirit": 2
+          },
+          "effect": "-1 @@walls@@, -1 @@supplies@@, +2 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderration@@",
+          "delta": {
+            "supplies": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@supplies@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "cart": {
+      "rule": "siege",
+      "illustration": "siege",
+      "choices": [
+        {
+          "label": "@@riskCart@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -3,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": -1,
+                "energy": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 2,
+                "energy": 10
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderfire@@",
+          "delta": {
+            "energy": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@fuel@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderbrace@@",
+          "delta": {
+            "walls": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@walls@@, -2 @@fuel@@",
+          "id": "C"
+        }
+      ]
+    },
+    "map": {
+      "rule": "beacon",
+      "illustration": "beacon",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@lightUpTheNeighboringApproaches@@",
+          "effect": "-2 @@fuel2MoraleBoth@@ [@@choiceA@@]: +1 @@walls@@)"
+        },
+        {
+          "label": "@@riskMap@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -3,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": -1,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 2,
+                "spirit": 5
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@orderwatch@@",
+          "delta": {
+            "walls": 1,
+            "energy": -1
+          },
+          "effect": "+1 @@walls@@, -1 @@fuel@@",
+          "id": "C"
+        }
+      ]
+    },
+    "hook": {
+      "rule": "sabotage",
+      "illustration": "sabotage",
+      "choices": [
+        {
+          "label": "@@orderstone@@",
+          "delta": {
+            "walls": 3,
+            "supplies": -1,
+            "spirit": -1
+          },
+          "effect": "+3 @@walls@@, -1 @@supplies@@, -1 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderarch@@",
+          "delta": {
+            "walls": 2,
+            "energy": -2,
+            "spirit": 1
+          },
+          "effect": "+2 @@walls@@, -2 @@fuel@@, +1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskHook@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "energy": -3
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": 3,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 8,
+                "energy": 2
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "mills": {
+      "rule": "caravan",
+      "illustration": "caravan",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@shareStores@@",
+          "effect": "@@both@@ [@@choiceA@@]: +3 @@supplies2Fuel1Morale@@"
+        },
+        {
+          "label": "@@riskMills@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -3,
+                "supplies": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": -1,
+                "supplies": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 2,
+                "supplies": 10
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@orderdig@@",
+          "delta": {
+            "walls": 4,
+            "supplies": -2,
+            "spirit": -1
+          },
+          "effect": "+4 @@walls@@, -2 @@supplies@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "torch": {
+      "rule": "rain",
+      "illustration": "rain",
+      "choices": [
+        {
+          "label": "@@riskTorch@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "energy": -1,
+                "spirit": -2
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "energy": 4,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "energy": 10,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderfire@@",
+          "delta": {
+            "energy": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@fuel@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderwatch@@",
+          "delta": {
+            "walls": 1,
+            "energy": -1
+          },
+          "effect": "+1 @@walls@@, -1 @@fuel@@",
+          "id": "C"
+        }
+      ]
+    },
+    "rumour": {
+      "rule": "siege",
+      "illustration": "siege",
+      "choices": [
+        {
+          "label": "@@riskRumour@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -3,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": -1,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 2,
+                "spirit": 5
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@ordertrain@@",
+          "delta": {
+            "walls": 1,
+            "supplies": -2,
+            "spirit": 1
+          },
+          "effect": "+1 @@walls@@, -2 @@supplies@@, +1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderwatch@@",
+          "delta": {
+            "walls": 1,
+            "energy": -1
+          },
+          "effect": "+1 @@walls@@, -1 @@fuel@@",
+          "id": "C"
+        }
+      ]
+    },
+    "pillar": {
+      "rule": "provisions",
+      "illustration": "provisions",
+      "choices": [
+        {
+          "label": "@@orderbrace@@",
+          "delta": {
+            "walls": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@walls@@, -2 @@fuel@@",
+          "id": "A"
+        },
+        {
+          "label": "@@riskPillar@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "spirit": -2
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": 3,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 8,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@orderstone@@",
+          "delta": {
+            "walls": 3,
+            "supplies": -1,
+            "spirit": -1
+          },
+          "effect": "+3 @@walls@@, -1 @@supplies@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "herbs": {
+      "rule": "sabotage",
+      "illustration": "sabotage",
+      "choices": [
+        {
+          "label": "@@orderpatrol@@",
+          "delta": {
+            "walls": -1,
+            "supplies": -1,
+            "spirit": 2
+          },
+          "effect": "-1 @@walls@@, -1 @@supplies@@, +2 @@morale@@",
+          "id": "A"
+        },
+        {
+          "label": "@@ordersmoke@@",
+          "delta": {
+            "supplies": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@supplies@@, -2 @@fuel@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskHerbs@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -1,
+                "energy": -3
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": 4,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 10,
+                "energy": 2
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "forge": {
+      "rule": "skirmish",
+      "illustration": "skirmish",
+      "choices": [
+        {
+          "label": "@@ordersmoke@@",
+          "delta": {
+            "supplies": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@supplies@@, -2 @@fuel@@",
+          "id": "A"
+        },
+        {
+          "label": "@@orderbrace@@",
+          "delta": {
+            "walls": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@walls@@, -2 @@fuel@@",
+          "id": "B"
+        },
+        {
+          "label": "@@riskForge@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -3,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": -1,
+                "energy": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 2,
+                "energy": 10
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "relic": {
+      "rule": "rain",
+      "illustration": "rain",
+      "choices": [
+        {
+          "label": "@@riskRelic@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "energy": -3,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "energy": -1,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "energy": 2,
+                "spirit": 5
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderfeast@@",
+          "delta": {
+            "supplies": -2,
+            "energy": -1,
+            "spirit": 3
+          },
+          "effect": "-2 @@supplies@@, -1 @@fuel@@, +3 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@ordertrain@@",
+          "delta": {
+            "walls": 1,
+            "supplies": -2,
+            "spirit": 1
+          },
+          "effect": "+1 @@walls@@, -2 @@supplies@@, +1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "battery": {
+      "rule": "volley",
+      "illustration": "volley",
+      "choices": [
+        {
+          "label": "@@riskBattery@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "energy": -3
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": 3,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 8,
+                "energy": 2
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderstone@@",
+          "delta": {
+            "walls": 3,
+            "supplies": -1,
+            "spirit": -1
+          },
+          "effect": "+3 @@walls@@, -1 @@supplies@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "id": "C",
+          "label": "@@fireTogetherAtTheSiege@@",
+          "effect": "@@both@@ [@@choiceC@@]: -2 @@fuel1Supplies4Walls@@"
+        }
+      ]
+    },
+    "ridge": {
+      "rule": "volley",
+      "illustration": "volley",
+      "choices": [
+        {
+          "label": "@@riskRidge@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "energy": -3,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "energy": -1,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "energy": 2,
+                "spirit": 5
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderarch@@",
+          "delta": {
+            "walls": 2,
+            "energy": -2,
+            "spirit": 1
+          },
+          "effect": "+2 @@walls@@, -2 @@fuel@@, +1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "id": "C",
+          "label": "@@fireTogetherAtTheSiege@@",
+          "effect": "@@both@@ [@@choiceC@@]: -2 @@fuel1Supplies4Walls@@"
+        }
+      ]
+    },
+    "convoy": {
+      "rule": "volley",
+      "illustration": "volley",
+      "choices": [
+        {
+          "label": "@@riskConvoy@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -1,
+                "energy": -3
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": 4,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 10,
+                "energy": 2
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderration@@",
+          "delta": {
+            "supplies": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@supplies@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "id": "C",
+          "label": "@@fireTogetherAtTheSiege@@",
+          "effect": "@@both@@ [@@choiceC@@]: -2 @@fuel1Supplies4Walls@@"
+        }
+      ]
+    },
+    "fuses": {
+      "rule": "volley",
+      "illustration": "volley",
+      "choices": [
+        {
+          "label": "@@riskFuses@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -3,
+                "energy": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": -1,
+                "energy": 4
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 2,
+                "energy": 10
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderfire@@",
+          "delta": {
+            "energy": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@fuel@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "id": "C",
+          "label": "@@fireTogetherAtTheSiege@@",
+          "effect": "@@both@@ [@@choiceC@@]: -2 @@fuel1Supplies4Walls@@"
+        }
+      ]
+    },
+    "sunrise": {
+      "rule": "dawn",
+      "illustration": "dawn",
+      "choices": [
+        {
+          "label": "@@riskSunrise@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -3,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": -1,
+                "spirit": 2
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 2,
+                "spirit": 5
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@ordertrain@@",
+          "delta": {
+            "walls": 1,
+            "supplies": -2,
+            "spirit": 1
+          },
+          "effect": "+1 @@walls@@, -2 @@supplies@@, +1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderbrace@@",
+          "delta": {
+            "walls": 3,
+            "energy": -2
+          },
+          "effect": "+3 @@walls@@, -2 @@fuel@@",
+          "id": "C"
+        }
+      ]
+    },
+    "retreat": {
+      "rule": "dawn",
+      "illustration": "dawn",
+      "choices": [
+        {
+          "label": "@@riskRetreat@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "supplies": -1,
+                "spirit": -2
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "supplies": 4,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "supplies": 10,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderpatrol@@",
+          "delta": {
+            "walls": -1,
+            "supplies": -1,
+            "spirit": 2
+          },
+          "effect": "-1 @@walls@@, -1 @@supplies@@, +2 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderration@@",
+          "delta": {
+            "supplies": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@supplies@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "truce": {
+      "rule": "dawn",
+      "illustration": "dawn",
+      "choices": [
+        {
+          "label": "@@riskTruce@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "walls": -1,
+                "spirit": -2
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "walls": 3,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "walls": 8,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderwatch@@",
+          "delta": {
+            "walls": 1,
+            "energy": -1
+          },
+          "effect": "+1 @@walls@@, -1 @@fuel@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderstone@@",
+          "delta": {
+            "walls": 3,
+            "supplies": -1,
+            "spirit": -1
+          },
+          "effect": "+3 @@walls@@, -1 @@supplies@@, -1 @@morale@@",
+          "id": "C"
+        }
+      ]
+    },
+    "winter": {
+      "rule": "dawn",
+      "illustration": "dawn",
+      "choices": [
+        {
+          "label": "@@riskWinter@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "@@siegeRoll0@@",
+              "delta": {
+                "energy": -1,
+                "spirit": -2
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "@@siegeRoll1@@",
+              "delta": {
+                "energy": 4,
+                "spirit": -1
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "@@siegeRoll2@@",
+              "delta": {
+                "energy": 10,
+                "spirit": 1
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@orderfire@@",
+          "delta": {
+            "energy": 3,
+            "spirit": -1
+          },
+          "effect": "+3 @@fuel@@, -1 @@morale@@",
+          "id": "B"
+        },
+        {
+          "label": "@@orderfeast@@",
+          "delta": {
+            "supplies": -2,
+            "energy": -1,
+            "spirit": 3
+          },
+          "effect": "-2 @@supplies@@, -1 @@fuel@@, +3 @@morale@@",
+          "id": "C"
+        }
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "id": "scouting",
+      "template": "scouting",
+      "title": "@@scoutingBeforeTheSiege@@",
+      "description": "@@dustRisesOnTheHorizon@@.",
+      "phase": "opening",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false
+    },
+    {
+      "id": "skirmish",
+      "template": "skirmish",
+      "title": "@@firstWaveOfSkirmishers@@",
+      "description": "@@lightTroopsApproachTheWalls@@.",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true
+    },
+    {
+      "id": "caravan",
+      "template": "caravan",
+      "title": "@@aCaravanBetweenFortresses@@",
+      "description": "@@aConvoyArrivesInThe@@?",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "active": 2
+      }
+    },
+    {
+      "id": "rain",
+      "template": "rain",
+      "title": "@@aRainyNight@@",
+      "description": "@@rainErodesTheMasonryAnd@@.",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false
+    },
+    {
+      "id": "beacon",
+      "template": "beacon",
+      "title": "@@signalFireATestOf@@)",
+      "description": "@@aNearbyTowerSignalsFor@@.",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "active": 2
+      }
+    },
+    {
+      "id": "siege",
+      "template": "siege",
+      "title": "@@siegeTowers@@",
+      "description": "@@heavySiegeEnginesApproachCoordinate@@.",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true,
+      "requires": {
+        "resource": "walls",
+        "min": 4
+      }
+    },
+    {
+      "id": "provisions",
+      "template": "provisions",
+      "title": "@@supplyCrisis@@",
+      "description": "@@theStoresAreRunningLow@@.",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false
+    },
+    {
+      "id": "sabotage",
+      "template": "sabotage",
+      "title": "@@midnightSabotage@@",
+      "description": "@@aTunnelWasFoundUnder@@.",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true
+    },
+    {
+      "id": "volley",
+      "template": "volley",
+      "title": "@@thePenultimateAssault@@",
+      "description": "@@theMainEnemyForceIs@@.",
+      "phase": "penultimate",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false
+    },
+    {
+      "id": "dawn",
+      "template": "dawn",
+      "title": "@@holdTheGatesAtDawn@@",
+      "description": "@@oneHourUntilHelpArrives@@.",
+      "phase": "final",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false
+    },
+    {
+      "id": "flour",
+      "template": "provisions",
+      "title": "@@extra0@@",
+      "description": "@@brief0@@",
+      "phase": "early",
+      "weight": 2,
+      "difficulty": 1,
+      "crisis": false
+    },
+    {
+      "id": "frost",
+      "template": "rain",
+      "title": "@@extra1@@",
+      "description": "@@brief1@@",
+      "phase": "middle",
+      "weight": 2,
+      "difficulty": 2,
+      "crisis": false
+    },
+    {
+      "id": "mist",
+      "template": "skirmish",
+      "title": "@@extra2@@",
+      "description": "@@brief2@@",
+      "phase": "early",
+      "weight": 2,
+      "difficulty": 3,
+      "crisis": true
+    },
+    {
+      "id": "passage",
+      "template": "sabotage",
+      "title": "@@extra3@@",
+      "description": "@@brief3@@",
+      "phase": "middle",
+      "weight": 2,
+      "difficulty": 3,
+      "crisis": true
+    },
+    {
+      "id": "ram",
+      "template": "siege",
+      "title": "@@extra4@@",
+      "description": "@@brief4@@",
+      "phase": "late",
+      "weight": 2,
+      "difficulty": 3,
+      "crisis": true
+    },
+    {
+      "id": "darkness",
+      "template": "beacon",
+      "title": "@@extra5@@",
+      "description": "@@brief5@@",
+      "phase": "early",
+      "weight": 2,
+      "difficulty": 1,
+      "crisis": false
+    },
+    {
+      "id": "hunger",
+      "template": "provisions",
+      "title": "@@extra6@@",
+      "description": "@@brief6@@",
+      "phase": "late",
+      "weight": 2,
+      "difficulty": 2,
+      "crisis": false
+    },
+    {
+      "id": "flood",
+      "template": "rain",
+      "title": "@@extra7@@",
+      "description": "@@brief7@@",
+      "phase": "middle",
+      "weight": 2,
+      "difficulty": 2,
+      "crisis": false
+    },
+    {
+      "id": "ford",
+      "template": "caravan",
+      "title": "@@extra8@@",
+      "description": "@@brief8@@",
+      "phase": "late",
+      "weight": 2,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "active": 2
+      }
+    },
+    {
+      "id": "mercenaries",
+      "template": "skirmish",
+      "title": "@@extra9@@",
+      "description": "@@brief9@@",
+      "phase": "late",
+      "weight": 2,
+      "difficulty": 3,
+      "crisis": true
+    },
+    {
+      "id": "patrol",
+      "template": "patrol",
+      "title": "@@patrolTitle@@",
+      "description": "@@patrolBrief@@",
+      "phase": "reserve",
+      "weight": 1,
+      "difficulty": 1,
+      "crisis": false
+    },
+    {
+      "id": "pantry",
+      "template": "pantry",
+      "title": "@@pantryTitle@@",
+      "description": "@@pantryBrief@@",
+      "phase": "reserve",
+      "weight": 1,
+      "difficulty": 1,
+      "crisis": false
+    },
+    {
+      "id": "hail",
+      "template": "hail",
+      "title": "@@hailTitle@@",
+      "description": "@@hailBrief@@",
+      "phase": "reserve",
+      "weight": 1,
+      "difficulty": 1,
+      "crisis": false
+    },
+    {
+      "id": "tracks",
+      "template": "tracks",
+      "title": "@@tracksTitle@@",
+      "description": "@@tracksBrief@@",
+      "phase": "reserve",
+      "weight": 1,
+      "difficulty": 1,
+      "crisis": false
+    },
+    {
+      "id": "bells",
+      "template": "bells",
+      "title": "@@siegeBells@@",
+      "description": "@@storyBells@@",
+      "phase": "opening",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false
+    },
+    {
+      "id": "barge",
+      "template": "barge",
+      "title": "@@siegeBarge@@",
+      "description": "@@storyBarge@@",
+      "phase": "opening",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false
+    },
+    {
+      "id": "timber",
+      "template": "timber",
+      "title": "@@siegeTimber@@",
+      "description": "@@storyTimber@@",
+      "phase": "opening",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false
+    },
+    {
+      "id": "muster",
+      "template": "muster",
+      "title": "@@siegeMuster@@",
+      "description": "@@storyMuster@@",
+      "phase": "opening",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false
+    },
+    {
+      "id": "orchard",
+      "template": "orchard",
+      "title": "@@siegeOrchard@@",
+      "description": "@@storyOrchard@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "energy",
+        "min": 1
+      }
+    },
+    {
+      "id": "bridge",
+      "template": "bridge",
+      "title": "@@siegeBridge@@",
+      "description": "@@storyBridge@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "energy",
+        "min": 1
+      }
+    },
+    {
+      "id": "kiln",
+      "template": "kiln",
+      "title": "@@siegeKiln@@",
+      "description": "@@storyKiln@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "supplies",
+        "min": 1
+      }
+    },
+    {
+      "id": "piper",
+      "template": "piper",
+      "title": "@@siegePiper@@",
+      "description": "@@storyPiper@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "walls",
+        "min": 1
+      }
+    },
+    {
+      "id": "goats",
+      "template": "goats",
+      "title": "@@siegeGoats@@",
+      "description": "@@storyGoats@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "spirit",
+        "min": 1
+      }
+    },
+    {
+      "id": "crane",
+      "template": "crane",
+      "title": "@@siegeCrane@@",
+      "description": "@@storyCrane@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "spirit",
+        "min": 1
+      }
+    },
+    {
+      "id": "rafts",
+      "template": "rafts",
+      "title": "@@siegeRafts@@",
+      "description": "@@storyRafts@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "spirit",
+        "min": 1
+      }
+    },
+    {
+      "id": "banner",
+      "template": "banner",
+      "title": "@@siegeBanner@@",
+      "description": "@@storyBanner@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "supplies",
+        "min": 1
+      }
+    },
+    {
+      "id": "fish",
+      "template": "fish",
+      "title": "@@siegeFish@@",
+      "description": "@@storyFish@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "walls",
+        "min": 1
+      }
+    },
+    {
+      "id": "ditch",
+      "template": "ditch",
+      "title": "@@siegeDitch@@",
+      "description": "@@storyDitch@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "supplies",
+        "min": 1
+      }
+    },
+    {
+      "id": "tar",
+      "template": "tar",
+      "title": "@@siegeTar@@",
+      "description": "@@storyTar@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "walls",
+        "min": 1
+      }
+    },
+    {
+      "id": "oath",
+      "template": "oath",
+      "title": "@@siegeOath@@",
+      "description": "@@storyOath@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "energy",
+        "min": 1
+      }
+    },
+    {
+      "id": "flock",
+      "template": "flock",
+      "title": "@@siegeFlock@@",
+      "description": "@@storyFlock@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "energy",
+        "min": 1
+      }
+    },
+    {
+      "id": "quarry",
+      "template": "quarry",
+      "title": "@@siegeQuarry@@",
+      "description": "@@storyQuarry@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "energy",
+        "min": 1
+      }
+    },
+    {
+      "id": "peat",
+      "template": "peat",
+      "title": "@@siegePeat@@",
+      "description": "@@storyPeat@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "supplies",
+        "min": 1
+      }
+    },
+    {
+      "id": "falcon",
+      "template": "falcon",
+      "title": "@@siegeFalcon@@",
+      "description": "@@storyFalcon@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "walls",
+        "min": 1
+      }
+    },
+    {
+      "id": "bee",
+      "template": "bee",
+      "title": "@@siegeBee@@",
+      "description": "@@storyBee@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "spirit",
+        "min": 1
+      }
+    },
+    {
+      "id": "smith",
+      "template": "smith",
+      "title": "@@siegeSmith@@",
+      "description": "@@storySmith@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "spirit",
+        "min": 1
+      }
+    },
+    {
+      "id": "shed",
+      "template": "shed",
+      "title": "@@siegeShed@@",
+      "description": "@@storyShed@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "spirit",
+        "min": 1
+      }
+    },
+    {
+      "id": "riddle",
+      "template": "riddle",
+      "title": "@@siegeRiddle@@",
+      "description": "@@storyRiddle@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "supplies",
+        "min": 1
+      }
+    },
+    {
+      "id": "mole",
+      "template": "mole",
+      "title": "@@siegeMole@@",
+      "description": "@@storyMole@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": true,
+      "requires": {
+        "resource": "supplies",
+        "min": 2
+      }
+    },
+    {
+      "id": "salt",
+      "template": "salt",
+      "title": "@@siegeSalt@@",
+      "description": "@@storySalt@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "active": 2
+      }
+    },
+    {
+      "id": "wax",
+      "template": "wax",
+      "title": "@@siegeWax@@",
+      "description": "@@storyWax@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "resource": "supplies",
+        "min": 2
+      }
+    },
+    {
+      "id": "mask",
+      "template": "mask",
+      "title": "@@siegeMask@@",
+      "description": "@@storyMask@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "resource": "walls",
+        "min": 2
+      }
+    },
+    {
+      "id": "ladder",
+      "template": "ladder",
+      "title": "@@siegeLadder@@",
+      "description": "@@storyLadder@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": true,
+      "requires": {
+        "resource": "energy",
+        "min": 2
+      }
+    },
+    {
+      "id": "rats",
+      "template": "rats",
+      "title": "@@siegeRats@@",
+      "description": "@@storyRats@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "resource": "walls",
+        "min": 2
+      }
+    },
+    {
+      "id": "pine",
+      "template": "pine",
+      "title": "@@siegePine@@",
+      "description": "@@storyPine@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "active": 2
+      }
+    },
+    {
+      "id": "drums",
+      "template": "drums",
+      "title": "@@siegeDrums@@",
+      "description": "@@storyDrums@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "resource": "supplies",
+        "min": 2
+      }
+    },
+    {
+      "id": "lime",
+      "template": "lime",
+      "title": "@@siegeLime@@",
+      "description": "@@storyLime@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": true,
+      "requires": {
+        "resource": "spirit",
+        "min": 2
+      }
+    },
+    {
+      "id": "well",
+      "template": "well",
+      "title": "@@siegeWell@@",
+      "description": "@@storyWell@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "resource": "energy",
+        "min": 2
+      }
+    },
+    {
+      "id": "oil",
+      "template": "oil",
+      "title": "@@siegeOil@@",
+      "description": "@@storyOil@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "active": 2
+      }
+    },
+    {
+      "id": "ghost",
+      "template": "ghost",
+      "title": "@@siegeGhost@@",
+      "description": "@@storyGhost@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "resource": "energy",
+        "min": 2
+      }
+    },
+    {
+      "id": "wheels",
+      "template": "wheels",
+      "title": "@@siegeWheels@@",
+      "description": "@@storyWheels@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": true,
+      "requires": {
+        "resource": "supplies",
+        "min": 2
+      }
+    },
+    {
+      "id": "bakery",
+      "template": "bakery",
+      "title": "@@siegeBakery@@",
+      "description": "@@storyBakery@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "resource": "spirit",
+        "min": 2
+      }
+    },
+    {
+      "id": "coal",
+      "template": "coal",
+      "title": "@@siegeCoal@@",
+      "description": "@@storyCoal@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "resource": "supplies",
+        "min": 2
+      }
+    },
+    {
+      "id": "horn",
+      "template": "horn",
+      "title": "@@siegeHorn@@",
+      "description": "@@storyHorn@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "active": 2
+      }
+    },
+    {
+      "id": "sluice",
+      "template": "sluice",
+      "title": "@@siegeSluice@@",
+      "description": "@@storySluice@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": true,
+      "requires": {
+        "resource": "energy",
+        "min": 2
+      }
+    },
+    {
+      "id": "deer",
+      "template": "deer",
+      "title": "@@siegeDeer@@",
+      "description": "@@storyDeer@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "resource": "walls",
+        "min": 2
+      }
+    },
+    {
+      "id": "barrels",
+      "template": "barrels",
+      "title": "@@siegeBarrels@@",
+      "description": "@@storyBarrels@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "resource": "spirit",
+        "min": 2
+      }
+    },
+    {
+      "id": "hostage",
+      "template": "hostage",
+      "title": "@@siegeHostage@@",
+      "description": "@@storyHostage@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "active": 2
+      }
+    },
+    {
+      "id": "breach",
+      "template": "breach",
+      "title": "@@siegeBreach@@",
+      "description": "@@storyBreach@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true,
+      "requires": {
+        "resource": "supplies",
+        "min": 3
+      }
+    },
+    {
+      "id": "grain",
+      "template": "grain",
+      "title": "@@siegeGrain@@",
+      "description": "@@storyGrain@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "spirit",
+        "min": 3
+      }
+    },
+    {
+      "id": "embers",
+      "template": "embers",
+      "title": "@@siegeEmbers@@",
+      "description": "@@storyEmbers@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "supplies",
+        "min": 3
+      }
+    },
+    {
+      "id": "mutiny",
+      "template": "mutiny",
+      "title": "@@siegeMutiny@@",
+      "description": "@@storyMutiny@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "walls",
+        "min": 3
+      }
+    },
+    {
+      "id": "boulder",
+      "template": "boulder",
+      "title": "@@siegeBoulder@@",
+      "description": "@@storyBoulder@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true,
+      "requires": {
+        "resource": "energy",
+        "min": 3
+      }
+    },
+    {
+      "id": "smuggler",
+      "template": "smuggler",
+      "title": "@@siegeSmuggler@@",
+      "description": "@@storySmuggler@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "active": 2
+      }
+    },
+    {
+      "id": "roof",
+      "template": "roof",
+      "title": "@@siegeRoof@@",
+      "description": "@@storyRoof@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "spirit",
+        "min": 3
+      }
+    },
+    {
+      "id": "captain",
+      "template": "captain",
+      "title": "@@siegeCaptain@@",
+      "description": "@@storyCaptain@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "supplies",
+        "min": 3
+      }
+    },
+    {
+      "id": "spikes",
+      "template": "spikes",
+      "title": "@@siegeSpikes@@",
+      "description": "@@storySpikes@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true,
+      "requires": {
+        "resource": "spirit",
+        "min": 3
+      }
+    },
+    {
+      "id": "casks",
+      "template": "casks",
+      "title": "@@siegeCasks@@",
+      "description": "@@storyCasks@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "energy",
+        "min": 3
+      }
+    },
+    {
+      "id": "siegecamp",
+      "template": "siegecamp",
+      "title": "@@siegeSiegecamp@@",
+      "description": "@@storySiegecamp@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "active": 2
+      }
+    },
+    {
+      "id": "traitor",
+      "template": "traitor",
+      "title": "@@siegeTraitor@@",
+      "description": "@@storyTraitor@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "energy",
+        "min": 3
+      }
+    },
+    {
+      "id": "ice",
+      "template": "ice",
+      "title": "@@siegeIce@@",
+      "description": "@@storyIce@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true,
+      "requires": {
+        "resource": "supplies",
+        "min": 3
+      }
+    },
+    {
+      "id": "pigeon",
+      "template": "pigeon",
+      "title": "@@siegePigeon@@",
+      "description": "@@storyPigeon@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "spirit",
+        "min": 3
+      }
+    },
+    {
+      "id": "cart",
+      "template": "cart",
+      "title": "@@siegeCart@@",
+      "description": "@@storyCart@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "supplies",
+        "min": 3
+      }
+    },
+    {
+      "id": "map",
+      "template": "map",
+      "title": "@@siegeMap@@",
+      "description": "@@storyMap@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "active": 2
+      }
+    },
+    {
+      "id": "hook",
+      "template": "hook",
+      "title": "@@siegeHook@@",
+      "description": "@@storyHook@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true,
+      "requires": {
+        "resource": "energy",
+        "min": 3
+      }
+    },
+    {
+      "id": "mills",
+      "template": "mills",
+      "title": "@@siegeMills@@",
+      "description": "@@storyMills@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "active": 2
+      }
+    },
+    {
+      "id": "torch",
+      "template": "torch",
+      "title": "@@siegeTorch@@",
+      "description": "@@storyTorch@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "spirit",
+        "min": 3
+      }
+    },
+    {
+      "id": "rumour",
+      "template": "rumour",
+      "title": "@@siegeRumour@@",
+      "description": "@@storyRumour@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "supplies",
+        "min": 3
+      }
+    },
+    {
+      "id": "pillar",
+      "template": "pillar",
+      "title": "@@siegePillar@@",
+      "description": "@@storyPillar@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true,
+      "requires": {
+        "resource": "spirit",
+        "min": 3
+      }
+    },
+    {
+      "id": "herbs",
+      "template": "herbs",
+      "title": "@@siegeHerbs@@",
+      "description": "@@storyHerbs@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "energy",
+        "min": 3
+      }
+    },
+    {
+      "id": "forge",
+      "template": "forge",
+      "title": "@@siegeForge@@",
+      "description": "@@storyForge@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "walls",
+        "min": 3
+      }
+    },
+    {
+      "id": "relic",
+      "template": "relic",
+      "title": "@@siegeRelic@@",
+      "description": "@@storyRelic@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "energy",
+        "min": 3
+      }
+    },
+    {
+      "id": "battery",
+      "template": "battery",
+      "title": "@@siegeBattery@@",
+      "description": "@@storyBattery@@",
+      "phase": "penultimate",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true
+    },
+    {
+      "id": "ridge",
+      "template": "ridge",
+      "title": "@@siegeRidge@@",
+      "description": "@@storyRidge@@",
+      "phase": "penultimate",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false
+    },
+    {
+      "id": "convoy",
+      "template": "convoy",
+      "title": "@@siegeConvoy@@",
+      "description": "@@storyConvoy@@",
+      "phase": "penultimate",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false
+    },
+    {
+      "id": "fuses",
+      "template": "fuses",
+      "title": "@@siegeFuses@@",
+      "description": "@@storyFuses@@",
+      "phase": "penultimate",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false
+    },
+    {
+      "id": "sunrise",
+      "template": "sunrise",
+      "title": "@@siegeSunrise@@",
+      "description": "@@storySunrise@@",
+      "phase": "final",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false
+    },
+    {
+      "id": "retreat",
+      "template": "retreat",
+      "title": "@@siegeRetreat@@",
+      "description": "@@storyRetreat@@",
+      "phase": "final",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false
+    },
+    {
+      "id": "truce",
+      "template": "truce",
+      "title": "@@siegeTruce@@",
+      "description": "@@storyTruce@@",
+      "phase": "final",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true
+    },
+    {
+      "id": "winter",
+      "template": "winter",
+      "title": "@@siegeWinter@@",
+      "description": "@@storyWinter@@",
+      "phase": "final",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false
+    }
+  ],
+  "legacyOrder": [
+    "scouting",
+    "skirmish",
+    "caravan",
+    "rain",
+    "beacon",
+    "siege",
+    "provisions",
+    "sabotage",
+    "volley",
+    "dawn",
+    "flour",
+    "frost",
+    "mist",
+    "passage",
+    "ram",
+    "darkness",
+    "hunger",
+    "flood",
+    "ford",
+    "mercenaries"
+  ]
+}

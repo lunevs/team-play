@@ -1,0 +1,5794 @@
+{
+  "$schema": "../../packages/engine/scenarios/pack.schema.json",
+  "version": 1,
+  "templates": {
+    "landing": {
+      "rule": "landing",
+      "illustration": "landing",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@sunnyPlain@@",
+          "effect": "@@solarSite@@"
+        },
+        {
+          "id": "B",
+          "label": "@@undergroundIce@@",
+          "effect": "@@iceSite@@"
+        },
+        {
+          "id": "C",
+          "label": "@@highlands@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−250 @@coinsPlural@@"
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@noLosses@@"
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+400 @@coinsPlural@@"
+            }
+          ],
+          "chance": "@@mineIncome@@"
+        },
+        {
+          "id": "D",
+          "label": "@@valley@@",
+          "effect": "@@farmSite@@"
+        }
+      ]
+    },
+    "aid": {
+      "rule": "aid",
+      "illustration": "aid",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@financialAid@@",
+          "effect": "+300 @@coins@@"
+        },
+        {
+          "id": "B",
+          "label": "@@strategicReserves@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "+10 @@ofEach@@"
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+40 @@ofEach@@"
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+100 @@ofEach@@"
+            }
+          ],
+          "chance": "@@supplies@@"
+        },
+        {
+          "id": "C",
+          "label": "@@industrialGrantTitle@@",
+          "effect": "@@industrialGrant@@"
+        }
+      ]
+    },
+    "storm": {
+      "rule": "storm",
+      "illustration": "storm",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@keepWorking@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−300 @@coinsPlural@@, −80 @@power@@"
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@noLosses@@"
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+500 @@coinsPlural@@"
+            }
+          ],
+          "chance": "@@domePreventsLosses@@"
+        },
+        {
+          "id": "B",
+          "label": "@@protectEquipment@@ (100)",
+          "effect": "−100 @@coinsAnd@@ −15 @@powerOnlyCoinsWithA@@)"
+        },
+        {
+          "id": "C",
+          "label": "@@haltProduction@@",
+          "effect": "@@noDamageOrProductionToday@@"
+        }
+      ]
+    },
+    "signal": {
+      "rule": "signal",
+      "illustration": "signal",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@expedition@@ (150)",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−10 @@peopleCount@@"
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+400 @@coinsPlural@@"
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+600 @@coinsPlural@@"
+            }
+          ],
+          "chance": "@@discovery@@"
+        },
+        {
+          "id": "B",
+          "label": "@@remoteScan@@ (50)",
+          "effect": "@@pay50Recover100Coins@@"
+        },
+        {
+          "id": "C",
+          "label": "@@ignore@@",
+          "effect": "@@noChange@@"
+        }
+      ]
+    },
+    "subsidy": {
+      "rule": "subsidy",
+      "illustration": "subsidy",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@expandTheColony@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−100 @@coinsPlural@@"
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+300 @@coinsPlural@@"
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+800 @@coinsPlural@@"
+            }
+          ],
+          "chance": "@@grant@@"
+        },
+        {
+          "id": "B",
+          "label": "@@boostProduction@@",
+          "effect": "+100 @@coinsPerProductionBuildingUp@@ 300)"
+        },
+        {
+          "id": "C",
+          "label": "@@emergencySupplies@@",
+          "effect": "+40 @@powerWaterAndFood@@"
+        }
+      ]
+    },
+    "illness": {
+      "rule": "illness",
+      "illustration": "illness",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@buyMedicine@@ (200)",
+          "effect": "200 @@coinsNoLosses@@"
+        },
+        {
+          "id": "B",
+          "label": "@@localTreatment@@ (100)",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−15 @@peopleCount@@"
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "−5 @@peopleCount@@"
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+15 @@peopleCount@@"
+            }
+          ],
+          "chance": "@@treatment@@"
+        },
+        {
+          "id": "C",
+          "label": "@@quarantine@@",
+          "effect": "@@free@@, −10 @@people@@"
+        }
+      ]
+    },
+    "research": {
+      "rule": "research",
+      "illustration": "research",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@waterRecycling@@",
+          "effect": "−300 @@coins20WaterPerDay@@"
+        },
+        {
+          "id": "B",
+          "label": "@@efficientBatteries@@",
+          "effect": "−300 @@coins20PowerPerDay@@"
+        },
+        {
+          "id": "C",
+          "label": "@@cropResearch@@ (300)",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "+5 @@food@@/@@day@@"
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+20 @@food@@/@@day@@"
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+50 @@food@@/@@day@@"
+            }
+          ],
+          "chance": "@@research@@"
+        }
+      ]
+    },
+    "rescue": {
+      "rule": "rescue",
+      "illustration": "rescue",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@soloRescue@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "+100 @@coinsPlural@@"
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+600 @@coinsPlural@@"
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+1200 @@coinsPlural@@"
+            }
+          ],
+          "chance": "@@reward@@"
+        },
+        {
+          "id": "B",
+          "label": "@@jointRescue@@",
+          "effect": "@@splitCostsAndThe600@@"
+        },
+        {
+          "id": "C",
+          "label": "@@stayOut@@",
+          "effect": "@@noChange@@"
+        }
+      ]
+    },
+    "independence": {
+      "rule": "independence",
+      "illustration": "independence",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@emergencyStock@@ (300)",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "+15 @@ofEach@@"
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+50 @@ofEach@@"
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+120 @@ofEach@@"
+            }
+          ],
+          "chance": "@@supplies@@"
+        },
+        {
+          "id": "B",
+          "label": "@@upgradeABuilding@@ (200)",
+          "effect": "@@doubleOneBuildingSProduction@@"
+        },
+        {
+          "id": "C",
+          "label": "@@keepTheMoney@@",
+          "effect": "@@noChange@@"
+        }
+      ]
+    },
+    "meteors": {
+      "rule": "meteors",
+      "illustration": "meteors",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@emergencyShield@@ (300)",
+          "effect": "300 @@coinsNoDamage@@"
+        },
+        {
+          "id": "B",
+          "label": "@@takeShelter@@",
+          "effect": "−30 @@waterAndFoodNoProduction@@"
+        },
+        {
+          "id": "C",
+          "label": "@@keepWorking@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−20 @@peopleCount@@, −50 @@waterAndPower@@"
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@noLosses@@"
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+600 @@coinsPlural@@"
+            }
+          ],
+          "chance": "@@domePreventsLosses@@"
+        }
+      ]
+    },
+    "foil": {
+      "rule": "power",
+      "illustration": "research",
+      "choices": [
+        {
+          "label": "@@planFoil@@",
+          "effect": "+175 @@coinsPlural@@",
+          "delta": {
+            "m": 175
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+35 @@powerLabel@@, +20 @@waterLabel@@",
+          "delta": {
+            "e": 35,
+            "w": 20
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@tryFoil@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−20 @@powerLabel@@",
+              "delta": {
+                "e": -20
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+45 @@powerLabel@@",
+              "delta": {
+                "e": 45
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+100 @@powerLabel@@",
+              "delta": {
+                "e": 100
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "brine": {
+      "rule": "water",
+      "illustration": "signal",
+      "choices": [
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+275 @@coinsPlural@@, −20 @@powerLabel@@",
+          "delta": {
+            "m": 275,
+            "e": -20
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryBrine@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−20 @@waterLabel@@",
+              "delta": {
+                "w": -20
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+50 @@waterLabel@@",
+              "delta": {
+                "w": 50
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+100 @@waterLabel@@",
+              "delta": {
+                "w": 100
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−175 @@coinsPlural@@, +65 @@waterLabel@@",
+          "delta": {
+            "m": -175,
+            "w": 65
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "sprout": {
+      "rule": "food",
+      "illustration": "aid",
+      "choices": [
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+200 @@coinsPlural@@, −20 @@powerLabel@@",
+          "delta": {
+            "m": 200,
+            "e": -20
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderSell@@",
+          "effect": "+125 @@coinsPlural@@",
+          "delta": {
+            "m": 125
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@trySprout@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−20 @@foodLabel@@",
+              "delta": {
+                "f": -20
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+35 @@foodLabel@@",
+              "delta": {
+                "f": 35
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+100 @@foodLabel@@",
+              "delta": {
+                "f": 100
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "lens": {
+      "rule": "trade",
+      "illustration": "subsidy",
+      "choices": [
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+225 @@coinsPlural@@, −20 @@powerLabel@@",
+          "delta": {
+            "m": 225,
+            "e": -20
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryLens@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−150 @@coinsPlural@@",
+              "delta": {
+                "m": -150
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+300 @@coinsPlural@@",
+              "delta": {
+                "m": 300
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+750 @@coinsPlural@@",
+              "delta": {
+                "m": 750
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+30 @@powerLabel@@, +20 @@waterLabel@@",
+          "delta": {
+            "e": 30,
+            "w": 20
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "hatch": {
+      "rule": "crew",
+      "illustration": "illness",
+      "choices": [
+        {
+          "label": "@@tryHatch@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−5 @@peopleShort@@",
+              "delta": {
+                "p": -5
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+20 @@peopleShort@@",
+              "delta": {
+                "p": 20
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+40 @@peopleShort@@",
+              "delta": {
+                "p": 40
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@planHatch@@",
+          "effect": "−150 @@coinsPlural@@, +60 @@waterLabel@@",
+          "delta": {
+            "m": -150,
+            "w": 60
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderRest@@",
+          "effect": "+30 @@foodLabel@@, +35 @@waterLabel@@",
+          "delta": {
+            "f": 30,
+            "w": 35
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "static": {
+      "rule": "power",
+      "illustration": "research",
+      "choices": [
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+275 @@coinsPlural@@, −20 @@powerLabel@@",
+          "delta": {
+            "m": 275,
+            "e": -20
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+40 @@powerLabel@@, +20 @@waterLabel@@",
+          "delta": {
+            "e": 40,
+            "w": 20
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@tryStatic@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−20 @@powerLabel@@",
+              "delta": {
+                "e": -20
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+50 @@powerLabel@@",
+              "delta": {
+                "e": 50
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+100 @@powerLabel@@",
+              "delta": {
+                "e": 100
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "kite": {
+      "rule": "power",
+      "illustration": "research",
+      "choices": [
+        {
+          "label": "@@tryKite@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−20 @@powerLabel@@",
+              "delta": {
+                "e": -20
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+35 @@powerLabel@@",
+              "delta": {
+                "e": 35
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+100 @@powerLabel@@",
+              "delta": {
+                "e": 100
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−100 @@coinsPlural@@, +50 @@powerLabel@@",
+          "delta": {
+            "m": -100,
+            "e": 50
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+25 @@powerLabel@@, +20 @@waterLabel@@",
+          "delta": {
+            "e": 25,
+            "w": 20
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "drops": {
+      "rule": "water",
+      "illustration": "signal",
+      "choices": [
+        {
+          "label": "@@marsOrderSell@@",
+          "effect": "+150 @@coinsPlural@@",
+          "delta": {
+            "m": 150
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+30 @@powerLabel@@, +20 @@waterLabel@@",
+          "delta": {
+            "e": 30,
+            "w": 20
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@tryDrops@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−20 @@waterLabel@@",
+              "delta": {
+                "w": -20
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+40 @@waterLabel@@",
+              "delta": {
+                "w": 40
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+100 @@waterLabel@@",
+              "delta": {
+                "w": 100
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "yeast": {
+      "rule": "food",
+      "illustration": "aid",
+      "choices": [
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+250 @@coinsPlural@@, −20 @@powerLabel@@",
+          "delta": {
+            "m": 250,
+            "e": -20
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryYeast@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−20 @@foodLabel@@",
+              "delta": {
+                "f": -20
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+45 @@foodLabel@@",
+              "delta": {
+                "f": 45
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+100 @@foodLabel@@",
+              "delta": {
+                "f": 100
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−150 @@coinsPlural@@, +60 @@foodLabel@@",
+          "delta": {
+            "m": -150,
+            "f": 60
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "stamp": {
+      "rule": "trade",
+      "illustration": "subsidy",
+      "choices": [
+        {
+          "label": "@@tryStamp@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−150 @@coinsPlural@@",
+              "delta": {
+                "m": -150
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+400 @@coinsPlural@@",
+              "delta": {
+                "m": 400
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+750 @@coinsPlural@@",
+              "delta": {
+                "m": 750
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderArchive@@",
+          "effect": "+225 @@coinsPlural@@",
+          "delta": {
+            "m": 225
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderStock@@",
+          "effect": "+30 @@powerLabel@@, +30 @@foodLabel@@",
+          "delta": {
+            "e": 30,
+            "f": 30
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "cadets": {
+      "rule": "crew",
+      "illustration": "illness",
+      "choices": [
+        {
+          "label": "@@planCadets@@",
+          "effect": "−150 @@coinsPlural@@, +15 @@peopleShort@@",
+          "delta": {
+            "m": -150,
+            "p": 15
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryCadets@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−5 @@peopleShort@@",
+              "delta": {
+                "p": -5
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+10 @@peopleShort@@",
+              "delta": {
+                "p": 10
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+40 @@peopleShort@@",
+              "delta": {
+                "p": 40
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderRest@@",
+          "effect": "+30 @@foodLabel@@, +25 @@waterLabel@@",
+          "delta": {
+            "f": 30,
+            "w": 25
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "capacitor": {
+      "rule": "power",
+      "illustration": "research",
+      "choices": [
+        {
+          "label": "@@tryCapacitor@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−20 @@powerLabel@@",
+              "delta": {
+                "e": -20
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+40 @@powerLabel@@",
+              "delta": {
+                "e": 40
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+100 @@powerLabel@@",
+              "delta": {
+                "e": 100
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+225 @@coinsPlural@@, −20 @@powerLabel@@",
+          "delta": {
+            "m": 225,
+            "e": -20
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@planCapacitor@@",
+          "effect": "+150 @@coinsPlural@@",
+          "delta": {
+            "m": 150
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "tunnel": {
+      "rule": "water",
+      "illustration": "signal",
+      "choices": [
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+250 @@coinsPlural@@, −20 @@powerLabel@@",
+          "delta": {
+            "m": 250,
+            "e": -20
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+35 @@waterLabel@@, +15 @@foodLabel@@",
+          "delta": {
+            "w": 35,
+            "f": 15
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@tryTunnel@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−20 @@waterLabel@@",
+              "delta": {
+                "w": -20
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+45 @@waterLabel@@",
+              "delta": {
+                "w": 45
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+100 @@waterLabel@@",
+              "delta": {
+                "w": 100
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "algae": {
+      "rule": "food",
+      "illustration": "aid",
+      "choices": [
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+40 @@powerLabel@@, +20 @@waterLabel@@",
+          "delta": {
+            "e": 40,
+            "w": 20
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryAlgae@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−20 @@foodLabel@@",
+              "delta": {
+                "f": -20
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+50 @@foodLabel@@",
+              "delta": {
+                "f": 50
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+100 @@foodLabel@@",
+              "delta": {
+                "f": 100
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderSell@@",
+          "effect": "+200 @@coinsPlural@@",
+          "delta": {
+            "m": 200
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "film": {
+      "rule": "trade",
+      "illustration": "subsidy",
+      "choices": [
+        {
+          "label": "@@marsOrderArchive@@",
+          "effect": "+150 @@coinsPlural@@",
+          "delta": {
+            "m": 150
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+350 @@coinsPlural@@, −25 @@powerLabel@@",
+          "delta": {
+            "m": 350,
+            "e": -25
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@tryFilm@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−150 @@coinsPlural@@",
+              "delta": {
+                "m": -150
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+250 @@coinsPlural@@",
+              "delta": {
+                "m": 250
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+750 @@coinsPlural@@",
+              "delta": {
+                "m": 750
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "twilight": {
+      "rule": "crew",
+      "illustration": "illness",
+      "choices": [
+        {
+          "label": "@@marsOrderRest@@",
+          "effect": "+30 @@foodLabel@@, +30 @@waterLabel@@",
+          "delta": {
+            "f": 30,
+            "w": 30
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryTwilight@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−5 @@peopleShort@@",
+              "delta": {
+                "p": -5
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+15 @@peopleShort@@",
+              "delta": {
+                "p": 15
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+40 @@peopleShort@@",
+              "delta": {
+                "p": 40
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@planTwilight@@",
+          "effect": "−175 @@coinsPlural@@, +15 @@peopleShort@@",
+          "delta": {
+            "m": -175,
+            "p": 15
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "sail": {
+      "rule": "power",
+      "illustration": "research",
+      "choices": [
+        {
+          "label": "@@trySail@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−20 @@powerLabel@@",
+              "delta": {
+                "e": -20
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+45 @@powerLabel@@",
+              "delta": {
+                "e": 45
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+100 @@powerLabel@@",
+              "delta": {
+                "e": 100
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+35 @@powerLabel@@, +20 @@waterLabel@@",
+          "delta": {
+            "e": 35,
+            "w": 20
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@planSail@@",
+          "effect": "+175 @@coinsPlural@@",
+          "delta": {
+            "m": 175
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "ballast": {
+      "rule": "water",
+      "illustration": "signal",
+      "choices": [
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−175 @@coinsPlural@@, +65 @@waterLabel@@",
+          "delta": {
+            "m": -175,
+            "w": 65
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+275 @@coinsPlural@@, −20 @@powerLabel@@",
+          "delta": {
+            "m": 275,
+            "e": -20
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@tryBallast@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−20 @@waterLabel@@",
+              "delta": {
+                "w": -20
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+50 @@waterLabel@@",
+              "delta": {
+                "w": 50
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+100 @@waterLabel@@",
+              "delta": {
+                "w": 100
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "peas": {
+      "rule": "food",
+      "illustration": "aid",
+      "choices": [
+        {
+          "label": "@@tryPeas@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−20 @@foodLabel@@",
+              "delta": {
+                "f": -20
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+35 @@foodLabel@@",
+              "delta": {
+                "f": 35
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+100 @@foodLabel@@",
+              "delta": {
+                "f": 100
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−100 @@coinsPlural@@, +50 @@foodLabel@@",
+          "delta": {
+            "m": -100,
+            "f": 50
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+25 @@powerLabel@@, +20 @@waterLabel@@",
+          "delta": {
+            "e": 25,
+            "w": 20
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "shadow": {
+      "rule": "power",
+      "illustration": "research",
+      "choices": [
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+250 @@coinsPlural@@, −25 @@powerLabel@@",
+          "delta": {
+            "m": 250,
+            "e": -25
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryShadow@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−25 @@powerLabel@@",
+              "delta": {
+                "e": -25
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+45 @@powerLabel@@",
+              "delta": {
+                "e": 45
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+115 @@powerLabel@@",
+              "delta": {
+                "e": 115
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−150 @@coinsPlural@@, +65 @@powerLabel@@",
+          "delta": {
+            "m": -150,
+            "e": 65
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "geyser": {
+      "rule": "water",
+      "illustration": "signal",
+      "choices": [
+        {
+          "label": "@@tryGeyser@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−25 @@waterLabel@@",
+              "delta": {
+                "w": -25
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+50 @@waterLabel@@",
+              "delta": {
+                "w": 50
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+115 @@waterLabel@@",
+              "delta": {
+                "w": 115
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+40 @@powerLabel@@, +25 @@waterLabel@@",
+          "delta": {
+            "e": 40,
+            "w": 25
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+275 @@coinsPlural@@, −25 @@powerLabel@@",
+          "delta": {
+            "m": 275,
+            "e": -25
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "bees": {
+      "rule": "food",
+      "illustration": "aid",
+      "choices": [
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+200 @@coinsPlural@@, −25 @@powerLabel@@",
+          "delta": {
+            "m": 200,
+            "e": -25
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryBees@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−25 @@foodLabel@@",
+              "delta": {
+                "f": -25
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+35 @@foodLabel@@",
+              "delta": {
+                "f": 35
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+115 @@foodLabel@@",
+              "delta": {
+                "f": 115
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+25 @@powerLabel@@, +25 @@waterLabel@@",
+          "delta": {
+            "e": 25,
+            "w": 25
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "opal": {
+      "rule": "trade",
+      "illustration": "subsidy",
+      "choices": [
+        {
+          "label": "@@tryOpal@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−200 @@coinsPlural@@",
+              "delta": {
+                "m": -200
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+300 @@coinsPlural@@",
+              "delta": {
+                "m": 300
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+850 @@coinsPlural@@",
+              "delta": {
+                "m": 850
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderSell@@",
+          "effect": "+150 @@coinsPlural@@",
+          "delta": {
+            "m": 150
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+225 @@coinsPlural@@, −25 @@powerLabel@@",
+          "delta": {
+            "m": 225,
+            "e": -25
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "loft": {
+      "rule": "crew",
+      "illustration": "illness",
+      "choices": [
+        {
+          "label": "@@marsOrderRest@@",
+          "effect": "+35 @@foodLabel@@, +35 @@waterLabel@@",
+          "delta": {
+            "f": 35,
+            "w": 35
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@planLoft@@",
+          "effect": "−200 @@coinsPlural@@, +20 @@peopleShort@@",
+          "delta": {
+            "m": -200,
+            "p": 20
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@tryLoft@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−10 @@peopleShort@@",
+              "delta": {
+                "p": -10
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+20 @@peopleShort@@",
+              "delta": {
+                "p": 20
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+45 @@peopleShort@@",
+              "delta": {
+                "p": 45
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "concert": {
+      "rule": "trade",
+      "illustration": "subsidy",
+      "choices": [
+        {
+          "label": "@@marsOrderArchive@@",
+          "effect": "+225 @@coinsPlural@@",
+          "delta": {
+            "m": 225
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryConcert@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−200 @@coinsPlural@@",
+              "delta": {
+                "m": -200
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+400 @@coinsPlural@@",
+              "delta": {
+                "m": 400
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+850 @@coinsPlural@@",
+              "delta": {
+                "m": 850
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@planConcert@@",
+          "effect": "−225 @@coinsPlural@@, +20 @@peopleShort@@",
+          "delta": {
+            "m": -225,
+            "p": 20
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "wheel": {
+      "rule": "power",
+      "illustration": "research",
+      "choices": [
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−100 @@coinsPlural@@, +55 @@powerLabel@@",
+          "delta": {
+            "m": -100,
+            "e": 55
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@planWheel@@",
+          "effect": "+125 @@coinsPlural@@",
+          "delta": {
+            "m": 125
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@tryWheel@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−25 @@powerLabel@@",
+              "delta": {
+                "e": -25
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+35 @@powerLabel@@",
+              "delta": {
+                "e": 35
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+115 @@powerLabel@@",
+              "delta": {
+                "e": 115
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "fog": {
+      "rule": "water",
+      "illustration": "signal",
+      "choices": [
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+225 @@coinsPlural@@, −25 @@powerLabel@@",
+          "delta": {
+            "m": 225,
+            "e": -25
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryFog@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−25 @@waterLabel@@",
+              "delta": {
+                "w": -25
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+40 @@waterLabel@@",
+              "delta": {
+                "w": 40
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+115 @@waterLabel@@",
+              "delta": {
+                "w": 115
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−125 @@coinsPlural@@, +60 @@waterLabel@@",
+          "delta": {
+            "m": -125,
+            "w": 60
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "fungi": {
+      "rule": "food",
+      "illustration": "aid",
+      "choices": [
+        {
+          "label": "@@tryFungi@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−25 @@foodLabel@@",
+              "delta": {
+                "f": -25
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+45 @@foodLabel@@",
+              "delta": {
+                "f": 45
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+115 @@foodLabel@@",
+              "delta": {
+                "f": 115
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+250 @@coinsPlural@@, −25 @@powerLabel@@",
+          "delta": {
+            "m": 250,
+            "e": -25
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderSell@@",
+          "effect": "+175 @@coinsPlural@@",
+          "delta": {
+            "m": 175
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "relay": {
+      "rule": "trade",
+      "illustration": "subsidy",
+      "choices": [
+        {
+          "label": "@@planRelay@@",
+          "effect": "+225 @@coinsPlural@@",
+          "delta": {
+            "m": 225
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderTrain@@",
+          "effect": "−225 @@coinsPlural@@, +20 @@peopleShort@@",
+          "delta": {
+            "m": -225,
+            "p": 20
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@tryRelay@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−200 @@coinsPlural@@",
+              "delta": {
+                "m": -200
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+400 @@coinsPlural@@",
+              "delta": {
+                "m": 400
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+850 @@coinsPlural@@",
+              "delta": {
+                "m": 850
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "doctor": {
+      "rule": "crew",
+      "illustration": "illness",
+      "choices": [
+        {
+          "label": "@@tryDoctor@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−10 @@peopleShort@@",
+              "delta": {
+                "p": -10
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+10 @@peopleShort@@",
+              "delta": {
+                "p": 10
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+45 @@peopleShort@@",
+              "delta": {
+                "p": 45
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderRest@@",
+          "effect": "+35 @@foodLabel@@, +25 @@waterLabel@@",
+          "delta": {
+            "f": 35,
+            "w": 25
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@planDoctor@@",
+          "effect": "−150 @@coinsPlural@@, +20 @@peopleShort@@",
+          "delta": {
+            "m": -150,
+            "p": 20
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "coil": {
+      "rule": "power",
+      "illustration": "research",
+      "choices": [
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+30 @@powerLabel@@, +25 @@waterLabel@@",
+          "delta": {
+            "e": 30,
+            "w": 25
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−125 @@coinsPlural@@, +60 @@powerLabel@@",
+          "delta": {
+            "m": -125,
+            "e": 60
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@tryCoil@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−25 @@powerLabel@@",
+              "delta": {
+                "e": -25
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+40 @@powerLabel@@",
+              "delta": {
+                "e": 40
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+115 @@powerLabel@@",
+              "delta": {
+                "e": 115
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "laundry": {
+      "rule": "water",
+      "illustration": "signal",
+      "choices": [
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+35 @@powerLabel@@, +25 @@waterLabel@@",
+          "delta": {
+            "e": 35,
+            "w": 25
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryLaundry@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−25 @@waterLabel@@",
+              "delta": {
+                "w": -25
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+45 @@waterLabel@@",
+              "delta": {
+                "w": 45
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+115 @@waterLabel@@",
+              "delta": {
+                "w": 115
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−150 @@coinsPlural@@, +65 @@waterLabel@@",
+          "delta": {
+            "m": -150,
+            "w": 65
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "carrots": {
+      "rule": "food",
+      "illustration": "aid",
+      "choices": [
+        {
+          "label": "@@tryCarrots@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−25 @@foodLabel@@",
+              "delta": {
+                "f": -25
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+50 @@foodLabel@@",
+              "delta": {
+                "f": 50
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+115 @@foodLabel@@",
+              "delta": {
+                "f": 115
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderSell@@",
+          "effect": "+200 @@coinsPlural@@",
+          "delta": {
+            "m": 200
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−175 @@coinsPlural@@, +70 @@foodLabel@@",
+          "delta": {
+            "m": -175,
+            "f": 70
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "drill": {
+      "rule": "trade",
+      "illustration": "subsidy",
+      "choices": [
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+25 @@powerLabel@@, +25 @@waterLabel@@",
+          "delta": {
+            "e": 25,
+            "w": 25
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryDrill@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−200 @@coinsPlural@@",
+              "delta": {
+                "m": -200
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+250 @@coinsPlural@@",
+              "delta": {
+                "m": 250
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+850 @@coinsPlural@@",
+              "delta": {
+                "m": 850
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@planDrill@@",
+          "effect": "+125 @@coinsPlural@@",
+          "delta": {
+            "m": 125
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "runners": {
+      "rule": "crew",
+      "illustration": "illness",
+      "choices": [
+        {
+          "label": "@@tryRunners@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−10 @@peopleShort@@",
+              "delta": {
+                "p": -10
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+15 @@peopleShort@@",
+              "delta": {
+                "p": 15
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+45 @@peopleShort@@",
+              "delta": {
+                "p": 45
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@planRunners@@",
+          "effect": "−175 @@coinsPlural@@, +20 @@peopleShort@@",
+          "delta": {
+            "m": -175,
+            "p": 20
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderRest@@",
+          "effect": "+35 @@foodLabel@@, +30 @@waterLabel@@",
+          "delta": {
+            "f": 35,
+            "w": 30
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "mirror": {
+      "rule": "power",
+      "illustration": "research",
+      "choices": [
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+35 @@powerLabel@@, +25 @@waterLabel@@",
+          "delta": {
+            "e": 35,
+            "w": 25
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+250 @@coinsPlural@@, −25 @@powerLabel@@",
+          "delta": {
+            "m": 250,
+            "e": -25
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@tryMirror@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−25 @@powerLabel@@",
+              "delta": {
+                "e": -25
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+45 @@powerLabel@@",
+              "delta": {
+                "e": 45
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+115 @@powerLabel@@",
+              "delta": {
+                "e": 115
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "pipe": {
+      "rule": "water",
+      "illustration": "signal",
+      "choices": [
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−175 @@coinsPlural@@, +70 @@waterLabel@@",
+          "delta": {
+            "m": -175,
+            "w": 70
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryPipe@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−25 @@waterLabel@@",
+              "delta": {
+                "w": -25
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+50 @@waterLabel@@",
+              "delta": {
+                "w": 50
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+115 @@waterLabel@@",
+              "delta": {
+                "w": 115
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+40 @@powerLabel@@, +25 @@waterLabel@@",
+          "delta": {
+            "e": 40,
+            "w": 25
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "ferment": {
+      "rule": "food",
+      "illustration": "aid",
+      "choices": [
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−100 @@coinsPlural@@, +55 @@foodLabel@@",
+          "delta": {
+            "m": -100,
+            "f": 55
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+200 @@coinsPlural@@, −25 @@powerLabel@@",
+          "delta": {
+            "m": 200,
+            "e": -25
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@tryFerment@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−25 @@foodLabel@@",
+              "delta": {
+                "f": -25
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+35 @@foodLabel@@",
+              "delta": {
+                "f": 35
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+115 @@foodLabel@@",
+              "delta": {
+                "f": 115
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "museum": {
+      "rule": "trade",
+      "illustration": "subsidy",
+      "choices": [
+        {
+          "label": "@@marsOrderArchive@@",
+          "effect": "+175 @@coinsPlural@@",
+          "delta": {
+            "m": 175
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryMuseum@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−200 @@coinsPlural@@",
+              "delta": {
+                "m": -200
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+300 @@coinsPlural@@",
+              "delta": {
+                "m": 300
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+850 @@coinsPlural@@",
+              "delta": {
+                "m": 850
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderStock@@",
+          "effect": "+30 @@powerLabel@@, +30 @@foodLabel@@",
+          "delta": {
+            "e": 30,
+            "f": 30
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "garden": {
+      "rule": "crew",
+      "illustration": "illness",
+      "choices": [
+        {
+          "label": "@@tryGarden@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−10 @@peopleShort@@",
+              "delta": {
+                "p": -10
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+20 @@peopleShort@@",
+              "delta": {
+                "p": 20
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+45 @@peopleShort@@",
+              "delta": {
+                "p": 45
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderRest@@",
+          "effect": "+35 @@foodLabel@@, +35 @@waterLabel@@",
+          "delta": {
+            "f": 35,
+            "w": 35
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@planGarden@@",
+          "effect": "−200 @@coinsPlural@@, +20 @@peopleShort@@",
+          "delta": {
+            "m": -200,
+            "p": 20
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "heat": {
+      "rule": "power",
+      "illustration": "research",
+      "choices": [
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+275 @@coinsPlural@@, −25 @@powerLabel@@",
+          "delta": {
+            "m": 275,
+            "e": -25
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−175 @@coinsPlural@@, +70 @@powerLabel@@",
+          "delta": {
+            "m": -175,
+            "e": 70
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@tryHeat@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−25 @@powerLabel@@",
+              "delta": {
+                "e": -25
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+50 @@powerLabel@@",
+              "delta": {
+                "e": 50
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+115 @@powerLabel@@",
+              "delta": {
+                "e": 115
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "dustdevil": {
+      "rule": "power",
+      "illustration": "research",
+      "choices": [
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−125 @@coinsPlural@@, +65 @@powerLabel@@",
+          "delta": {
+            "m": -125,
+            "e": 65
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+30 @@powerLabel@@, +30 @@waterLabel@@",
+          "delta": {
+            "e": 30,
+            "w": 30
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@tryDustdevil@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−30 @@powerLabel@@",
+              "delta": {
+                "e": -30
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+40 @@powerLabel@@",
+              "delta": {
+                "e": 40
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+130 @@powerLabel@@",
+              "delta": {
+                "e": 130
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "glacier": {
+      "rule": "water",
+      "illustration": "signal",
+      "choices": [
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+250 @@coinsPlural@@, −30 @@powerLabel@@",
+          "delta": {
+            "m": 250,
+            "e": -30
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryGlacier@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−30 @@waterLabel@@",
+              "delta": {
+                "w": -30
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+45 @@waterLabel@@",
+              "delta": {
+                "w": 45
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+130 @@waterLabel@@",
+              "delta": {
+                "w": 130
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+35 @@waterLabel@@, +15 @@foodLabel@@",
+          "delta": {
+            "w": 35,
+            "f": 15
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "blight": {
+      "rule": "food",
+      "illustration": "aid",
+      "choices": [
+        {
+          "label": "@@tryBlight@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−30 @@foodLabel@@",
+              "delta": {
+                "f": -30
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+50 @@foodLabel@@",
+              "delta": {
+                "f": 50
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+130 @@foodLabel@@",
+              "delta": {
+                "f": 130
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−175 @@coinsPlural@@, +75 @@foodLabel@@",
+          "delta": {
+            "m": -175,
+            "f": 75
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+275 @@coinsPlural@@, −30 @@powerLabel@@",
+          "delta": {
+            "m": 275,
+            "e": -30
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "vault": {
+      "rule": "trade",
+      "illustration": "subsidy",
+      "choices": [
+        {
+          "label": "@@marsOrderArchive@@",
+          "effect": "+150 @@coinsPlural@@",
+          "delta": {
+            "m": 150
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryVault@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−250 @@coinsPlural@@",
+              "delta": {
+                "m": -250
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+250 @@coinsPlural@@",
+              "delta": {
+                "m": 250
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+950 @@coinsPlural@@",
+              "delta": {
+                "m": 950
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+350 @@coinsPlural@@, −25 @@powerLabel@@",
+          "delta": {
+            "m": 350,
+            "e": -25
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "school": {
+      "rule": "crew",
+      "illustration": "illness",
+      "choices": [
+        {
+          "label": "@@trySchool@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−15 @@peopleShort@@",
+              "delta": {
+                "p": -15
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+15 @@peopleShort@@",
+              "delta": {
+                "p": 15
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+50 @@peopleShort@@",
+              "delta": {
+                "p": 50
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@planSchool@@",
+          "effect": "−175 @@coinsPlural@@, +25 @@peopleShort@@",
+          "delta": {
+            "m": -175,
+            "p": 25
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderRest@@",
+          "effect": "+40 @@foodLabel@@, +30 @@waterLabel@@",
+          "delta": {
+            "f": 40,
+            "w": 30
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "frostline": {
+      "rule": "water",
+      "illustration": "signal",
+      "choices": [
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−150 @@coinsPlural@@, +70 @@waterLabel@@",
+          "delta": {
+            "m": -150,
+            "w": 70
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+250 @@coinsPlural@@, −30 @@powerLabel@@",
+          "delta": {
+            "m": 250,
+            "e": -30
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@tryFrostline@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−30 @@waterLabel@@",
+              "delta": {
+                "w": -30
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+45 @@waterLabel@@",
+              "delta": {
+                "w": 45
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+130 @@waterLabel@@",
+              "delta": {
+                "w": 130
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "battery": {
+      "rule": "power",
+      "illustration": "research",
+      "choices": [
+        {
+          "label": "@@planBattery@@",
+          "effect": "+200 @@coinsPlural@@",
+          "delta": {
+            "m": 200
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryBattery@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−30 @@powerLabel@@",
+              "delta": {
+                "e": -30
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+50 @@powerLabel@@",
+              "delta": {
+                "e": 50
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+130 @@powerLabel@@",
+              "delta": {
+                "e": 130
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+40 @@powerLabel@@, +30 @@waterLabel@@",
+          "delta": {
+            "e": 40,
+            "w": 30
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "spring": {
+      "rule": "water",
+      "illustration": "signal",
+      "choices": [
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+25 @@powerLabel@@, +30 @@waterLabel@@",
+          "delta": {
+            "e": 25,
+            "w": 30
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+200 @@coinsPlural@@, −30 @@powerLabel@@",
+          "delta": {
+            "m": 200,
+            "e": -30
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@trySpring@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−30 @@waterLabel@@",
+              "delta": {
+                "w": -30
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+35 @@waterLabel@@",
+              "delta": {
+                "w": 35
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+130 @@waterLabel@@",
+              "delta": {
+                "w": 130
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "cocoa": {
+      "rule": "food",
+      "illustration": "aid",
+      "choices": [
+        {
+          "label": "@@marsOrderSell@@",
+          "effect": "+150 @@coinsPlural@@",
+          "delta": {
+            "m": 150
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryCocoa@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−30 @@foodLabel@@",
+              "delta": {
+                "f": -30
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+40 @@foodLabel@@",
+              "delta": {
+                "f": 40
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+130 @@foodLabel@@",
+              "delta": {
+                "f": 130
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−125 @@coinsPlural@@, +65 @@foodLabel@@",
+          "delta": {
+            "m": -125,
+            "f": 65
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "race": {
+      "rule": "trade",
+      "illustration": "subsidy",
+      "choices": [
+        {
+          "label": "@@tryRace@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−250 @@coinsPlural@@",
+              "delta": {
+                "m": -250
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+350 @@coinsPlural@@",
+              "delta": {
+                "m": 350
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+950 @@coinsPlural@@",
+              "delta": {
+                "m": 950
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@planRace@@",
+          "effect": "−200 @@coinsPlural@@, +25 @@peopleShort@@",
+          "delta": {
+            "m": -200,
+            "p": 25
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderArchive@@",
+          "effect": "+200 @@coinsPlural@@",
+          "delta": {
+            "m": 200
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "miners": {
+      "rule": "crew",
+      "illustration": "illness",
+      "choices": [
+        {
+          "label": "@@planMiners@@",
+          "effect": "−225 @@coinsPlural@@, +25 @@peopleShort@@",
+          "delta": {
+            "m": -225,
+            "p": 25
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderRest@@",
+          "effect": "+40 @@foodLabel@@, +40 @@waterLabel@@",
+          "delta": {
+            "f": 40,
+            "w": 40
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@tryMiners@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−15 @@peopleShort@@",
+              "delta": {
+                "p": -15
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+25 @@peopleShort@@",
+              "delta": {
+                "p": 25
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+50 @@peopleShort@@",
+              "delta": {
+                "p": 50
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "nights": {
+      "rule": "power",
+      "illustration": "research",
+      "choices": [
+        {
+          "label": "@@tryNights@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−30 @@powerLabel@@",
+              "delta": {
+                "e": -30
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+35 @@powerLabel@@",
+              "delta": {
+                "e": 35
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+130 @@powerLabel@@",
+              "delta": {
+                "e": 130
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+25 @@powerLabel@@, +30 @@waterLabel@@",
+          "delta": {
+            "e": 25,
+            "w": 30
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−100 @@coinsPlural@@, +60 @@powerLabel@@",
+          "delta": {
+            "m": -100,
+            "e": 60
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "mist": {
+      "rule": "water",
+      "illustration": "signal",
+      "choices": [
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+225 @@coinsPlural@@, −30 @@powerLabel@@",
+          "delta": {
+            "m": 225,
+            "e": -30
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−125 @@coinsPlural@@, +65 @@waterLabel@@",
+          "delta": {
+            "m": -125,
+            "w": 65
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@tryMist@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−30 @@waterLabel@@",
+              "delta": {
+                "w": -30
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+40 @@waterLabel@@",
+              "delta": {
+                "w": 40
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+130 @@waterLabel@@",
+              "delta": {
+                "w": 130
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "beans": {
+      "rule": "food",
+      "illustration": "aid",
+      "choices": [
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+250 @@coinsPlural@@, −30 @@powerLabel@@",
+          "delta": {
+            "m": 250,
+            "e": -30
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryBeans@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−30 @@foodLabel@@",
+              "delta": {
+                "f": -30
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+45 @@foodLabel@@",
+              "delta": {
+                "f": 45
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+130 @@foodLabel@@",
+              "delta": {
+                "f": 130
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+35 @@powerLabel@@, +30 @@waterLabel@@",
+          "delta": {
+            "e": 35,
+            "w": 30
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "patent": {
+      "rule": "trade",
+      "illustration": "subsidy",
+      "choices": [
+        {
+          "label": "@@tryPatent@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−250 @@coinsPlural@@",
+              "delta": {
+                "m": -250
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+400 @@coinsPlural@@",
+              "delta": {
+                "m": 400
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+950 @@coinsPlural@@",
+              "delta": {
+                "m": 950
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@planPatent@@",
+          "effect": "+225 @@coinsPlural@@",
+          "delta": {
+            "m": 225
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderTrain@@",
+          "effect": "−225 @@coinsPlural@@, +25 @@peopleShort@@",
+          "delta": {
+            "m": -225,
+            "p": 25
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "pilots": {
+      "rule": "crew",
+      "illustration": "illness",
+      "choices": [
+        {
+          "label": "@@marsOrderRest@@",
+          "effect": "+40 @@foodLabel@@, +25 @@waterLabel@@",
+          "delta": {
+            "f": 40,
+            "w": 25
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryPilots@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−15 @@peopleShort@@",
+              "delta": {
+                "p": -15
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+10 @@peopleShort@@",
+              "delta": {
+                "p": 10
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+50 @@peopleShort@@",
+              "delta": {
+                "p": 50
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@planPilots@@",
+          "effect": "−150 @@coinsPlural@@, +25 @@peopleShort@@",
+          "delta": {
+            "m": -150,
+            "p": 25
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "flare": {
+      "rule": "power",
+      "illustration": "research",
+      "choices": [
+        {
+          "label": "@@tryFlare@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−30 @@powerLabel@@",
+              "delta": {
+                "e": -30
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+40 @@powerLabel@@",
+              "delta": {
+                "e": 40
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+130 @@powerLabel@@",
+              "delta": {
+                "e": 130
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+225 @@coinsPlural@@, −30 @@powerLabel@@",
+          "delta": {
+            "m": 225,
+            "e": -30
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+30 @@powerLabel@@, +30 @@waterLabel@@",
+          "delta": {
+            "e": 30,
+            "w": 30
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "aquifer": {
+      "rule": "water",
+      "illustration": "signal",
+      "choices": [
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+250 @@coinsPlural@@, −30 @@powerLabel@@",
+          "delta": {
+            "m": 250,
+            "e": -30
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−150 @@coinsPlural@@, +70 @@waterLabel@@",
+          "delta": {
+            "m": -150,
+            "w": 70
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@tryAquifer@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−30 @@waterLabel@@",
+              "delta": {
+                "w": -30
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+45 @@waterLabel@@",
+              "delta": {
+                "w": 45
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+130 @@waterLabel@@",
+              "delta": {
+                "w": 130
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "spirulina": {
+      "rule": "food",
+      "illustration": "aid",
+      "choices": [
+        {
+          "label": "@@marsOrderStore@@",
+          "effect": "+40 @@powerLabel@@, +30 @@waterLabel@@",
+          "delta": {
+            "e": 40,
+            "w": 30
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@trySpirulina@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−30 @@foodLabel@@",
+              "delta": {
+                "f": -30
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+50 @@foodLabel@@",
+              "delta": {
+                "f": 50
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+130 @@foodLabel@@",
+              "delta": {
+                "f": 130
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−175 @@coinsPlural@@, +75 @@foodLabel@@",
+          "delta": {
+            "m": -175,
+            "f": 75
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "record": {
+      "rule": "trade",
+      "illustration": "subsidy",
+      "choices": [
+        {
+          "label": "@@marsOrderArchive@@",
+          "effect": "+150 @@coinsPlural@@",
+          "delta": {
+            "m": 150
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@planRecord@@",
+          "effect": "+30 @@powerLabel@@, +30 @@foodLabel@@",
+          "delta": {
+            "e": 30,
+            "f": 30
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@tryRecord@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−250 @@coinsPlural@@",
+              "delta": {
+                "m": -250
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+250 @@coinsPlural@@",
+              "delta": {
+                "m": 250
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+950 @@coinsPlural@@",
+              "delta": {
+                "m": 950
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "crew": {
+      "rule": "crew",
+      "illustration": "illness",
+      "choices": [
+        {
+          "label": "@@planCrew@@",
+          "effect": "−175 @@coinsPlural@@, +25 @@peopleShort@@",
+          "delta": {
+            "m": -175,
+            "p": 25
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@tryCrew@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2,
+                3
+              ],
+              "label": "−15 @@peopleShort@@",
+              "delta": {
+                "p": -15
+              }
+            },
+            {
+              "faces": [
+                4,
+                5
+              ],
+              "label": "+15 @@peopleShort@@",
+              "delta": {
+                "p": 15
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+50 @@peopleShort@@",
+              "delta": {
+                "p": 50
+              }
+            }
+          ],
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderRest@@",
+          "effect": "+40 @@foodLabel@@, +30 @@waterLabel@@",
+          "delta": {
+            "f": 40,
+            "w": 30
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "generator": {
+      "rule": "power",
+      "illustration": "research",
+      "choices": [
+        {
+          "label": "@@tryGenerator@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−30 @@powerLabel@@",
+              "delta": {
+                "e": -30
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+45 @@powerLabel@@",
+              "delta": {
+                "e": 45
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+130 @@powerLabel@@",
+              "delta": {
+                "e": 130
+              }
+            }
+          ],
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderBuy@@",
+          "effect": "−150 @@coinsPlural@@, +70 @@powerLabel@@",
+          "delta": {
+            "m": -150,
+            "e": 70
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@marsOrderLab@@",
+          "effect": "+250 @@coinsPlural@@, −30 @@powerLabel@@",
+          "delta": {
+            "m": 250,
+            "e": -30
+          },
+          "id": "C"
+        }
+      ]
+    },
+    "convoy": {
+      "rule": "trade",
+      "illustration": "subsidy",
+      "choices": [
+        {
+          "label": "@@planConvoy@@",
+          "effect": "−225 @@coinsPlural@@, +25 @@peopleShort@@",
+          "delta": {
+            "m": -225,
+            "p": 25
+          },
+          "id": "A"
+        },
+        {
+          "label": "@@marsOrderArchive@@",
+          "effect": "+225 @@coinsPlural@@",
+          "delta": {
+            "m": 225
+          },
+          "id": "B"
+        },
+        {
+          "label": "@@tryConvoy@@",
+          "chance": "@@marsTest@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−250 @@coinsPlural@@",
+              "delta": {
+                "m": -250
+              }
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "+400 @@coinsPlural@@",
+              "delta": {
+                "m": 400
+              }
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+950 @@coinsPlural@@",
+              "delta": {
+                "m": 950
+              }
+            }
+          ],
+          "id": "C"
+        }
+      ]
+    },
+    "aurora": {
+      "rule": "landing",
+      "illustration": "landing",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@sunnyPlain@@",
+          "effect": "@@solarSite@@"
+        },
+        {
+          "id": "B",
+          "label": "@@undergroundIce@@",
+          "effect": "@@iceSite@@"
+        },
+        {
+          "id": "C",
+          "label": "@@highlands@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−250 @@coinsPlural@@"
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@noLosses@@"
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+400 @@coinsPlural@@"
+            }
+          ],
+          "chance": "@@mineIncome@@"
+        },
+        {
+          "id": "D",
+          "label": "@@valley@@",
+          "effect": "@@farmSite@@"
+        }
+      ]
+    },
+    "delta": {
+      "rule": "landing",
+      "illustration": "landing",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@sunnyPlain@@",
+          "effect": "@@solarSite@@"
+        },
+        {
+          "id": "B",
+          "label": "@@undergroundIce@@",
+          "effect": "@@iceSite@@"
+        },
+        {
+          "id": "C",
+          "label": "@@highlands@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−250 @@coinsPlural@@"
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@noLosses@@"
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+400 @@coinsPlural@@"
+            }
+          ],
+          "chance": "@@mineIncome@@"
+        },
+        {
+          "id": "D",
+          "label": "@@valley@@",
+          "effect": "@@farmSite@@"
+        }
+      ]
+    },
+    "twins": {
+      "rule": "landing",
+      "illustration": "landing",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@sunnyPlain@@",
+          "effect": "@@solarSite@@"
+        },
+        {
+          "id": "B",
+          "label": "@@undergroundIce@@",
+          "effect": "@@iceSite@@"
+        },
+        {
+          "id": "C",
+          "label": "@@highlands@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−250 @@coinsPlural@@"
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@noLosses@@"
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+400 @@coinsPlural@@"
+            }
+          ],
+          "chance": "@@mineIncome@@"
+        },
+        {
+          "id": "D",
+          "label": "@@valley@@",
+          "effect": "@@farmSite@@"
+        }
+      ]
+    },
+    "meridian": {
+      "rule": "landing",
+      "illustration": "landing",
+      "choices": [
+        {
+          "id": "A",
+          "label": "@@sunnyPlain@@",
+          "effect": "@@solarSite@@"
+        },
+        {
+          "id": "B",
+          "label": "@@undergroundIce@@",
+          "effect": "@@iceSite@@"
+        },
+        {
+          "id": "C",
+          "label": "@@highlands@@",
+          "roll": [
+            {
+              "faces": [
+                1,
+                2
+              ],
+              "label": "−250 @@coinsPlural@@"
+            },
+            {
+              "faces": [
+                3,
+                4,
+                5
+              ],
+              "label": "@@noLosses@@"
+            },
+            {
+              "faces": [
+                6
+              ],
+              "label": "+400 @@coinsPlural@@"
+            }
+          ],
+          "chance": "@@mineIncome@@"
+        },
+        {
+          "id": "D",
+          "label": "@@valley@@",
+          "effect": "@@farmSite@@"
+        }
+      ]
+    }
+  },
+  "scenarios": [
+    {
+      "id": "landing",
+      "template": "landing",
+      "title": "@@marsLanding@@",
+      "description": "@@chooseASiteToSpecialize@@.",
+      "phase": "opening",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false
+    },
+    {
+      "id": "aid",
+      "template": "aid",
+      "title": "@@aidFromEarth@@",
+      "description": "@@chooseOneGrant@@.",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false
+    },
+    {
+      "id": "storm",
+      "template": "storm",
+      "title": "@@dustStorm@@",
+      "description": "@@aStormIsComingHow@@?",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true
+    },
+    {
+      "id": "signal",
+      "template": "signal",
+      "title": "@@mysteriousSignal@@",
+      "description": "@@radarSpottedSomethingUnderground@@.",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "m",
+        "min": 150
+      }
+    },
+    {
+      "id": "subsidy",
+      "template": "subsidy",
+      "title": "@@newSettlers@@",
+      "description": "@@earthOffersDevelopmentGrantsChoose@@.",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false
+    },
+    {
+      "id": "illness",
+      "template": "illness",
+      "title": "@@unknownIllness@@",
+      "description": "@@doctorsDiscoveredANewIllness@@.",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true
+    },
+    {
+      "id": "research",
+      "template": "research",
+      "title": "@@techBreakthrough@@",
+      "description": "@@chooseAPermanentUpgradeFor@@.",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "resource": "m",
+        "min": 300
+      }
+    },
+    {
+      "id": "rescue",
+      "template": "rescue",
+      "title": "@@signal@@ SOS",
+      "description": "@@aShipWith40People@@.",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true,
+      "requires": {
+        "active": 2,
+        "resource": "w",
+        "min": 20
+      }
+    },
+    {
+      "id": "independence",
+      "template": "independence",
+      "title": "@@onOurOwn@@",
+      "description": "@@earthHasStoppedSendingMoney@@.",
+      "phase": "penultimate",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false
+    },
+    {
+      "id": "meteors",
+      "template": "meteors",
+      "title": "@@finalChallenge@@",
+      "description": "@@aMeteorShowerIsComing@@.",
+      "phase": "final",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false
+    },
+    {
+      "id": "rover",
+      "template": "signal",
+      "title": "@@extra0@@",
+      "description": "@@brief0@@",
+      "phase": "early",
+      "weight": 2,
+      "difficulty": 1,
+      "crisis": false
+    },
+    {
+      "id": "magnetic",
+      "template": "storm",
+      "title": "@@extra1@@",
+      "description": "@@brief1@@",
+      "phase": "late",
+      "weight": 2,
+      "difficulty": 3,
+      "crisis": true
+    },
+    {
+      "id": "fair",
+      "template": "subsidy",
+      "title": "@@extra2@@",
+      "description": "@@brief2@@",
+      "phase": "early",
+      "weight": 2,
+      "difficulty": 1,
+      "crisis": false
+    },
+    {
+      "id": "fever",
+      "template": "illness",
+      "title": "@@extra3@@",
+      "description": "@@brief3@@",
+      "phase": "middle",
+      "weight": 2,
+      "difficulty": 3,
+      "crisis": true
+    },
+    {
+      "id": "delivery",
+      "template": "aid",
+      "title": "@@extra4@@",
+      "description": "@@brief4@@",
+      "phase": "early",
+      "weight": 2,
+      "difficulty": 1,
+      "crisis": false
+    },
+    {
+      "id": "cave",
+      "template": "signal",
+      "title": "@@extra5@@",
+      "description": "@@brief5@@",
+      "phase": "early",
+      "weight": 2,
+      "difficulty": 1,
+      "crisis": false
+    },
+    {
+      "id": "spores",
+      "template": "illness",
+      "title": "@@extra6@@",
+      "description": "@@brief6@@",
+      "phase": "middle",
+      "weight": 2,
+      "difficulty": 3,
+      "crisis": true
+    },
+    {
+      "id": "pioneers",
+      "template": "subsidy",
+      "title": "@@extra7@@",
+      "description": "@@brief7@@",
+      "phase": "late",
+      "weight": 2,
+      "difficulty": 2,
+      "crisis": false
+    },
+    {
+      "id": "ash",
+      "template": "storm",
+      "title": "@@extra8@@",
+      "description": "@@brief8@@",
+      "phase": "late",
+      "weight": 2,
+      "difficulty": 3,
+      "crisis": true
+    },
+    {
+      "id": "phobos",
+      "template": "rescue",
+      "title": "@@extra9@@",
+      "description": "@@brief9@@",
+      "phase": "late",
+      "weight": 2,
+      "difficulty": 3,
+      "crisis": true,
+      "requires": {
+        "resource": "e",
+        "min": 40
+      }
+    },
+    {
+      "id": "backup-lab",
+      "template": "signal",
+      "title": "@@backuplabTitle@@",
+      "description": "@@backuplabBrief@@",
+      "phase": "reserve",
+      "weight": 1,
+      "difficulty": 1,
+      "crisis": false
+    },
+    {
+      "id": "sponsor",
+      "template": "aid",
+      "title": "@@sponsorTitle@@",
+      "description": "@@sponsorBrief@@",
+      "phase": "reserve",
+      "weight": 1,
+      "difficulty": 1,
+      "crisis": false
+    },
+    {
+      "id": "council",
+      "template": "subsidy",
+      "title": "@@councilTitle@@",
+      "description": "@@councilBrief@@",
+      "phase": "reserve",
+      "weight": 1,
+      "difficulty": 1,
+      "crisis": false
+    },
+    {
+      "id": "dust",
+      "template": "storm",
+      "title": "@@dustTitle@@",
+      "description": "@@dustBrief@@",
+      "phase": "reserve",
+      "weight": 1,
+      "difficulty": 1,
+      "crisis": false
+    },
+    {
+      "id": "aurora",
+      "template": "aurora",
+      "title": "@@missionAurora@@",
+      "description": "@@briefAurora@@",
+      "phase": "opening",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false
+    },
+    {
+      "id": "delta",
+      "template": "delta",
+      "title": "@@missionDelta@@",
+      "description": "@@briefDelta@@",
+      "phase": "opening",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false
+    },
+    {
+      "id": "twins",
+      "template": "twins",
+      "title": "@@missionTwins@@",
+      "description": "@@briefTwins@@",
+      "phase": "opening",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false
+    },
+    {
+      "id": "meridian",
+      "template": "meridian",
+      "title": "@@missionMeridian@@",
+      "description": "@@briefMeridian@@",
+      "phase": "opening",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false
+    },
+    {
+      "id": "foil",
+      "template": "foil",
+      "title": "@@missionFoil@@",
+      "description": "@@briefFoil@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "building": "solar"
+      }
+    },
+    {
+      "id": "brine",
+      "template": "brine",
+      "title": "@@missionBrine@@",
+      "description": "@@briefBrine@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "building": "water"
+      }
+    },
+    {
+      "id": "sprout",
+      "template": "sprout",
+      "title": "@@missionSprout@@",
+      "description": "@@briefSprout@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "building": "farm"
+      }
+    },
+    {
+      "id": "lens",
+      "template": "lens",
+      "title": "@@missionLens@@",
+      "description": "@@briefLens@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "building": "mine"
+      }
+    },
+    {
+      "id": "hatch",
+      "template": "hatch",
+      "title": "@@missionHatch@@",
+      "description": "@@briefHatch@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "building": "house"
+      }
+    },
+    {
+      "id": "static",
+      "template": "static",
+      "title": "@@missionStatic@@",
+      "description": "@@briefStatic@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "building": "shield"
+      }
+    },
+    {
+      "id": "kite",
+      "template": "kite",
+      "title": "@@missionKite@@",
+      "description": "@@briefKite@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "w",
+        "min": 5
+      }
+    },
+    {
+      "id": "drops",
+      "template": "drops",
+      "title": "@@missionDrops@@",
+      "description": "@@briefDrops@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "e",
+        "min": 5
+      }
+    },
+    {
+      "id": "yeast",
+      "template": "yeast",
+      "title": "@@missionYeast@@",
+      "description": "@@briefYeast@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "w",
+        "min": 5
+      }
+    },
+    {
+      "id": "stamp",
+      "template": "stamp",
+      "title": "@@missionStamp@@",
+      "description": "@@briefStamp@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "e",
+        "min": 5
+      }
+    },
+    {
+      "id": "cadets",
+      "template": "cadets",
+      "title": "@@missionCadets@@",
+      "description": "@@briefCadets@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "f",
+        "min": 5
+      }
+    },
+    {
+      "id": "capacitor",
+      "template": "capacitor",
+      "title": "@@missionCapacitor@@",
+      "description": "@@briefCapacitor@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "w",
+        "min": 5
+      }
+    },
+    {
+      "id": "tunnel",
+      "template": "tunnel",
+      "title": "@@missionTunnel@@",
+      "description": "@@briefTunnel@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "e",
+        "min": 5
+      }
+    },
+    {
+      "id": "algae",
+      "template": "algae",
+      "title": "@@missionAlgae@@",
+      "description": "@@briefAlgae@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "w",
+        "min": 5
+      }
+    },
+    {
+      "id": "film",
+      "template": "film",
+      "title": "@@missionFilm@@",
+      "description": "@@briefFilm@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "e",
+        "min": 5
+      }
+    },
+    {
+      "id": "twilight",
+      "template": "twilight",
+      "title": "@@missionTwilight@@",
+      "description": "@@briefTwilight@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "f",
+        "min": 5
+      }
+    },
+    {
+      "id": "sail",
+      "template": "sail",
+      "title": "@@missionSail@@",
+      "description": "@@briefSail@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "w",
+        "min": 5
+      }
+    },
+    {
+      "id": "ballast",
+      "template": "ballast",
+      "title": "@@missionBallast@@",
+      "description": "@@briefBallast@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "e",
+        "min": 5
+      }
+    },
+    {
+      "id": "peas",
+      "template": "peas",
+      "title": "@@missionPeas@@",
+      "description": "@@briefPeas@@",
+      "phase": "early",
+      "weight": 3,
+      "difficulty": 1,
+      "crisis": false,
+      "requires": {
+        "resource": "w",
+        "min": 5
+      }
+    },
+    {
+      "id": "shadow",
+      "template": "shadow",
+      "title": "@@missionShadow@@",
+      "description": "@@briefShadow@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": true,
+      "requires": {
+        "building": "solar"
+      }
+    },
+    {
+      "id": "geyser",
+      "template": "geyser",
+      "title": "@@missionGeyser@@",
+      "description": "@@briefGeyser@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "building": "water"
+      }
+    },
+    {
+      "id": "bees",
+      "template": "bees",
+      "title": "@@missionBees@@",
+      "description": "@@briefBees@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "building": "farm"
+      }
+    },
+    {
+      "id": "opal",
+      "template": "opal",
+      "title": "@@missionOpal@@",
+      "description": "@@briefOpal@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "building": "mine"
+      }
+    },
+    {
+      "id": "loft",
+      "template": "loft",
+      "title": "@@missionLoft@@",
+      "description": "@@briefLoft@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "building": "house"
+      }
+    },
+    {
+      "id": "concert",
+      "template": "concert",
+      "title": "@@missionConcert@@",
+      "description": "@@briefConcert@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "building": "shield"
+      }
+    },
+    {
+      "id": "wheel",
+      "template": "wheel",
+      "title": "@@missionWheel@@",
+      "description": "@@briefWheel@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": true,
+      "requires": {
+        "resource": "w",
+        "min": 10
+      }
+    },
+    {
+      "id": "fog",
+      "template": "fog",
+      "title": "@@missionFog@@",
+      "description": "@@briefFog@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "resource": "e",
+        "min": 10
+      }
+    },
+    {
+      "id": "fungi",
+      "template": "fungi",
+      "title": "@@missionFungi@@",
+      "description": "@@briefFungi@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "resource": "w",
+        "min": 10
+      }
+    },
+    {
+      "id": "relay",
+      "template": "relay",
+      "title": "@@missionRelay@@",
+      "description": "@@briefRelay@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "resource": "e",
+        "min": 10
+      }
+    },
+    {
+      "id": "doctor",
+      "template": "doctor",
+      "title": "@@missionDoctor@@",
+      "description": "@@briefDoctor@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "resource": "f",
+        "min": 10
+      }
+    },
+    {
+      "id": "coil",
+      "template": "coil",
+      "title": "@@missionCoil@@",
+      "description": "@@briefCoil@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "resource": "w",
+        "min": 10
+      }
+    },
+    {
+      "id": "laundry",
+      "template": "laundry",
+      "title": "@@missionLaundry@@",
+      "description": "@@briefLaundry@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "building": "house"
+      }
+    },
+    {
+      "id": "carrots",
+      "template": "carrots",
+      "title": "@@missionCarrots@@",
+      "description": "@@briefCarrots@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "building": "farm"
+      }
+    },
+    {
+      "id": "drill",
+      "template": "drill",
+      "title": "@@missionDrill@@",
+      "description": "@@briefDrill@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "building": "mine"
+      }
+    },
+    {
+      "id": "runners",
+      "template": "runners",
+      "title": "@@missionRunners@@",
+      "description": "@@briefRunners@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "resource": "f",
+        "min": 10
+      }
+    },
+    {
+      "id": "mirror",
+      "template": "mirror",
+      "title": "@@missionMirror@@",
+      "description": "@@briefMirror@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "building": "solar"
+      }
+    },
+    {
+      "id": "pipe",
+      "template": "pipe",
+      "title": "@@missionPipe@@",
+      "description": "@@briefPipe@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": true,
+      "requires": {
+        "building": "water"
+      }
+    },
+    {
+      "id": "ferment",
+      "template": "ferment",
+      "title": "@@missionFerment@@",
+      "description": "@@briefFerment@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "resource": "w",
+        "min": 10
+      }
+    },
+    {
+      "id": "museum",
+      "template": "museum",
+      "title": "@@missionMuseum@@",
+      "description": "@@briefMuseum@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "resource": "e",
+        "min": 10
+      }
+    },
+    {
+      "id": "garden",
+      "template": "garden",
+      "title": "@@missionGarden@@",
+      "description": "@@briefGarden@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "building": "shield"
+      }
+    },
+    {
+      "id": "heat",
+      "template": "heat",
+      "title": "@@missionHeat@@",
+      "description": "@@briefHeat@@",
+      "phase": "middle",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false,
+      "requires": {
+        "resource": "w",
+        "min": 10
+      }
+    },
+    {
+      "id": "dustdevil",
+      "template": "dustdevil",
+      "title": "@@missionDustdevil@@",
+      "description": "@@briefDustdevil@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true,
+      "requires": {
+        "building": "solar"
+      }
+    },
+    {
+      "id": "glacier",
+      "template": "glacier",
+      "title": "@@missionGlacier@@",
+      "description": "@@briefGlacier@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true,
+      "requires": {
+        "building": "water"
+      }
+    },
+    {
+      "id": "blight",
+      "template": "blight",
+      "title": "@@missionBlight@@",
+      "description": "@@briefBlight@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true,
+      "requires": {
+        "building": "farm"
+      }
+    },
+    {
+      "id": "vault",
+      "template": "vault",
+      "title": "@@missionVault@@",
+      "description": "@@briefVault@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "building": "mine"
+      }
+    },
+    {
+      "id": "school",
+      "template": "school",
+      "title": "@@missionSchool@@",
+      "description": "@@briefSchool@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "building": "house"
+      }
+    },
+    {
+      "id": "frostline",
+      "template": "frostline",
+      "title": "@@missionFrostline@@",
+      "description": "@@briefFrostline@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true,
+      "requires": {
+        "building": "shield"
+      }
+    },
+    {
+      "id": "battery",
+      "template": "battery",
+      "title": "@@missionBattery@@",
+      "description": "@@briefBattery@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "w",
+        "min": 15
+      }
+    },
+    {
+      "id": "spring",
+      "template": "spring",
+      "title": "@@missionSpring@@",
+      "description": "@@briefSpring@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "e",
+        "min": 15
+      }
+    },
+    {
+      "id": "cocoa",
+      "template": "cocoa",
+      "title": "@@missionCocoa@@",
+      "description": "@@briefCocoa@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "w",
+        "min": 15
+      }
+    },
+    {
+      "id": "race",
+      "template": "race",
+      "title": "@@missionRace@@",
+      "description": "@@briefRace@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "e",
+        "min": 15
+      }
+    },
+    {
+      "id": "miners",
+      "template": "miners",
+      "title": "@@missionMiners@@",
+      "description": "@@briefMiners@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "building": "mine"
+      }
+    },
+    {
+      "id": "nights",
+      "template": "nights",
+      "title": "@@missionNights@@",
+      "description": "@@briefNights@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true,
+      "requires": {
+        "building": "house"
+      }
+    },
+    {
+      "id": "mist",
+      "template": "mist",
+      "title": "@@missionMist@@",
+      "description": "@@briefMist@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "building": "farm"
+      }
+    },
+    {
+      "id": "beans",
+      "template": "beans",
+      "title": "@@missionBeans@@",
+      "description": "@@briefBeans@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "w",
+        "min": 15
+      }
+    },
+    {
+      "id": "patent",
+      "template": "patent",
+      "title": "@@missionPatent@@",
+      "description": "@@briefPatent@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "e",
+        "min": 15
+      }
+    },
+    {
+      "id": "pilots",
+      "template": "pilots",
+      "title": "@@missionPilots@@",
+      "description": "@@briefPilots@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "f",
+        "min": 15
+      }
+    },
+    {
+      "id": "flare",
+      "template": "flare",
+      "title": "@@missionFlare@@",
+      "description": "@@briefFlare@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "building": "shield"
+      }
+    },
+    {
+      "id": "aquifer",
+      "template": "aquifer",
+      "title": "@@missionAquifer@@",
+      "description": "@@briefAquifer@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "building": "mine"
+      }
+    },
+    {
+      "id": "spirulina",
+      "template": "spirulina",
+      "title": "@@missionSpirulina@@",
+      "description": "@@briefSpirulina@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "building": "water"
+      }
+    },
+    {
+      "id": "record",
+      "template": "record",
+      "title": "@@missionRecord@@",
+      "description": "@@briefRecord@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "building": "solar"
+      }
+    },
+    {
+      "id": "crew",
+      "template": "crew",
+      "title": "@@missionCrew@@",
+      "description": "@@briefCrew@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "f",
+        "min": 15
+      }
+    },
+    {
+      "id": "generator",
+      "template": "generator",
+      "title": "@@missionGenerator@@",
+      "description": "@@briefGenerator@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true,
+      "requires": {
+        "resource": "w",
+        "min": 15
+      }
+    },
+    {
+      "id": "convoy",
+      "template": "convoy",
+      "title": "@@missionConvoy@@",
+      "description": "@@briefConvoy@@",
+      "phase": "late",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": false,
+      "requires": {
+        "resource": "e",
+        "min": 15
+      }
+    },
+    {
+      "id": "silence",
+      "template": "independence",
+      "title": "@@missionSilence@@",
+      "description": "@@briefSilence@@",
+      "phase": "penultimate",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false
+    },
+    {
+      "id": "budget",
+      "template": "independence",
+      "title": "@@missionBudget@@",
+      "description": "@@briefBudget@@",
+      "phase": "penultimate",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false
+    },
+    {
+      "id": "orbit",
+      "template": "independence",
+      "title": "@@missionOrbit@@",
+      "description": "@@briefOrbit@@",
+      "phase": "penultimate",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false
+    },
+    {
+      "id": "charter",
+      "template": "independence",
+      "title": "@@missionCharter@@",
+      "description": "@@briefCharter@@",
+      "phase": "penultimate",
+      "weight": 3,
+      "difficulty": 2,
+      "crisis": false
+    },
+    {
+      "id": "debris",
+      "template": "meteors",
+      "title": "@@missionDebris@@",
+      "description": "@@briefDebris@@",
+      "phase": "final",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true
+    },
+    {
+      "id": "hail",
+      "template": "meteors",
+      "title": "@@missionHail@@",
+      "description": "@@briefHail@@",
+      "phase": "final",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true
+    },
+    {
+      "id": "comet",
+      "template": "meteors",
+      "title": "@@missionComet@@",
+      "description": "@@briefComet@@",
+      "phase": "final",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true
+    },
+    {
+      "id": "fragments",
+      "template": "meteors",
+      "title": "@@missionFragments@@",
+      "description": "@@briefFragments@@",
+      "phase": "final",
+      "weight": 3,
+      "difficulty": 3,
+      "crisis": true
+    }
+  ],
+  "legacyOrder": [
+    "landing",
+    "aid",
+    "storm",
+    "signal",
+    "subsidy",
+    "illness",
+    "research",
+    "rescue",
+    "independence",
+    "meteors",
+    "rover",
+    "magnetic",
+    "fair",
+    "fever",
+    "delivery",
+    "cave",
+    "spores",
+    "pioneers",
+    "ash",
+    "phobos"
+  ]
+}

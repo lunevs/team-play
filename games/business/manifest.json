@@ -1,0 +1,28 @@
+{
+  "id": "business",
+  "version": "1.0.0",
+  "order": 3,
+  "teams": 4,
+  "rounds": 12,
+  "minutes": 30,
+  "age": 12,
+  "cover": "cover.svg",
+  "entry": "play.html",
+  "rules": "rules.mjs",
+  "limits": {
+    "teams": {
+      "min": 2,
+      "max": 10
+    },
+    "rounds": {
+      "min": 10,
+      "max": 20
+    }
+  },
+  "modes": [
+    "shared-screen"
+  ],
+  "difficulty": "medium",
+  "category": "strategy",
+  "scenarios": null
+}

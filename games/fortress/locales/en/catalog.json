@@ -1,0 +1,7 @@
+{
+  "title": "Fortress Defense",
+  "category": "Strategy",
+  "description": "Fortify the walls, manage supplies and hold out until the siege ends.",
+  "instructions": "Each turn, each team chooses one of three orders. Sometimes it pays to cooperate or risk a roll of the die.",
+  "goal": "A fortress falls when it runs out of options. Survivors add walls, supplies, fuel and twice their morale. The highest score wins."
+}

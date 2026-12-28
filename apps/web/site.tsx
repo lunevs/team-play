@@ -77,9 +77,11 @@ export default function Site({games,detail=false}:{games:Game[],detail?:boolean}
       <section>
         {visible.map(g=>{
           const c=g.translations[lang],saved=favorites.includes(g.id)
+          const cover='/generated/'+g.id+'/'+g.cover
           return <article key={g.id}>
-            <div className="art">
-              <img src={'/generated/'+g.id+'/'+g.cover} alt="" loading="lazy"/>
+            <div className="art" data-game={g.id}>
+              <img className="art-backdrop" src={cover} alt="" loading="lazy"/>
+              <img src={cover} alt="" loading="lazy"/>
               <span className="genre">{c.category}</span>
               <button className="save" aria-label={(saved?t.remove:t.add)+' · '+c.title} aria-pressed={saved}
                 onClick={()=>toggle(g.id)}><Heart fill={saved?'currentColor':'none'}/></button>

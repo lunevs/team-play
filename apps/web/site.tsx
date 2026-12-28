@@ -73,7 +73,7 @@ export default function Site({games,detail=false}:{games:Game[],detail?:boolean}
     </div></header>
     <main className={detail?'detail':''}>
       {detail?<a className="back" href="/"><ArrowLeft/>{t.back}</a>:
-        <div className="intro"><h1>{heading}</h1><p>{onlySaved&&!visible.length?t.empty:t.subtitle}</p></div>}
+        <div className="intro"><h1>{heading}</h1>{onlySaved&&!visible.length&&<p>{t.empty}</p>}</div>}
       <section>
         {visible.map(g=>{
           const c=g.translations[lang],saved=favorites.includes(g.id)

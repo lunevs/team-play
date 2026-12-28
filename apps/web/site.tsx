@@ -52,9 +52,9 @@ export default function Site({games,detail=false}:{games:Game[],detail?:boolean}
     write(favoritesKey,JSON.stringify(next))
   }
   return <>
-    <Head><title>{heading + ' · Rollio'}</title></Head>
+    <Head><title>{heading + ' · Team Play'}</title></Head>
     <header><div className="bar">
-      <a className="logo" href="/"><Dices size={37} strokeWidth={2.5}/>Rollio</a>
+      <a className="logo" href="/"><Dices size={37} strokeWidth={2.5}/>Team Play</a>
       <nav>
         <a href="/" className={!onlySaved?'active':''}><LayoutGrid/>{t.catalog}</a>
         <a href="/#favorites" className={onlySaved?'active':''}><Heart/>{t.favorites}</a>

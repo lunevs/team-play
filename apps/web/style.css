@@ -110,3 +110,23 @@ article:has(.cta:hover){border-color:#9c79ff}
   .logo{font-size:clamp(14px,4.5vw,18px);gap:4px;white-space:nowrap}
   nav a{padding:8px}
 }
+
+@media(min-width:761px){
+  main:not(.detail) section{gap:16px}
+  main:not(.detail) article{border-radius:18px}
+  main:not(.detail) .art{aspect-ratio:1.78;border-radius:17px 17px 0 0}
+  main:not(.detail) .genre{left:10px;top:10px;padding:4px 9px;font-size:12px}
+  main:not(.detail) .save{right:10px;top:10px;width:36px;height:36px}
+  main:not(.detail) .save svg{width:19px}
+  main:not(.detail) .body{padding:16px;font-size:15px}
+  main:not(.detail) h2{font-size:18px;line-height:1.3;min-height:2.6em}
+  main:not(.detail) .meta{display:grid;grid-template-columns:1fr auto;gap:6px;margin:10px 0;font-size:13px}
+  main:not(.detail) .meta span:last-child{justify-self:start}
+  main:not(.detail) .meta svg{width:16px;height:16px}
+  main:not(.detail) .body p{margin-bottom:16px}
+  main:not(.detail) .cta{padding:10px;border-radius:11px}
+  main:not(.detail) .cta:after{border-radius:18px}
+}
+@media(min-width:1100px){
+  main:not(.detail) section{grid-template-columns:repeat(4,minmax(0,1fr))}
+}

@@ -210,13 +210,13 @@ test('Fortress dice match the saved battle log before reveal',()=>{
   assert.equal(app.run('state.turnIndex'),1)
 })
 
-test('business saves hidden decisions, translates history and undoes a month',async()=>{
+test('business saves visible decisions, translates history and undoes a month',async()=>{
   modules.business=await loadGame('business')
   const storage=new Map(),app=openGame('business',storage)
   app.element('popup').close=()=>{}
   app.change('ru')
   app.run("pick(0,'6');pick(1,'5');pick(2,'1');pick(3,'2')")
-  assert.doesNotMatch(app.element('board').innerHTML,/Шпионаж/)
+  assert.match(app.element('board').innerHTML,/Шпионаж/)
   const next=openGame('business',storage)
   next.run('finish()')
   assert.match(next.element('board').innerHTML,/Шпион пойман/)

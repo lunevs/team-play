@@ -2,6 +2,6 @@
   "title": "Juego de negocios 2.0",
   "category": "Economía",
   "description": "Dirige una empresa y supera a tus rivales en bolsa. ¿Quién enviará un espía?",
-  "instructions": "Cada mes los equipos eligen en secreto una de seis acciones. El moderador introduce los números y revela las decisiones a la vez.",
+  "instructions": "Cada mes los equipos eligen una de seis acciones. Todos ven cada elección al instante. El moderador cierra el mes cuando todos están listos.",
   "goal": "Gana la empresa con la acción más cara al terminar el último mes."
 }

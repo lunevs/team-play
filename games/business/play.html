@@ -133,7 +133,7 @@ function render(){
    const design=party.design(match.data,i)
    const leader=finished?winners.includes(t.id):!tied&&prices[i]===best
    const crown=leader?'<svg class="crown" viewBox="0 0 24 20" aria-hidden="true"><path fill="currentColor" d="M1 3l6 5 5-8 5 8 6-5-3 13H4zm3 15h16v2H4z"/></svg>':''
-   const decision=`<button class="${t.choice?'set':''}" onclick="choose(${i})">${t.choice?'✓ @@ready@@':'@@choose@@'}</button>`
+   const decision=`<button class="${t.choice?'set':''}" onclick="choose(${i})">${t.choice?titles[t.choice-1]:'@@choose@@'}</button>`
    return `<tr class="${leader?'winner':''}" style="--team:${design.light};--deep:${design.dark}">
      <td><div class="company"><span class="badge">${design.badge}</span><b>${nameOf(t)}</b>${crown}</div></td>
      <td data-label="@@stock@@"><div class="quote">${trend(journal,t,i)}<span>${num(prices[i])}${change(t,last?.before.teams[i])}</span></div></td>

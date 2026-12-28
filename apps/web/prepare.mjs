@@ -28,7 +28,14 @@ for(const {id,entry,cover} of games){
     }
   }
   mkdirSync(folder,{recursive:true})
-  copyFileSync(source+'/assets/'+cover,folder+'/'+cover)
+  const assets=id==='business'?[cover,'city.svg','moves.svg','exchange.css']:[cover]
+  for(const asset of assets)copyFileSync(source+'/assets/'+asset,folder+'/'+asset)
+  if(id==='business'){
+    for(const subset of ['latin','cyrillic']){
+      const file='nunito-'+subset+'-wght-normal.woff2'
+      copyFileSync(new URL(import.meta.resolve('@fontsource-variable/nunito/files/'+file)),folder+'/'+file)
+    }
+  }
   writeFileSync(folder+'/settings.css',['settings','dice'].map(file=>readFileSync('../../packages/ui/'+file+'.css','utf8')).join('\n'))
   writeFileSync(folder+'/play.html',html)
   writeFileSync(folder+'/rules.js',browserSource)

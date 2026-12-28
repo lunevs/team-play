@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gold" x2=".4" y2="1"><stop stop-color="#fff5ab"/><stop offset=".5" stop-color="#ffca49"/><stop offset="1" stop-color="#db740d"/></linearGradient>
+    <linearGradient id="green" x2=".4" y2="1"><stop stop-color="#a4ffe5"/><stop offset=".5" stop-color="#32dfb4"/><stop offset="1" stop-color="#068579"/></linearGradient>
+    <linearGradient id="blue" x2=".35" y2="1"><stop stop-color="#b0edff"/><stop offset=".45" stop-color="#57bcff"/><stop offset="1" stop-color="#3451bc"/></linearGradient>
+    <linearGradient id="stone" x2=".1" y2="1"><stop stop-color="#fffbe9"/><stop offset="1" stop-color="#90b4d6"/></linearGradient>
+    <linearGradient id="pink" x2=".35" y2="1"><stop stop-color="#ffd4fa"/><stop offset=".45" stop-color="#f877ad"/><stop offset="1" stop-color="#bc337b"/></linearGradient>
+    <linearGradient id="red" x2=".35" y2="1"><stop stop-color="#ffddb5"/><stop offset=".45" stop-color="#ff865d"/><stop offset="1" stop-color="#b92a45"/></linearGradient>
+    <linearGradient id="purple" x2=".25" y2="1"><stop stop-color="#efe1ff"/><stop offset=".53" stop-color="#b393ff"/><stop offset="1" stop-color="#6056bd"/></linearGradient>
+    <g id="coin">
+      <circle r="14" cy="2" fill="#a15214"/><circle r="14" fill="url(#gold)" stroke="#ffe995" stroke-width="1.5"/>
+      <circle r="10.5" fill="none" stroke="#d98612" stroke-width="1.5"/>
+      <path fill="none" stroke="#994e19" stroke-width="2.3" stroke-linecap="round" d="M4-4C3-7-4-7-4-3S4-1 4 3s-7 4-8 1M0-8V8"/>
+    </g>
+    <path id="shine" d="M0-8 2-2 7 0 2 2 0 8-2 2-7 0-2-2Z" fill="#fffaec"/>
+  </defs>
+  <symbol id="move1" viewBox="0 0 96 88">
+    <path d="M15 34h66v41H15z" fill="url(#stone)"/><path d="M20 39h53v30H20z" fill="#115168"/>
+    <path fill="#47b1bd" d="M20 40h13L20 55zm20 0h8L24 67h-4v-5z"/>
+    <path fill="#eeffeb" d="M50 38h5v34h-5zM15 62h38v7H15z"/>
+    <path fill="#0c7765" d="M10 69h76v7H10z"/>
+    <path fill="url(#green)" d="M20 14h56l10 20q0 13-15 6-8 7-15 0-8 7-16 0-7 7-15 0-15 7-15-6Z"/>
+    <path fill="#effffd" d="M31 14h11l-2 20q0 15-15 5v-5zm23 0h11l6 20v5q-15 10-15-5Z"/>
+    <path d="M20 13h56" stroke="#74ffe0" stroke-width="5" stroke-linecap="round"/>
+    <use href="#coin" x="72" y="66"/><use href="#shine" x="84" y="15"/>
+  </symbol>
+  <symbol id="move2" viewBox="0 0 96 88">
+    <path fill="url(#stone)" d="M13 52V25h7v-9h6v9h11v29z"/>
+    <path fill="#1c4772" d="M17 30h6v5h-6zm9 0h7v5h-7z"/>
+    <path fill="url(#gold)" d="M40 23h19v13H40zM63 38h18v14H63z"/>
+    <path fill="url(#red)" d="M40 38h20v14H40z"/>
+    <path stroke="#823d27" opacity=".42" stroke-width="2" d="M45 26v8m5-8v8m4-8v8m-9 7v9m5-9v9m5-9v9m12-9v9m5-9v9m5-9v9"/>
+    <path fill="url(#blue)" d="M6 49h45l9-5h30L74 70H18Z"/>
+    <path fill="#203771" d="M12 60h68l-6 10H18z"/><circle cx="76" cy="52" r="3" fill="#fff"/>
+    <path d="M7 70q10-6 20 0t20 0t20 0t20 0M17 78q9-5 17 0t17 0t17 0" stroke="#76ddff" fill="none" stroke-width="4" stroke-linecap="round"/>
+    <path d="m58 16 25-8-9 16-4-7Z" fill="#e2faff"/>
+  </symbol>
+  <symbol id="move3" viewBox="0 0 96 88">
+    <path fill="url(#gold)" d="M14 51h15v21H14zm24-10h15v31H38zm24-11h15v42H62z"/>
+    <path stroke="#fff3a0" stroke-width="2" d="M15 72V52h13m11 20V42h13m11 29V31h13" fill="none"/>
+    <path stroke="#65f7bb" stroke-width="6" fill="none" stroke-linejoin="round" d="m9 42 24-20 15 7 26-16"/>
+    <path fill="#65f7bb" d="M59 8h23L73 28z"/>
+    <use href="#coin" x="71" y="65"/><use href="#shine" x="20" y="13"/>
+  </symbol>
+  <symbol id="move4" viewBox="0 0 96 88">
+    <g transform="rotate(-19 48 44)">
+      <path fill="url(#stone)" d="M21 47h13l6 27q-6 5-15 0Z"/>
+      <path fill="url(#pink)" d="M11 26h25L70 9v57L36 49H11Q1 38 11 26Z"/>
+      <path fill="url(#stone)" d="M29 26h8l29-15v52L37 49h-8z"/>
+      <ellipse cx="68" cy="37" rx="13" ry="30" fill="url(#pink)"/>
+      <ellipse cx="70" cy="37" rx="9" ry="24" fill="#792657"/>
+      <path fill="#ffd0df" d="M62 30q15 1 8 12l-8 3z"/>
+      <path stroke="#ff91cc" stroke-linecap="round" stroke-width="4" d="m84 26 5-5m-3 15h7m-9 11 5 6"/>
+    </g>
+    <use href="#shine" x="22" y="19"/>
+  </symbol>
+  <symbol id="move5" viewBox="0 0 96 88">
+    <path fill="#4c448a" d="M18 32h60v40H18z"/>
+    <path fill="url(#purple)" d="M8 28 48 6l40 22v6H8zM13 65h70v6H13zM7 71h82v7H7z"/>
+    <path fill="#6650aa" d="M21 27 48 12l27 15z"/>
+    <circle cx="48" cy="21" r="4" fill="#ffdb7d"/>
+    <path fill="url(#stone)" d="M17 34h10v31H17zm17 0h10v31H34zm18 0h10v31H52zm17 0h10v31H69z"/>
+    <path fill="url(#gold)" d="M72 44q8 6 18 6-1 24-18 31-16-7-17-31 10 0 17-6Z"/>
+    <path stroke="#794d34" stroke-linecap="round" stroke-width="4" fill="none" d="m64 61 6 6 11-12"/>
+  </symbol>
+  <symbol id="move6" viewBox="0 0 96 88">
+    <path fill="#17162e" d="M20 77Q4 59 28 54l-3-25h46l-3 25q24 5 8 23Z"/>
+    <path fill="url(#red)" d="M8 79q4-16 23-18L14 45l23 6 11 29 11-29 23-6-17 16q19 2 23 18z"/>
+    <path fill="url(#stone)" d="m26 38 19 4q-6 12-16 3zm44 0-19 4q6 12 16 3z"/>
+    <path fill="url(#red)" d="m23 28 9-19q2-3 16 2 14-5 16-2l9 19 18 6q-43 5-86 0z"/>
+    <path fill="#422139" d="M26 20q24 5 44 0l3 8q-23 4-50 0z"/>
+    <path fill="#f5ac83" d="m44 57 4-3 4 3-4 9Z"/>
+  </symbol>
+</svg>

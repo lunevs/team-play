@@ -1,77 +1,34 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>@@title@@</title>
 <link rel="stylesheet" href="settings.css">
-<style>
-*{box-sizing:border-box}
-:root{color-scheme:dark;--line:#304254;--mint:#65dfc0;--muted:#afc0d1;--panel:#142433;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
-body{margin:0;background:#0c1621;color:#eff5fb;font:500 15px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
-main{width:min(95%,1400px);margin:auto;padding:clamp(12px,3vh,32px) 0}
-header,footer,nav,.line,h1{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
-h1,h2,p{margin:0}h1{font-size:clamp(21px,2vw,29px);letter-spacing:-.04em}h2{font-size:20px;letter-spacing:-.025em}
-h1 a{display:flex;color:var(--mint)}a:hover{color:white}
-button,select{cursor:pointer;font:inherit;font-size:14px;font-weight:600;border:1px solid #405568;border-radius:6px;padding:9px 14px;color:#eaf3fc;background:#192b3b}
-button:hover:not(:disabled),select:hover{border-color:var(--mint);background:#213c4d}
-button:disabled{opacity:.48;cursor:default}button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
-#bar{height:3px;background:#2d4050;margin:18px 0}#fill{background:var(--mint);height:100%;transition:width .25s}
-#progress{font:14px var(--mono);color:var(--mint)}
-#orders:not(:empty){display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:14px 0 8px}
-article{background:var(--panel);padding:14px 18px}
-article b{font-size:16px;display:flex;align-items:center}article p,#hint{font-size:14px;color:var(--muted);margin-top:6px}
-#hint{border-left:2px solid #ddad65;padding-left:10px}
-i{color:var(--mint);font:600 14px var(--mono);margin-right:12px;border-right:1px solid #405568;padding-right:12px}
-i:before{content:"0"}
-.scroll{overflow:auto;border:1px solid var(--line);border-radius:8px;margin:16px 0}
-table{border-collapse:collapse;width:100%;background:#111f2c;white-space:nowrap;text-align:center}
-th,td{padding:10px 12px}th{font-size:13px;color:#bacee0;font-weight:600;background:#1d3041}
-td{font:15px var(--mono)}td:first-child,th:first-child{text-align:left}
-td:first-child,td:last-child{font:600 14px system-ui}td:first-child{max-width:205px;overflow:hidden;text-overflow:ellipsis;box-shadow:inset 3px 0 var(--team,transparent)}
-tr+tr{border-top:1px solid var(--line)}tr:hover td{background:#192c3d}tr.winner{background:#123b39}
-td button{padding:6px 12px;font-size:13px;font-family:system-ui;min-width:100px}
-.price{font-weight:700;font-size:18px}.quote{display:flex;justify-content:center;align-items:center;gap:12px}
-.quote svg{width:70px;height:27px}.up,.set{color:var(--mint)}.down{color:#ff9291}.set{background:#123836;border-color:#28635c}
-small{font-size:12px;display:block;color:var(--muted)}
-#go,#party-setup .accept{background:var(--mint);color:#09282b;border-color:transparent;font-weight:700}
-#go{font-size:16px;padding:12px 22px}#go:hover:not(:disabled),#party-setup .accept:hover{background:#9af4da}
-dialog,#party-setup{background:var(--panel);color:white;border:1px solid #476075;border-radius:10px;padding:24px;box-shadow:0 22px 80px #0006}
-#popup{width:min(95vw,850px)}#party-setup input,#party-setup select{border-radius:5px}
-dialog::backdrop,#party-setup::backdrop{background:#020b14cc;backdrop-filter:blur(4px)}
-#content{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:18px}#content button{text-align:left;padding:14px}#content .scroll{margin:0 0 10px}
-#storage-error{background:#962e42;padding:10px}
-@media(max-width:1100px){.quote svg{display:none}td,th{padding:8px 5px}}
-@media(max-width:850px){#orders:not(:empty){grid-template-columns:repeat(2,1fr)}nav{gap:5px}button,select{padding:7px}article{padding:10px}article b{font-size:14px}td:first-child,th:first-child{position:sticky;left:0;background:#182938;max-width:135px}}
-@media(max-width:530px){#orders:not(:empty){grid-template-columns:1fr}#go{width:100%}header nav{justify-content:center}}
-@media(max-height:820px),(min-width:900px) and (max-height:1000px) and (min-aspect-ratio:17/10){
- main{padding:9px 0}td,th{padding:4px 7px}article{padding:9px 12px}#bar,.scroll,#orders:not(:empty){margin:9px 0}article p{margin-top:3px}td button{padding:5px 9px}
-}
-
-:root[data-theme=light] {
-  color-scheme:light;
-  --line:#c2d2df;
-  --mint:#006955;
-  --muted:#455d71;
-  --panel:#fff;
-}
-[data-theme=light] body {background:#edf3f7;color:#102639}
-[data-theme=light] a:hover {color:#174469}
-[data-theme=light] :is(button,select) {background:#fff;color:#17354c;border-color:#a7bece}
-[data-theme=light] :is(button:hover:not(:disabled),select:hover,tr:hover td) {background:#e2eff6}
-[data-theme=light] #bar {background:#cfdee9}
-[data-theme=light] table,[data-theme=light] td:first-child {background:#fff}
-[data-theme=light] th {color:#294962;background:#dce9f3}
-[data-theme=light] .down {color:#a32136}
-[data-theme=light] :is(.set,tr.winner,tr.winner td) {background:#d2f4e8;color:#005948}
-[data-theme=light] :is(#go,#party-setup .accept) {color:white;background:#006955}
-[data-theme=light] :is(#go,#party-setup .accept):hover {background:#005343}
-[data-theme=light] :is(dialog,#party-setup) {color:#102639;border-color:var(--line)}
-[data-theme=light] #storage-error {color:white}
-[data-theme=dark] #party-setup :is(input,select) {background:#192b3b;color:#eff5fb}
-</style>
+<link rel="stylesheet" href="exchange.css">
 <body><div id="storage-error" role="alert" hidden></div>
-<main><header><h1><a href="/" aria-label="Team Play"><svg width="36" height="34" viewBox="0 0 36 34" fill="currentColor" aria-hidden="true"><path d="M2 19h7v13H2zm12-8h7v21h-7zM26 2h7v30h-7z"/></svg></a> @@title@@</h1><nav><button type="button" class="main-menu" onclick="location.assign('/')">← @@mainMenu@@</button><button onclick="info()">@@help@@</button><button id="setup-open">@@partySetup@@</button><button id="screen-mode" hidden></button></nav></header>
-<div id="bar"><div id="fill"></div></div>
-<div class="line"><h2 id="month"></h2><span id="progress"></span></div>
-<section id="orders"></section><p id="hint">@@penalty@@</p>
-<div class="scroll"><table id="board"></table></div>
-<footer><nav><button id="undo" onclick="if(match.undo())render()">↶ @@undo@@</button><button id="history-open" onclick="showLog()">@@log@@</button></nav><button id="go" onclick="finish()">@@done@@ →</button></footer>
+<main>
+  <header>
+    <h1><a href="/" aria-label="Team Play"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M3 24h8v11H3zm12-5h8v16h-8zm12-6h8v22h-8z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M2 17 14 9l5 3L34 3m-9 0h9v8"/></svg></a> @@title@@</h1>
+    <nav>
+      <button class="main-menu" onclick="location.assign('/')">← @@mainMenu@@</button>
+      <button onclick="info()">@@help@@</button>
+      <button id="setup-open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h8m5 0h5M3 17h4m5 0h9"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg>@@partySetup@@</button>
+      <button id="screen-mode" hidden></button>
+    </nav>
+  </header>
+  <section class="skyline">
+    <div class="calendar">
+      <h2 id="month"></h2>
+      <div id="bar" aria-hidden="true"></div>
+    </div>
+    <div id="progress" aria-live="polite"></div>
+  </section>
+  <section id="orders" class="moves"></section>
+  <p id="hint"><span aria-hidden="true">!</span>@@penalty@@</p>
+  <div class="scroll"><table id="board"></table></div>
+  <footer>
+    <nav>
+      <button id="undo" onclick="if(match.undo())render()">↶ @@undo@@</button>
+      <button id="history-open" onclick="showLog()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7m8-10v5l3 2"/></svg>@@log@@</button>
+    </nav>
+    <button id="go" onclick="finish()">@@done@@ →</button>
+  </footer>
 </main>
 <dialog id="popup"><div class="line"><h2 id="caption"></h2><button onclick="el('popup').close()">@@close@@ ×</button></div><div id="content"></div></dialog>
 <dialog id="party-setup" aria-labelledby="setup-title"></dialog>
@@ -92,9 +49,17 @@ function popup(title,html){
 function info(){
  popup('@@help@@','<p>@@instructions@@</p><p>@@goal@@</p><b>@@income@@ = @@tech@@ × @@staff@@</b><b>@@stock@@ = 10% × @@cash@@ + 5 × @@tech@@ + @@staff@@ + 8 × @@rep@@</b><p>@@detail@@</p><p>@@penalty@@</p>')
 }
+function moveCard(index,teamIndex){
+ const id=actions[index]
+ const description=localize(effects[index]).replace(/([+−]\d+%)/g,'<strong>$1</strong>')
+ const content=`<svg class="art" aria-hidden="true"><use href="moves.svg#move${id}"/></svg>
+   <div><b><i>${id}</i>${titles[index]}</b><p>${description}</p></div>`
+ if(teamIndex===undefined)return `<article>${content}</article>`
+ return `<button onclick="pick(${teamIndex},'${id}')">${content}</button>`
+}
 function choose(i){
  const team=match.data.session.position.teams[i]
- popup(nameOf(team),actions.map((id,j)=>`<button onclick="pick(${i},'${id}')"><i>${id}</i>${titles[j]}</button>`).join(''))
+ popup(nameOf(team),'<div class="moves">'+actions.map((_,j)=>moveCard(j,i)).join('')+'</div>')
 }
 function pick(i,id){
  match.data.session.position.teams[i].choice=id
@@ -150,15 +115,38 @@ function render(){
  const last=journal.at(-1)
  const rounds=session.settings.rounds
  save(match.data)
- el('month').innerHTML=localize(finished?(winners.length>1?'@@tie@@':'@@won@@')+' · '+teams.filter(t=>winners.includes(t.id)).map(nameOf).join(', '):'@@month@@ '+(month+1)+' / '+rounds)
- el('fill').style.width=month/rounds*100+'%'
- el('progress').textContent=finished?'':localize('@@ready@@')+' '+teams.filter(t=>t.choice).length+' / '+teams.length
- el('orders').innerHTML=finished?'':localize(titles.map((title,i)=>`<article><b><i>${i+1}</i>${title}</b><p>${effects[i]}</p></article>`).join(''))
+ const ready=teams.filter(t=>t.choice).length
+ const prices=teams.map(score)
+ const best=Math.max(...prices)
+ const tied=prices.every(price=>price===best)
+ el('month').innerHTML=localize(finished
+   ?(winners.length>1?'@@tie@@':'@@won@@')+' · '+teams.filter(t=>winners.includes(t.id)).map(nameOf).join(', ')
+   :`@@month@@ ${month+1} <small>/ ${rounds}</small>`)
+ el('bar').innerHTML=finished?'':Array.from({length:rounds},(_,i)=>
+   `<span class="${i<month?'past':i===month?'current':''}"></span>`).join('')
+ el('progress').innerHTML=finished?'':localize(`<span>@@ready@@</span><b>${ready} / ${teams.length}</b>`)
+ el('orders').innerHTML=finished?'':localize(actions.map((_,j)=>moveCard(j)).join(''))
  el('hint').hidden=finished
- el('board').innerHTML=localize(`<tr><th>@@company@@</th><th>@@stock@@</th>${finished?'':'<th>@@move@@</th>'}<th>@@cash@@</th><th>@@tech@@</th><th>@@staff@@</th><th>@@rep@@</th><th>@@income@@</th><th>@@last@@</th></tr>`+teams.map((t,i)=>{
-  const design=party.design(match.data,i)
-  return `<tr class="${winners.includes(t.id)?'winner':''}" style="--team:${design.light}"><td>${design.badge} ${nameOf(t)}</td><td class="price"><div class="quote">${trend(journal,t,i)}<span>${num(score(t))}${change(t,last?.before.teams[i])}</span></div></td>${finished?'':`<td><button class="${t.choice?'set':''}" onclick="choose(${i})">${t.choice?'✓ @@ready@@':'@@choose@@'}</button></td>`}<td>${num(t.cash/10)}</td><td>${t.tech}</td><td>${t.staff}</td><td>${t.rep}</td><td>${num(income(t))}</td><td>${label(last?.commands,t.id)}</td></tr>`
- }).join(''))
+ const headings=['@@company@@','@@stock@@','@@cash@@','@@tech@@','@@staff@@','@@rep@@','@@income@@','@@last@@']
+ if(!finished)headings.push('@@move@@')
+ const rows=teams.map((t,i)=>{
+   const design=party.design(match.data,i)
+   const leader=finished?winners.includes(t.id):!tied&&prices[i]===best
+   const crown=leader?'<svg class="crown" viewBox="0 0 24 20" aria-hidden="true"><path fill="currentColor" d="M1 3l6 5 5-8 5 8 6-5-3 13H4zm3 15h16v2H4z"/></svg>':''
+   const decision=`<button class="${t.choice?'set':''}" onclick="choose(${i})">${t.choice?'✓ @@ready@@':'@@choose@@'}</button>`
+   return `<tr class="${leader?'winner':''}" style="--team:${design.light};--deep:${design.dark}">
+     <td><div class="company"><span class="badge">${design.badge}</span><b>${nameOf(t)}</b>${crown}</div></td>
+     <td data-label="@@stock@@"><div class="quote">${trend(journal,t,i)}<span>${num(prices[i])}${change(t,last?.before.teams[i])}</span></div></td>
+     <td data-label="@@cash@@">${num(t.cash/10)}</td>
+     <td data-label="@@tech@@">${t.tech}</td>
+     <td data-label="@@staff@@">${t.staff}</td>
+     <td data-label="@@rep@@">${t.rep}</td>
+     <td data-label="@@income@@" class="income">${num(income(t))}</td>
+     <td data-label="@@last@@" class="previous">${label(last?.commands,t.id)}</td>
+     ${finished?'':'<td>'+decision+'</td>'}
+   </tr>`
+ })
+ el('board').innerHTML=localize('<thead><tr>'+headings.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.join('')+'</tbody>')
  el('undo').disabled=el('history-open').disabled=!month
  el('go').hidden=finished
  el('go').disabled=match.phase()!=='ready'

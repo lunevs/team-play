@@ -42,7 +42,7 @@
   --wash:9%;
 }
 * {box-sizing:border-box}
-[hidden],:is(#orders,#progress,#bar):empty {display:none}
+[hidden],:is(#orders,#bar):empty {display:none}
 body {
   margin:0;
   min-height:100vh;
@@ -59,7 +59,7 @@ main {
   gap:14px;
   padding:18px 0;
 }
-header,footer,nav,.line,h1,.company,.quote,.moves b,#hint,.skyline,#progress {
+header,footer,nav,.line,h1,.company,.quote,.moves b,#hint,.skyline {
   display:flex;
   align-items:center;
   gap:10px;
@@ -100,8 +100,6 @@ button:disabled {opacity:.56;cursor:default}
 #bar span {height:6px;background:#9bbbea61;border-radius:5px;flex:1}
 #bar .past {background:#72efd2}
 #bar .current {background:#ffce66;box-shadow:0 0 9px #ffbc55}
-#progress {background:#091833da;border:1px solid #afcfed66;border-radius:40px;padding:7px 15px;color:#ddedff;font-size:15px}
-#progress b {color:#7df0d6;font-size:19px;font-weight:950}
 .moves {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .moves>:nth-child(1) {--tone:#35d3ac}
 .moves>:nth-child(2) {--tone:#54baff}
@@ -201,8 +199,6 @@ dialog::backdrop,#party-setup::backdrop {background:#020819b8;backdrop-filter:bl
   .skyline {padding:12px;flex-wrap:wrap;background-position:center,55% center}
   #bar {width:145px}
   #month {font-size:23px}
-  #progress {gap:4px;padding:4px 8px;font-size:12px}
-  #progress b {font-size:14px}
   header {justify-content:center}
   .line {flex-wrap:wrap}
   #go {width:100%}

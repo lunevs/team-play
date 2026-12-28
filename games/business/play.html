@@ -17,7 +17,6 @@
       <h2 id="month"></h2>
       <div id="bar" aria-hidden="true"></div>
     </div>
-    <div id="progress" aria-live="polite"></div>
   </section>
   <section id="orders" class="moves"></section>
   <p id="hint"><span aria-hidden="true">!</span>@@penalty@@</p>
@@ -115,7 +114,6 @@ function render(){
  const last=journal.at(-1)
  const rounds=session.settings.rounds
  save(match.data)
- const ready=teams.filter(t=>t.choice).length
  const prices=teams.map(score)
  const best=Math.max(...prices)
  const tied=prices.every(price=>price===best)
@@ -124,7 +122,6 @@ function render(){
    :`@@month@@ ${month+1} <small>/ ${rounds}</small>`)
  el('bar').innerHTML=finished?'':Array.from({length:rounds},(_,i)=>
    `<span class="${i<month?'past':i===month?'current':''}"></span>`).join('')
- el('progress').innerHTML=finished?'':localize(`<span>@@ready@@</span><b>${ready} / ${teams.length}</b>`)
  el('orders').innerHTML=finished?'':localize(actions.map((_,j)=>moveCard(j)).join(''))
  el('hint').hidden=finished
  const headings=['@@company@@','@@stock@@','@@cash@@','@@tech@@','@@staff@@','@@rep@@','@@income@@','@@last@@']

@@ -49,6 +49,10 @@ article:has(.cta:hover){border-color:#9c79ff}
 .cta:hover{background:#895fff}
 .detail{max-width:820px}
 .detail section{display:block}
+.detail .art{aspect-ratio:auto;height:clamp(80px,12vh,120px)}
+.detail .art img{object-position:center 46%}
+.detail .genre,.detail .save{top:12px}
+.detail .body{padding-top:18px}
 .back{margin:28px 0;width:max-content}
 .detail h1{font-size:32px}
 .detail h3{margin:0 0 10px}
@@ -68,7 +72,6 @@ article:has(.cta:hover){border-color:#9c79ff}
   section{padding-bottom:20px}
   .detail{max-width:700px}
   .back{margin:14px 0}
-  .detail .art{aspect-ratio:2.8}
   .detail .body p{margin-bottom:10px}
 }
 

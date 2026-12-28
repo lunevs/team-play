@@ -1,10 +1,11 @@
 import {useEffect,useState} from 'react'
 import Head from 'next/head'
-import {ArrowLeft,ArrowRight,ChevronDown,Clock3,Dices,Globe2,Heart,LayoutGrid,Play,Repeat2,UsersRound} from 'lucide-react'
+import {ArrowLeft,ArrowRight,ChevronDown,Clock3,Dices,Sun,Moon,Globe2,Heart,LayoutGrid,Play,Repeat2,UsersRound} from 'lucide-react'
 import {LanguageSwitcher} from '@party/ui'
 import {detect,languageKey,messages,type Locale} from '@party/i18n'
 import type {Game} from './lib/catalog'
 
+const themeKey='rollio.catalog.theme'
 const favoritesKey='party-games.favorites'
 function read(key:string){
   try{return localStorage.getItem(key)}catch{return null}
@@ -14,11 +15,17 @@ function write(key:string,value:string){
 }
 
 export default function Site({games,detail=false}:{games:Game[],detail?:boolean}){
+  const [light,setLight]=useState(false)
+  function applyTheme(enabled:boolean){
+    document.documentElement.dataset.theme=enabled?'light':'dark'
+    setLight(enabled)
+  }
   const [lang,setLang]=useState<Locale>('ru')
   const [favorites,setFavorites]=useState<string[]>([])
   const [onlySaved,setOnlySaved]=useState(false)
   useEffect(()=>{
     function restore(){
+      applyTheme(read(themeKey)==='light')
       setLang(detect(read(languageKey),navigator.languages))
       setOnlySaved(!detail&&location.hash==='#favorites')
       try{
@@ -36,6 +43,7 @@ export default function Site({games,detail=false}:{games:Game[],detail?:boolean}
   },[detail])
   useEffect(()=>{document.documentElement.lang=lang},[lang])
   const t=messages[lang]
+  const themeLabel=light?t.darkTheme:t.lightTheme
   const visible=games.filter(g=>!onlySaved||favorites.includes(g.id))
   const heading=detail?games[0].translations[lang].title:onlySaved?t.favorites:t.heading
   function toggle(id:string){
@@ -51,8 +59,17 @@ export default function Site({games,detail=false}:{games:Game[],detail?:boolean}
         <a href="/" className={!onlySaved?'active':''}><LayoutGrid/>{t.catalog}</a>
         <a href="/#favorites" className={onlySaved?'active':''}><Heart/>{t.favorites}</a>
       </nav>
-      {!detail&&!onlySaved&&<div className="lang"><Globe2/><LanguageSwitcher label={t.language} locale={lang}
+      <div className="preferences">
+        <button type="button" className="theme-toggle" aria-label={themeLabel} title={themeLabel}
+          onClick={()=>{
+            applyTheme(!light)
+            write(themeKey,light?'dark':'light')
+          }}>
+          {light?<Moon/>:<Sun/>}
+        </button>
+        {!detail&&!onlySaved&&<div className="lang"><Globe2/><LanguageSwitcher label={t.language} locale={lang}
         onChange={code=>{setLang(code);write(languageKey,code)}}/><ChevronDown/></div>}
+      </div>
     </div></header>
     <main className={detail?'detail':''}>
       {detail?<a className="back" href="/"><ArrowLeft/>{t.back}</a>:

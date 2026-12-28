@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@title@@</title>
+<link rel="stylesheet" href="settings.css">
+<link rel="stylesheet" href="quiz.css">
+<body>
+<div id="storage-error" role="alert" hidden></div>
+<main>
+  <header>
+    <h1>@@title@@</h1>
+    <nav>
+      <button onclick="location.assign('/')">← @@mainMenu@@</button>
+      <button onclick="help()">@@rules@@</button>
+      <button id="setup-open">@@partySetup@@</button>
+      <button id="screen-mode" hidden></button>
+    </nav>
+  </header>
+  <section id="scores"></section>
+  <section id="board"></section>
+  <footer>
+    <button id="undo" onclick="undo()">↶ @@undo@@</button>
+    <button onclick="historyLog()">@@history@@</button>
+    <strong id="progress"></strong>
+  </footer>
+</main>
+<dialog id="popup">
+  <header><h2 id="caption"></h2><button onclick="el('popup').close()">@@close@@ ×</button></header>
+  <div id="content"></div>
+</dialog>
+<dialog id="party-setup" aria-labelledby="setup-title"></dialog>
+<script src="rules.js"></script>
+<script src="language.js"></script>
+<script>
+const el=id=>document.getElementById(id)
+const {themes,questions}=gameModule.view
+const position=()=>match.data.session.position
+const name=t=>t.customName?t.name.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('@','&#64;'):t.name
+const active=()=>position().teams.find(t=>t.active)
+const label=q=>themes[q.theme]+' · '+q.points
+let match,save,clock
+
+function popup(title,html){
+  el('caption').innerHTML=localize(title)
+  el('content').innerHTML=localize(html)
+  el('popup').showModal()
+}
+function help(){
+  popup('@@rules@@','<p>@@instructions@@</p><p>@@goal@@</p>')
+}
+function historyLog(){
+  const {teams,played}=position()
+  const rows=played.map(({id,asked,awarded})=>{
+    const q=questions[id]
+    const result=awarded===null?'@@skip@@':name(teams[awarded])+' +'+q.points
+    return `<article><b>${label(q)} · ${name(teams[asked])}</b>
+      <p>${q.question}</p><p>${q.answer} ${q.reference}</p><strong>${result}</strong></article>`
+  })
+  popup('@@history@@',rows.reverse().join('')||'@@noLog@@')
+}
+function select(id){
+  if(position().open||match.phase()==='finished')return
+  for(const t of position().teams)t.active=t.id===id
+  render()
+}
+function openQuestion(id){
+  const p=position()
+  if(p.open||p.played.some(row=>row.id===id)||match.phase()==='finished')return
+  p.open={id,seconds:45,until:0,hint:false,revealed:false}
+  render()
+}
+function returnToBoard(){
+  position().open=null
+  render()
+}
+function undo(){
+  if(match.undo()){
+    position().open=null
+    render()
+  }
+}
+function remaining(card){
+  return card.until?Math.max(0,Math.ceil((card.until-Date.now())/1000)):card.seconds
+}
+function toggleClock(){
+  const card=position().open
+  if(card.until){
+    card.seconds=remaining(card)
+    card.until=0
+  }else if(card.seconds){
+    card.until=Date.now()+card.seconds*1000
+  }
+  render()
+}
+function resetClock(){
+  Object.assign(position().open,{seconds:45,until:0})
+  render()
+}
+function tick(){
+  const card=position().open
+  const seconds=remaining(card)
+  el('seconds').textContent=seconds
+  el('seconds').classList.toggle('urgent',seconds<=10)
+  if(card.until&&seconds===0){
+    card.until=0
+    card.seconds=0
+    render()
+    if(!match.data.preferences.muted && window.AudioContext){
+      const ctx=new AudioContext(),note=ctx.createOscillator(),gain=ctx.createGain()
+      note.connect(gain).connect(ctx.destination)
+      gain.gain.value=.08
+      note.frequency.value=740
+      note.onended=()=>ctx.close()
+      note.start()
+      note.stop(ctx.currentTime+.3)
+    }
+  }
+}
+function reveal(){
+  const card=position().open
+  card.seconds=remaining(card)
+  card.until=0
+  card.revealed=true
+  render()
+}
+function award(recipient){
+  const card=position().open
+  if(!card?.revealed)return
+  card.decision=card.id+'/'+recipient
+  match.commit()
+  render()
+}
+
+function questionScreen(card){
+  const q=questions[card.id]
+  const timerLabel=card.until?'@@pause@@':card.seconds===45?'@@clock@@':'@@resume@@'
+  const timer=card.seconds
+    ?`<button onclick="toggleClock()">${timerLabel}</button>`
+    :'<strong>@@timeup@@</strong>'
+  const hint=q.reference&&!card.hint
+    ?'<button onclick="position().open.hint=true;render()">@@hint@@</button>':''
+  const controls=`<div class="controls">
+    <b id="seconds">${remaining(card)}</b>${timer}
+    <button onclick="resetClock()">@@reset@@</button>${hint}
+    <button class="primary" onclick="reveal()">@@reveal@@</button>
+  </div>`
+  const choices=position().teams.map(t=>
+    `<button onclick="award(${t.id})">${name(t)} +${q.points}</button>`
+  ).join('')
+  const answer=`<div class="answer">
+    <strong>${q.suggested?'@@suggested@@':'@@answer@@'}</strong>
+    <p>${q.answer}</p>
+  </div>
+  <h3>@@award@@</h3>
+  <div class="controls">${choices}<button onclick="award('skip')">@@skip@@</button></div>`
+  return `<article class="card theme${q.theme}">
+    <div class="line"><b>${label(q)}</b><button onclick="returnToBoard()">← @@backBoard@@</button></div>
+    <h2>${q.question}</h2>
+    ${q.reference&&(card.hint||card.revealed)?'<p class="reference">'+q.reference+'</p>':''}
+    ${card.revealed?answer:controls}
+  </article>`
+}
+function render(){
+  if(!match)return
+  clearInterval(clock)
+  party.paint(match.data)
+  const {teams,played,open}=position()
+  const {finished,winners}=gameModule.results(match.data.session)
+  const scores=teams.map(t=>{
+    const badge=party.design(match.data,t.id)
+    const selected=!finished&&t.active
+    return `<button style="--color:${badge.light};--deep:${badge.dark}" aria-pressed="${selected}"
+      onclick="select(${t.id})" ${open||finished?'disabled':''}>
+      <span>${badge.badge} ${name(t)}</span><b>${t.score}</b>
+      ${selected?'<small>@@turn@@</small>':''}
+    </button>`
+  })
+  el('scores').innerHTML=localize(scores.join(''))
+  let field
+  if(finished){
+    const names=teams.filter(t=>winners.includes(t.id)).map(name).join(' · ')
+    field=`<article class="card final"><strong>@@finish@@</strong>
+      <h2>${winners.length>1?'@@tie@@':'@@winner@@'} · ${names}</h2></article>`
+  }else if(open){
+    field=questionScreen(open)
+  }else{
+    field=themes.map((theme,index)=>{
+      const tiles=questions.filter(q=>q.theme===index).map(q=>{
+        const used=played.some(row=>row.id===q.id)
+        return `<button aria-label="${label(q)}" onclick="openQuestion(${q.id})" ${used?'disabled':''}>${used?'✓':q.points}</button>`
+      })
+      return `<div class="category theme${index}"><h2>${theme}</h2>${tiles.join('')}</div>`
+    }).join('')
+  }
+  el('board').innerHTML=localize(field)
+  el('progress').textContent=localize('@@answered@@')+' '+played.length+' / '+questions.length
+  el('undo').disabled=!played.length||!!open
+  save(match.data)
+  if(open?.until&&!open.revealed){
+    clock=setInterval(tick,200)
+    tick()
+  }
+}
+mountMatch(gameModule,()=>undefined,(restored,write,fresh)=>{
+  match=restored
+  save=write
+  render()
+  party.install(()=>match.data,(...args)=>{
+    match=party.configure(match,...args)
+    render()
+  },fresh)
+})
+</script>
+</body>
+</html>

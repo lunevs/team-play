@@ -90,7 +90,7 @@ export default function Site({games,detail=false}:{games:Game[],detail?:boolean}
               <div className="meta">
                 <span><UsersRound/>{g.limits.teams.min}–{g.limits.teams.max} {t.teams}</span>
                 <span><Clock3/>~{g.minutes} {t.min}</span>
-                <span><Repeat2/>{g.limits.rounds.min}–{g.limits.rounds.max} {t.rounds}</span>
+                <span><Repeat2/>{g.limits.rounds.min===g.limits.rounds.max?g.rounds:g.limits.rounds.min+'–'+g.limits.rounds.max} {t.rounds}</span>
                 <span aria-label={t.age}>{g.age}+</span>
               </div>
               <p>{c.description}</p>

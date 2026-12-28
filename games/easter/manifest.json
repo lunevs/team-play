@@ -1,0 +1,21 @@
+{
+  "id": "easter",
+  "version": "1.0.0",
+  "order": 5,
+  "teams": 3,
+  "rounds": 15,
+  "minutes": 25,
+  "age": 12,
+  "cover": "cover.webp",
+  "banner": "banner.webp",
+  "entry": "play.html",
+  "rules": "rules.mjs",
+  "limits": {
+    "teams": {"min": 2, "max": 3},
+    "rounds": {"min": 15, "max": 15}
+  },
+  "modes": ["shared-screen"],
+  "difficulty": "medium",
+  "category": "quiz",
+  "scenarios": null
+}

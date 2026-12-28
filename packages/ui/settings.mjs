@@ -79,7 +79,7 @@ export function partyControls(){
     function open(){
       const {session,preferences}=read()
       const {settings,position}=session
-      const started=session.turn>0 || position.teams.some(t=>t.choice!=null) ||
+      const started=session.turn>0 || position.open!=null || position.teams.some(t=>t.choice!=null) ||
         position.picks?.some(p=>Object.keys(p).length)
       const limits=gameModule.manifest.limits
       const opts=values=>values.map((value,i)=>'<option value="'+i+'">'+value+'</option>').join('')
@@ -111,6 +111,7 @@ export function partyControls(){
       const {count,rounds,sound}=form.elements
       count.value=settings.teams
       rounds.value=settings.rounds
+      if(limits.rounds.min===limits.rounds.max)rounds.parentElement.hidden=true
       sound.checked=!(preferences.muted??preferences.mute)
       const rows=[...form.querySelectorAll('.profile')]
       const defaults=gameModule.view.names

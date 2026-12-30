@@ -12,7 +12,7 @@ for(const {id,entry,cover,banner} of games){
   const source='../../games/'+id
   const folder=output+'/'+id
   const html=readFileSync(source+'/'+entry,'utf8')
-  const {browserSource}=await loadGame(id)
+  const {game,browserSource}=await loadGame(id)
   const keys=new Set([...(html+browserSource).matchAll(/@@(\w+)@@/g)].map(match=>match[1]))
   keys.add('language')
   const messages={}
@@ -29,6 +29,7 @@ for(const {id,entry,cover,banner} of games){
   }
   mkdirSync(folder,{recursive:true})
   const assets=id==='business'?[cover,'city.svg','moves.svg','exchange.css']:[cover]
+  if(id==='mars')assets.push(...game.view.ids.map(key=>key+'.webp'))
   if(id==='island')assets.push('island.css','chart.svg')
   if(id==='easter')assets.push('quiz.css')
   if(banner)assets.push(banner)

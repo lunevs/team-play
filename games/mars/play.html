@@ -135,21 +135,16 @@ function revealDay(){
  beep(s.day===match.data.session.settings.rounds?[420,535,665,840,1060]:[110,155,310,820,1100,...(s.teams.some(t=>t.event.includes('@@meteorDestroyed@@'))?[90,63,43]:[540,720])]);
  render(true);
 }
-const art=[
- '<path fill="#a7bcdd" d="M27 30h7v21h12v5H14v-5h13Z"/><path fill="#3465c9" d="M10 8H60L51 40H1Z"/><path stroke="#96eaff" stroke-width="2" d="M22 10L14 38M35 10L27 38M48 10L40 38M7 24H54"/>',
- '<rect x="3" y="26" width="27" height="30" rx="7" fill="#4ddaff"/><path fill="#e8f8fc" d="M33 55L41 7H48L57 55H50L44 24L39 55Z"/><path stroke="#ffe56f" d="M32 14H56M44 27V57"/><path fill="#3979cd" d="M15 31Q1 48 15 49Q29 48 15 31"/>',
- '<path fill="#9af4da" d="M2 49A28 30 0 0 1 58 49Z"/><path fill="none" stroke="#358e90" d="M8 31H52M30 20V49M17 49Q17 20 30 20Q44 20 44 49"/><path fill="#55ce54" d="M6 49Q5 34 16 41Q20 27 30 41Q41 28 45 40Q58 36 54 49Z"/><rect x="2" y="48" width="56" height="8" rx="3" fill="#e7eafa"/>',
- '<path fill="#df7050" d="M4 55V26L20 33V20L33 27V11H44V36H55V55Z"/><path fill="#ffbf39" d="M12 54V38H35V54ZM31 10V5H46V10Z"/><path d="M18 44H29M18 49H29M50 43H55"/>',
- '<path fill="#6ce3ff" fill-opacity=".55" d="M2 53A28 40 0 0 1 58 53Z"/><path fill="#437eda" d="M16 16L30 10L44 16V30L30 42L16 30Z"/><path fill="#fff" stroke="none" d="M28 17H33V34H28ZM22 23H39V28H22Z"/>',
- '<rect x="4" y="19" width="52" height="36" rx="12" fill="#fff4da"/><path fill="var(--team,#ec6550)" d="M12 19V12H48V19ZM7 48H53V55H7Z"/><rect x="12" y="26" width="36" height="13" rx="6" fill="#304465"/><path stroke="#ffdf72" d="M18 32H23M28 32H33M38 32H43"/>',
+const characters=[
  '<path fill="#ffb22c" d="M23 38L29 59L38 38Z"/><path fill="var(--team,#ff744b)" d="M22 26L8 48L30 40L52 48L38 26Z"/><path fill="white" d="M21 40Q13 18 30 2Q47 18 39 40Z"/><circle cx="30" cy="21" r="6" fill="#66dfff"/>',
  '<path fill="white" d="M16 55V34H44V55H35V46H25V55Z"/><rect fill="white" x="9" y="4" width="42" height="35" rx="16"/><rect x="14" y="11" width="32" height="21" rx="10" fill="#21375b"/><path stroke="#81faff" d="M22 18L30 16"/><path stroke="var(--team,#ff8051)" d="M19 41H41"/>',
  '<path stroke="#ffe96d" d="M30 13V2"/><circle cx="30" cy="4" r="3" fill="#ff8454"/><rect x="4" y="13" width="52" height="36" rx="13" fill="#e8effa"/><rect x="9" y="18" width="42" height="25" rx="10" fill="#172442"/><path stroke="#5efbff" stroke-width="5" d="M20 26V32M40 26V32"/><path stroke="#57efff" fill="none" d="M26 35Q30 39 34 35"/><path fill="#ff9048" d="M19 49H41L36 57H24Z"/>'
 ];
-const draw=(n,cls='')=>`<svg class="${cls}" viewBox="0 0 60 60" stroke="#192342" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${art[n]}</svg>`;
+const buildingImage=id=>`<img class="building" src="${id}.webp" alt="" draggable="false">`
+const draw=(n,cls='')=>`<svg class="${cls}" viewBox="0 0 60 60" stroke="#192342" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${characters[n]}</svg>`;
 const drone='<svg class="lander" viewBox="0 0 90 46" stroke="#212647" stroke-width="3"><path d="M10 8H80M16 8V20L72 20V8" fill="none"/><rect x="25" y="11" width="40" height="30" rx="8" fill="white"/><path stroke="#ef3542" stroke-width="6" d="M45 16V36M35 26H55"/></svg>';
 const sky=[
- draw(6,'lander'),'<b>🪂</b>','<b>≋ ≋ ≋</b>','<b>◉ )))</b>',draw(6,'lander'),drone,'<b>⚡ ⌬ ⚡</b>',draw(6,'wreck')+'<b class="sos">SOS</b>',draw(6,'depart'),'<b>☄</b>','<b>★</b>'
+ draw(0,'lander'),'<b>🪂</b>','<b>≋ ≋ ≋</b>','<b>◉ )))</b>',draw(0,'lander'),drone,'<b>⚡ ⌬ ⚡</b>',draw(0,'wreck')+'<b class="sos">SOS</b>',draw(0,'depart'),'<b>☄</b>','<b>★</b>'
 ];
 function landscape(t,i,p){
  const structures=t.b.concat(p.b||[]).filter(k=>k!=='shield').slice(-10);
@@ -161,8 +156,8 @@ function landscape(t,i,p){
  <path fill="#d76241" d="M0 75Q100 65 225 92T440 60V140H0"/><path fill="#fa8551" d="M0 99Q138 74 220 107T440 85V140H0"/>
  <path stroke="#954044" fill="none" stroke-width="4" d="M14 126H42M332 92h26M200 129h18M66 88h22"/>
  </svg>${sky[game.s.day===match.data.session.settings.rounds?10:illustration(scene(game.s))]}
- <div class="flag">${party.design(match.data,i).badge}</div>${draw(6,'ship')}${draw(7,'person')+`<span class="mood">${t.roll===6?'🤩':t.roll&&t.roll<=2?'😵':t.event?.includes('−')?'😱':'👍'}</span>`}
- ${structures.map((k,j)=>`<div class="unit ${j===structures.length-1?'latest':''} ${j>=t.b.filter(x=>x!=='shield').length?'ghost':''}" style="left:${19+j%5*15+(j>=5?4:0)}%;bottom:${j>=5?3:31}%">${draw(ids.indexOf(k))}</div>`).join('')}
+ <div class="flag">${party.design(match.data,i).badge}</div>${draw(0,'ship')}${draw(1,'person')+`<span class="mood">${t.roll===6?'🤩':t.roll&&t.roll<=2?'😵':t.event?.includes('−')?'😱':'👍'}</span>`}
+ ${structures.map((k,j)=>`<div class="unit ${j===structures.length-1?'latest':''} ${j>=t.b.filter(x=>x!=='shield').length?'ghost':''}" style="left:${19+j%5*15+(j>=5?4:0)}%;bottom:${j>=5?3:31}%">${buildingImage(k)}</div>`).join('')}
  ${t.b.includes('shield')||p.b==='shield'?`<div class="dome ${p.b==='shield'?'ghost':''}"></div>`:''}</div>`;
 }
 const short=['@@solar@@','@@well@@','@@greenhouse@@','@@mine@@','@@dome@@','@@habitatShort@@'];
@@ -202,7 +197,7 @@ function base(t,i,s){
  ${s.day?`<div class="event" title="${esc(t.outcome)}">${t.roll?'🎲 '+t.roll+' '+t.outcome+' · ':t.rescue?t.outcome+' · ':t.outcome==='@@rescueCanceledDueToLow@@'?'@@rescueCanceled@@ · ':''}${t.event}</div>`:''}
  ${end?`<p>${ready(t)?'@@readyToLiveIndependently@@':'@@notEnoughProductionOrResidents@@'}</p>`:`
  <div class="row" style="grid-template-columns:repeat(${rounds[scene(s)][2].length},minmax(0,1fr))">${rounds[scene(s)][2].map((_,c)=>`<button aria-pressed="${p.c===c}" onclick="pick(${i},'c',${c})">${letters[c]}${risk[scene(s)]===c?' ⚄':''}</button>`).join('')}</div>
- <div class="grid">${buildings.map(([k,title,cost,effect],j)=>`<button title="${title} · ${effectFor(j)}" aria-pressed="${p.b===k}" onclick="pick(${i},'b','${k}')" ${k==='shield'&&t.b.includes(k)?'disabled':''}>${draw(j)}<span>${short[j]}<small>🪙 ${cost}</small></span>${count(t,k)?'<sup>'+count(t,k)+'</sup>':''}</button>`).join('')}</div>
+ <div class="grid">${buildings.map(([k,title,cost,effect],j)=>`<button title="${title} · ${effectFor(j)}" aria-pressed="${p.b===k}" onclick="pick(${i},'b','${k}')" ${k==='shield'&&t.b.includes(k)?'disabled':''}>${buildingImage(k)}<span>${short[j]}<small>🪙 ${cost}</small></span>${count(t,k)?'<sup>'+count(t,k)+'</sup>':''}</button>`).join('')}</div>
  ${!end&&mechanic(scene(s))===8&&p.c===1?`<select aria-label="@@upgradeWhichBuilding@@" onchange="pick(${i},'u',this.value)"><option value="">@@upgradeWhichBuilding@@?</option>${ids.slice(0,4).filter(k=>t.b.includes(k)||k===p.b).map(k=>`<option value="${k}" ${k===p.u?'selected':''}>${short[ids.indexOf(k)]}</option>`).join('')}</select>`:`<div class="hint">${p.b?effectFor(ids.indexOf(p.b)):'@@chooseAnActionAndA@@'}</div>`}
  `}</div></article>`;
 }
@@ -217,7 +212,7 @@ function render(newDay=false){
  $('track').innerHTML=localize(route.map((index,i)=>`<span class="${i<s.day?'done':i===s.day?'now':''}" title="${index==null?'@@dayLabel@@ '+(i+1):rounds[index][0]}">${i+1}</span>`).join(''));
  const winners=s.teams.filter(t=>result.winners.includes(t.id));
  const title=end?(winners.length?'🏆 '+winners.map(t=>teamName(t)).join(' @@and@@ '):'@@noColonyIsSelfSufficient@@'):rounds[r][0];
- $('mission').innerHTML=localize(`<div class="brief">${draw(8,'robot')}<div><h2>${end?'@@finish@@':'@@dayLabel@@ '+(s.day+1)} · ${title}</h2><p>${end?'@@finalScore@@ = @@scoreFormula@@ × 20':rounds[r][1]}</p></div>${warnings(s)}</div>
+ $('mission').innerHTML=localize(`<div class="brief">${draw(2,'robot')}<div><h2>${end?'@@finish@@':'@@dayLabel@@ '+(s.day+1)} · ${title}</h2><p>${end?'@@finalScore@@ = @@scoreFormula@@ × 20':rounds[r][1]}</p></div>${warnings(s)}</div>
  ${end?'':`<div class="options ${s.day===0?'landing':''}">${rounds[r][2].map((name,j)=>`<div class="${j===risk[r]?'risk':''}"><b>${letters[j]} ${name}</b>${j===risk[r]?`<small>🎲 ${chance[r]} · ${ranges[r].map((label,i)=>label+': '+odds[r][i]).join(' · ')}</small>`:`<small>${info[r][j]}</small>`}</div>`).join('')}</div>`}</div>`);
  $('bases').innerHTML=localize(s.teams.map((t,i)=>base(t,i,s)).join(''));
  $('go').hidden=end;$('go').disabled=!canAdvance();
@@ -226,7 +221,7 @@ function render(newDay=false){
 }
 function book(n){
  const s=game.s,h=[...game.past,s];
- $('page').innerHTML=localize(n===1?'<h2>@@buildingCatalog@@</h2>'+buildings.map(([k,name,cost,effect],j)=>`<p class="item">${draw(j)} ${name} · ${cost} 🪙 · ${effect}</p>`).join(''):n===2?`<h2>@@howToWin@@</h2>
+ $('page').innerHTML=localize(n===1?'<h2>@@buildingCatalog@@</h2>'+buildings.map(([k,name,cost,effect])=>`<p class="item">${buildingImage(k)} ${name} · ${cost} 🪙 · ${effect}</p>`).join(''):n===2?`<h2>@@howToWin@@</h2>
  <p>@@buildASelfSufficientColony@@.</p>
  <p>@@chooseABOrC@@.</p>
  <p>@@specialProduction@@</p>
@@ -245,12 +240,13 @@ function book(n){
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f8fbff;background:radial-gradient(ellipse at 50% 110%,#632d56,transparent 70%),radial-gradient(#80a5d94d 1px,transparent 1.5px) 0 0/43px 53px,#10132e;font:600 16px/1.23 "Trebuchet MS",Arial,sans-serif}main{width:97%;max-width:1700px;margin:auto;padding:14px 0;display:grid;gap:14px}header,footer,nav,#track,.brief,.head,.check,.item{display:flex;align-items:center;gap:10px}header,footer,.check{justify-content:space-between}h1,h2,p{margin:0}h1,h2,.head input,strong,#go{font-family:"Arial Black",Arial,sans-serif;font-weight:1000}h1{font-size:32px;letter-spacing:-1px;font-style:italic;text-shadow:0 4px #77466b}em{color:#ff9952}button,input,select{font:inherit;color:inherit}button,select{background:linear-gradient(#364775,#263561);border:2px solid #526292;border-radius:12px;padding:8px 12px;box-shadow:0 3px #090d22;cursor:pointer;font-weight:800}button:hover:enabled{filter:brightness(1.18);transform:translateY(-1px)}button:disabled{opacity:.5;cursor:default}button:active:enabled{transform:translateY(2px)}#track{gap:5px}#track span{display:grid;place-items:center;border-radius:50%;background:#2a3459;color:#a1b5e6;width:29px;height:29px;font-size:14px}#track .now{background:#ff9b52;color:#241733;box-shadow:0 0 0 3px #733c4b}#track .done{background:#23565e;color:#85ffea}
 #mission,dialog{background:#212b50;border:2px solid #475682;border-radius:18px;padding:10px 14px}.robot{width:58px;flex:none}.brief{margin-bottom:8px}.brief p{color:#cbd7fc;font-size:15px}.brief aside{font-size:14px;margin-left:auto;color:#80eeff;background:#10233e;padding:9px 13px;border-radius:14px 14px 14px 2px}.options,.row,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.options>div{background:#374678;border:2px solid #50649a;border-radius:12px;padding:8px 12px}.options .risk{background:#503647;border-color:#ffb64c}.risk b{color:#ffdb80}.options small,.grid small{display:block;margin-top:3px;font-size:14px}.options small{color:#e0e8ff}
-#bases{display:grid;gap:15px}article{border-radius:20px;border:3px solid var(--team);background:#202848;overflow:hidden;box-shadow:0 5px #070c21}.head{background:var(--team);color:#122345;padding:6px 12px}.head input{flex:1;width:0;font-size:20px;background:none;border:0}.head b{background:#111c3e;color:#ffdb60;border-radius:18px;padding:5px 12px}.badge{font-size:26px}.land{height:clamp(112px,16vh,185px);position:relative;overflow:hidden;background:linear-gradient(#93457a,#ff9774 50%)}.land>*{position:absolute}.terrain{inset:0;width:100%;height:100%}.ship{bottom:11%;left:1%;width:16%;height:73%}.flag{left:18%;bottom:35%;color:#10132e;background:var(--team);border:2px solid #1d2547;padding:0 5px;transform:skewY(-8deg)}.flag:after{content:'';position:absolute;left:-2px;top:100%;height:27px;border-left:3px solid #1d2547}.person{left:13%;height:30%;bottom:2%}.unit{width:16%;height:55%;filter:drop-shadow(0 4px #923d3d)}.unit svg{width:100%;height:100%}.dome{inset:1% 2% 5%;border:3px solid #96fffc;border-radius:60% 60% 10% 10%/100% 100% 10% 10%;background:#20d5ff28;box-shadow:inset 0 8px 18px #4eeaffaa}.ghost{opacity:.52;filter:brightness(1.5)}.land>b,.lander,.depart,.wreck{right:8%;top:3%;height:30%;font-size:28px}.wreck{transform:rotate(120deg);top:21%}.day2:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(170deg,#ffad4b55 0 5px,#ffbc6433 5px 14px)}.day3 b{color:#7affbd;text-shadow:0 0 12px lime}.day9{background:#501c52}.day9 b{color:#fff1a2;text-shadow:-60px -8px #ff9c39,-130px 2px #ff8142}.day6 b{filter:drop-shadow(0 0 10px cyan)}
-.inner{padding:9px;display:grid;gap:8px}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.stat{position:relative;text-align:center;background:#151d39;padding:6px 0;border-radius:10px;--ink:#ffdb63}.stat:nth-child(2){--ink:#c1caff}.stat:nth-child(3){--ink:#ffb434}.stat:nth-child(4){--ink:#55cdff}.stat:nth-child(5){--ink:#76ee83}.stat small{font-size:12px;color:var(--ink);display:block}.stat strong{font-size:22px}.meter{height:4px;background:#343c61;margin:3px 8px;border-radius:5px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ink)}.stat.alert{box-shadow:inset 0 0 0 2px #ff5367}.check,.event,.hint{font-size:14px;text-align:center}.check{justify-content:space-around;gap:3px}.check b,.grid small{color:#ffd15e}.event{color:#fff2cd;background:#3a3659;padding:4px;border-radius:8px}.neg{color:#ff939e!important}.pos{color:#81f4c4!important}.hint{color:#cddbf8}.row,.grid{gap:7px}.row button{font-size:19px;padding:5px}.grid button{font-size:14px;display:flex;align-items:center;justify-content:center;gap:3px;padding:5px 2px;position:relative}.grid svg{width:34%;max-width:52px}.grid sup{position:absolute;top:-5px;right:-3px;background:#121934;border-radius:50%;width:18px;line-height:18px;color:white}.inner [aria-pressed=true]{border-color:var(--team);box-shadow:inset 0 0 0 2px var(--team);background:#101937}.row [aria-pressed=true]{background:var(--team);color:#121938}.row [aria-pressed=true]:before{content:'✓ '}.inner select{width:100%;padding:2px}#go{background:linear-gradient(#ffc054,#ff7629);border-color:#ffcf76;color:#371b2b;box-shadow:0 4px #a13935;font-size:21px;padding:10px 22px}dialog{color:white;width:min(94%,980px);max-height:85vh;padding:22px}dialog::backdrop{background:#080d25cc}.close{float:right}dialog p{margin:12px 0}.item svg{width:50px;flex:none}.scroll{overflow:auto}table{width:100%;border-collapse:collapse}th,td{border:1px solid #56699a;padding:6px;text-align:center}
+#bases{display:grid;gap:15px}article{border-radius:20px;border:3px solid var(--team);background:#202848;overflow:hidden;box-shadow:0 5px #070c21}.head{background:var(--team);color:#122345;padding:6px 12px}.head input{flex:1;width:0;font-size:20px;background:none;border:0}.head b{background:#111c3e;color:#ffdb60;border-radius:18px;padding:5px 12px}.badge{font-size:26px}.land{height:clamp(112px,16vh,185px);position:relative;overflow:hidden;background:linear-gradient(#93457a,#ff9774 50%)}.land>*{position:absolute}.terrain{inset:0;width:100%;height:100%}.ship{bottom:11%;left:1%;width:16%;height:73%}.flag{left:18%;bottom:35%;color:#10132e;background:var(--team);border:2px solid #1d2547;padding:0 5px;transform:skewY(-8deg)}.flag:after{content:'';position:absolute;left:-2px;top:100%;height:27px;border-left:3px solid #1d2547}.person{left:13%;height:30%;bottom:2%}.unit{width:16%;height:44%}
+.unit .building{width:100%;height:100%;min-height:0;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 1px #44213288)}.dome{inset:1% 2% 5%;border:3px solid #96fffc;border-radius:60% 60% 10% 10%/100% 100% 10% 10%;background:#20d5ff28;box-shadow:inset 0 8px 18px #4eeaffaa}.ghost{opacity:.52;filter:brightness(1.5)}.land>b,.lander,.depart,.wreck{right:8%;top:3%;height:30%;font-size:28px}.wreck{transform:rotate(120deg);top:21%}.day2:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(170deg,#ffad4b55 0 5px,#ffbc6433 5px 14px)}.day3 b{color:#7affbd;text-shadow:0 0 12px lime}.day9{background:#501c52}.day9 b{color:#fff1a2;text-shadow:-60px -8px #ff9c39,-130px 2px #ff8142}.day6 b{filter:drop-shadow(0 0 10px cyan)}
+.inner{padding:9px;display:grid;gap:8px}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.stat{position:relative;text-align:center;background:#151d39;padding:6px 0;border-radius:10px;--ink:#ffdb63}.stat:nth-child(2){--ink:#c1caff}.stat:nth-child(3){--ink:#ffb434}.stat:nth-child(4){--ink:#55cdff}.stat:nth-child(5){--ink:#76ee83}.stat small{font-size:12px;color:var(--ink);display:block}.stat strong{font-size:22px}.meter{height:4px;background:#343c61;margin:3px 8px;border-radius:5px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ink)}.stat.alert{box-shadow:inset 0 0 0 2px #ff5367}.check,.event,.hint{font-size:14px;text-align:center}.check{justify-content:space-around;gap:3px}.check b,.grid small{color:#ffd15e}.event{color:#fff2cd;background:#3a3659;padding:4px;border-radius:8px}.neg{color:#ff939e!important}.pos{color:#81f4c4!important}.hint{color:#cddbf8}.row,.grid{gap:7px}.row button{font-size:19px;padding:5px}.grid button{font-size:14px;display:flex;align-items:center;justify-content:center;gap:3px;padding:5px 2px;position:relative}.grid .building{width:44px;height:44px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 3px #0004)}.grid sup{position:absolute;top:-5px;right:-3px;background:#121934;border-radius:50%;width:18px;line-height:18px;color:white}.inner [aria-pressed=true]{border-color:var(--team);box-shadow:inset 0 0 0 2px var(--team);background:#101937}.row [aria-pressed=true]{background:var(--team);color:#121938}.row [aria-pressed=true]:before{content:'✓ '}.inner select{width:100%;padding:2px}#go{background:linear-gradient(#ffc054,#ff7629);border-color:#ffcf76;color:#371b2b;box-shadow:0 4px #a13935;font-size:21px;padding:10px 22px}dialog{color:white;width:min(94%,980px);max-height:85vh;padding:22px}dialog::backdrop{background:#080d25cc}.close{float:right}dialog p{margin:12px 0}.item .building{width:64px;height:64px;object-fit:contain;flex:none}.scroll{overflow:auto}table{width:100%;border-collapse:collapse}th,td{border:1px solid #56699a;padding:6px;text-align:center}
 .delta{display:none}.arrival .delta{display:block;position:absolute;left:15%;top:0;padding:4px 7px;border-radius:10px;background:#101634;animation:float 1.8s forwards}.arrival .latest,.arrival .person{animation:build .55s}.arrival .lander,.arrival .land>b,.arrival .wreck,.day0 .lander{animation:land .9s}.arrival .depart{animation:land 1s reverse forwards}.arrival .day2:after{animation:wind 1s}.arrival .robot{animation:build .6s}
 @keyframes land{from{translate:25px -65px}to{translate:0 0}}@keyframes build{from{translate:0 28px;opacity:0}70%{translate:0 -6px}}@keyframes wind{to{background-position:220px 0}}@keyframes float{to{translate:0 -50px;opacity:0}}
-@media(max-width:1180px){body{font-size:14px}h1{font-size:26px}#track span{width:22px;height:22px}.grid button,.stat small{font-size:12px}.grid svg{width:26%}.brief aside{max-width:25%}.check{font-size:12px}.head input{font-size:17px}.grid small{font-size:12px}.grid button{flex-direction:column}.stat strong{font-size:18px}}
-@media(max-width:959px){header,footer,.brief,nav{flex-wrap:wrap}#bases,.options{grid-template-columns:1fr}.brief aside{max-width:100%;margin:0}.grid button{flex-direction:row}.grid svg{width:30%}#track{order:3}.land{height:145px}#go{width:100%}button{padding:7px}.inner{padding:6px}main{max-width:640px}.stats small{font-size:11px}.check{font-size:11px}.stat strong{font-size:16px}nav{gap:5px}}
+@media(max-width:1180px){body{font-size:14px}h1{font-size:26px}#track span{width:22px;height:22px}.grid button,.stat small{font-size:12px}.brief aside{max-width:25%}.check{font-size:12px}.head input{font-size:17px}.grid small{font-size:12px}.grid button{flex-direction:column}.stat strong{font-size:18px}}
+@media(max-width:959px){header,footer,.brief,nav{flex-wrap:wrap}#bases,.options{grid-template-columns:1fr}.brief aside{max-width:100%;margin:0}.grid button{flex-direction:row}#track{order:3}.land{height:145px}#go{width:100%}button{padding:7px}.inner{padding:6px}main{max-width:640px}.stats small{font-size:11px}.check{font-size:11px}.stat strong{font-size:16px}nav{gap:5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.arrival .delta{display:none}}
 .mood{display:none;left:14%;bottom:27%;font-size:22px}.arrival .mood{display:block;animation:float 1.6s forwards}.land .sos{font-size:14px;color:#fff;text-shadow:0 2px #471526}.day7:after{content:'●';position:absolute;right:6%;top:12%;color:#46304a;opacity:.65;text-shadow:5px -10px 4px #342338,12px -20px 6px #1a1634}.day3 b{top:24%;right:45%;font-size:20px}.arrival .event{animation:reveal .7s}.arrival .day9 b{animation:meteor .85s}.arrival .day6 b{animation:blink .22s 3}
 @keyframes meteor{from{translate:55px -40px}to{translate:0 0}}@keyframes blink{50%{opacity:.4}}@keyframes reveal{from{background:#c26335;transform:scale(.95)}}
@@ -348,9 +344,8 @@ body #bases .stats .stat small:first-child::first-letter {font-size:0}
 #bases .meter {display:none}
 #bases .stat small:nth-of-type(2) {text-align:left;width:100%;font-weight:700}
 #bases .stat.alert {box-shadow:inset 0 0 0 2px var(--danger)}
-#bases .grid svg {width:30px;filter:grayscale(.8) brightness(1.15)}
 
-#bases .grid svg {stroke:var(--muted)}
+
 #bases .grid button {flex-direction:column;gap:0}
 #bases .row button {font-size:16px;padding:5px}
 #bases .inner [aria-pressed=true] {background:color-mix(in srgb,var(--team) 22%,var(--card));color:var(--white);border-color:var(--team);box-shadow:inset 0 0 0 1px var(--team)}
@@ -364,7 +359,7 @@ body #bases .stats .stat small:first-child::first-letter {font-size:0}
   .compact #bases .stat small:first-child::after {font-size:10px}
   .compact #bases .stat strong {font-size:14px}
   .compact #bases .stat {padding:4px}
-  .compact #bases .grid svg {width:23px}
+
   .compact #bases .head b {font-size:12px;padding:3px 6px}
   .compact #bases .badge {font-size:16px}
 }
@@ -474,7 +469,7 @@ button,select,#track span,.brief aside,.event,#bases .stat {
 body .pos {color:var(--good)!important}
 body .neg {color:var(--bad)!important}
 #bases .row button {color:var(--type)}
-#bases .grid svg {filter:drop-shadow(0 1px 3px var(--aura));stroke:#192342}
+
 
 #bases .inner button:hover:enabled {border-color:var(--identity);filter:none}
 #bases .inner [aria-pressed=true] {
@@ -501,7 +496,7 @@ dialog,#party-setup {background:var(--sheet);color:var(--type)}
   .long-game #track span {width:21px;height:21px;font-size:13px}
   #bases .stat small:nth-of-type(2),#bases .stat small:first-child::after {font-size:13px}
   #bases .grid button {flex-direction:row;gap:6px;text-align:left;line-height:1.12}
-  #bases .grid svg,.compact #bases .grid svg {width:26px;flex:none}
+  #bases .grid .building {width:38px;height:38px}
   #bases .grid sup {font-size:13px;top:0;right:auto;left:0;text-align:center}
   #mission .options small {font-size:14px}
   .compact #bases .grid button,.compact #bases .grid small,.compact #bases .check,.compact #bases .hint,
@@ -513,7 +508,13 @@ dialog,#party-setup {background:var(--sheet);color:var(--type)}
   .compact #bases .stat:nth-child(4) {grid-column:span 7}
   .compact #bases .stat:nth-child(5) {grid-column:span 8}
   .compact #bases .stat {padding-inline:3px}
-  .compact #bases .grid button {text-align:center}
+  .compact #bases .grid button {
+    text-align:center;
+    padding-inline:1px;
+    letter-spacing:-.3px;
+  }
+  .compact #bases .grid button>span {min-width:0}
+  .compact #bases .grid .building {width:34px;height:34px}
   .compact #bases .stat small:first-child::after,.compact #bases .stat small:nth-of-type(2) {font-size:13px}
 }
 @media(min-width:960px) and (max-height:820px) {
@@ -522,10 +523,12 @@ dialog,#party-setup {background:var(--sheet);color:var(--type)}
   .brief {margin-bottom:5px}
   .robot {width:36px}
   #mission .options>div {min-height:0;padding-block:4px}
-  #bases .land,.compact #bases .land {height:9vh}
+  #bases .land {height:12vh}
+  .compact #bases .land {height:9vh}
   #bases .head,.compact #bases .head {padding-block:3px}
   #bases .stat {padding:2px 5px}
   #bases .row button,#bases .grid button {padding-block:3px}
+  #bases .grid .building {width:34px;height:34px}
 }
 @media(min-width:1600px) and (min-height:850px) {
   main,.compact main {max-width:none;gap:7px;padding:5px 0}
@@ -543,9 +546,10 @@ dialog,#party-setup {background:var(--sheet);color:var(--type)}
   .tv #bases :is(.check,.event,.hint,.grid button,.grid small,.grid sup,.head b,.stat small:nth-of-type(2),.stat small:first-child::after),
   .tv #bases .stat small:first-child::after {font-size:var(--small)}
   .tv #bases .grid button {gap:4px}
-  .tv #bases .grid svg {width:22px}
+  .tv #bases .grid .building {width:32px;height:32px}
   .tv #bases .grid sup {width:22px;line-height:22px}
   .tv #bases .inner select {font-size:var(--small)}
+  .tv.compact #bases .grid sup {left:auto;right:0;top:0;width:17px;line-height:17px}
   .tv.compact #bases .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
   .tv.compact #bases .grid button {flex-direction:row;gap:5px;padding:2px;text-align:left}
   .tv.compact #bases .land {height:58px}

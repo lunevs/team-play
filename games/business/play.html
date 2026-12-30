@@ -114,6 +114,7 @@ function render(){
  const last=journal.at(-1)
  const rounds=session.settings.rounds
  save(match.data)
+ party.paint(match.data)
  const prices=teams.map(score)
  const best=Math.max(...prices)
  const tied=prices.every(price=>price===best)
@@ -147,6 +148,7 @@ function render(){
  el('undo').disabled=el('history-open').disabled=!month
  el('go').hidden=finished
  el('go').disabled=match.phase()!=='ready'
+ party.settle('#board button')
 }
 mountMatch(gameModule,()=>undefined,(restored,write,fresh)=>{
  match=restored

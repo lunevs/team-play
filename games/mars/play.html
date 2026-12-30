@@ -206,13 +206,6 @@ function base(t,i,s){
  ${!end&&mechanic(scene(s))===8&&p.c===1?`<select aria-label="@@upgradeWhichBuilding@@" onchange="pick(${i},'u',this.value)"><option value="">@@upgradeWhichBuilding@@?</option>${ids.slice(0,4).filter(k=>t.b.includes(k)||k===p.b).map(k=>`<option value="${k}" ${k===p.u?'selected':''}>${short[ids.indexOf(k)]}</option>`).join('')}</select>`:`<div class="hint">${p.b?effectFor(ids.indexOf(p.b)):'@@chooseAnActionAndA@@'}</div>`}
  `}</div></article>`;
 }
-function fit(){
- const m=document.querySelector('main');m.style.zoom=1;
- if(innerWidth>=960){for(let i=0;i<3;i++){
- const ratio=(innerHeight-5)/m.getBoundingClientRect().height;
- if(ratio>=1)break;m.style.zoom=Number(m.style.zoom)*ratio;
- }}
-}
 function render(newDay=false){
  if(!match)return
  party.paint(match.data)
@@ -229,7 +222,7 @@ function render(newDay=false){
  $('bases').innerHTML=localize(s.teams.map((t,i)=>base(t,i,s)).join(''));
  $('go').hidden=end;$('go').disabled=!canAdvance();
  document.body.classList.toggle('arrival',newDay);
- fit();
+ party.settle('#bases .row button');
 }
 function book(n){
  const s=game.s,h=[...game.past,s];
@@ -248,7 +241,6 @@ function book(n){
  }
  document.querySelector('dialog').showModal();
 }
-window.addEventListener('resize',fit);
 </script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f8fbff;background:radial-gradient(ellipse at 50% 110%,#632d56,transparent 70%),radial-gradient(#80a5d94d 1px,transparent 1.5px) 0 0/43px 53px,#10132e;font:600 16px/1.23 "Trebuchet MS",Arial,sans-serif}main{width:97%;max-width:1700px;margin:auto;padding:14px 0;display:grid;gap:14px}header,footer,nav,#track,.brief,.head,.check,.item{display:flex;align-items:center;gap:10px}header,footer,.check{justify-content:space-between}h1,h2,p{margin:0}h1,h2,.head input,strong,#go{font-family:"Arial Black",Arial,sans-serif;font-weight:1000}h1{font-size:32px;letter-spacing:-1px;font-style:italic;text-shadow:0 4px #77466b}em{color:#ff9952}button,input,select{font:inherit;color:inherit}button,select{background:linear-gradient(#364775,#263561);border:2px solid #526292;border-radius:12px;padding:8px 12px;box-shadow:0 3px #090d22;cursor:pointer;font-weight:800}button:hover:enabled{filter:brightness(1.18);transform:translateY(-1px)}button:disabled{opacity:.5;cursor:default}button:active:enabled{transform:translateY(2px)}#track{gap:5px}#track span{display:grid;place-items:center;border-radius:50%;background:#2a3459;color:#a1b5e6;width:29px;height:29px;font-size:14px}#track .now{background:#ff9b52;color:#241733;box-shadow:0 0 0 3px #733c4b}#track .done{background:#23565e;color:#85ffea}
@@ -497,6 +489,71 @@ dialog,#party-setup {background:var(--sheet);color:var(--type)}
 #party-setup .theme-switch {display:flex;gap:5px;background:var(--surface);padding:4px;border-radius:13px}
 #party-setup .theme-switch button {border-color:transparent;background:transparent;color:var(--secondary)}
 #party-setup .theme-switch [aria-pressed=true] {background:var(--button);border-color:var(--focus);color:var(--focus);box-shadow:0 0 10px #14c6ed30}
+
+/* Dense field: every label stays legible when five bases share a small screen. */
+:root[data-theme=light] {--good:#005f3d;--bad:#981b38}
+[data-theme=light] #track .done {background:#c5ecdb;color:#00543a}
+@media(min-width:960px) {
+  #bases .land,.compact #bases .land {height:clamp(58px,13vh,150px)}
+  #bases .inner,.compact #bases .inner {gap:5px;padding:6px}
+  .brief aside {font-size:14px}
+  #track span {width:23px;height:23px;font-size:14px}
+  .long-game #track span {width:21px;height:21px;font-size:13px}
+  #bases .stat small:nth-of-type(2),#bases .stat small:first-child::after {font-size:13px}
+  #bases .grid button {flex-direction:row;gap:6px;text-align:left;line-height:1.12}
+  #bases .grid svg,.compact #bases .grid svg {width:26px;flex:none}
+  #bases .grid sup {font-size:13px;top:0;right:auto;left:0;text-align:center}
+  #mission .options small {font-size:14px}
+  .compact #bases .grid button,.compact #bases .grid small,.compact #bases .check,.compact #bases .hint,
+  .compact #bases .event,.compact #bases .head b {font-size:13px}
+  .compact #bases .check {gap:0 8px;line-height:1.15}
+  .compact #bases .stats {grid-template-columns:repeat(24,minmax(0,1fr))}
+  .compact #bases .stat:nth-child(-n+2) {grid-column:span 12}
+  .compact #bases .stat:nth-child(3) {grid-column:span 9}
+  .compact #bases .stat:nth-child(4) {grid-column:span 7}
+  .compact #bases .stat:nth-child(5) {grid-column:span 8}
+  .compact #bases .stat {padding-inline:3px}
+  .compact #bases .grid button {text-align:center}
+  .compact #bases .stat small:first-child::after,.compact #bases .stat small:nth-of-type(2) {font-size:13px}
+}
+@media(min-width:960px) and (max-height:820px) {
+  main,.compact main {gap:6px;padding:4px 0}
+  #mission {padding:6px 9px}
+  .brief {margin-bottom:5px}
+  .robot {width:36px}
+  #mission .options>div {min-height:0;padding-block:4px}
+  #bases .land,.compact #bases .land {height:9vh}
+  #bases .head,.compact #bases .head {padding-block:3px}
+  #bases .stat {padding:2px 5px}
+  #bases .row button,#bases .grid button {padding-block:3px}
+}
+@media(min-width:1600px) and (min-height:850px) {
+  main,.compact main {max-width:none;gap:7px;padding:5px 0}
+  body.tv #bases .land {height:78px}
+  .tv:not(.compact) #bases .stats {grid-template-columns:1.1fr 1.3fr 1.2fr 1fr 1.1fr}
+  .tv:not(.compact) #bases .stat {grid-column:span 1}
+  .tv header button,.tv footer button,.tv .brief p,.tv #mission .options :is(b,small),
+  .tv #track span,.tv .brief aside {font-size:17.4px}
+  .tv #track span {width:27px;height:27px}
+  .tv.long-game #track span {width:24px;font-size:16px}
+  .tv #go {font-size:21px}
+  .tv #mission .options b {line-height:1.2}
+  .tv #mission .options>div {min-height:0;padding-block:5px}
+  .tv.compact .brief aside {font-size:13.5px;columns:2;column-gap:12px;width:68%}
+  .tv #bases :is(.check,.event,.hint,.grid button,.grid small,.grid sup,.head b,.stat small:nth-of-type(2),.stat small:first-child::after),
+  .tv #bases .stat small:first-child::after {font-size:var(--small)}
+  .tv #bases .grid button {gap:4px}
+  .tv #bases .grid svg {width:22px}
+  .tv #bases .grid sup {width:22px;line-height:22px}
+  .tv #bases .inner select {font-size:var(--small)}
+  .tv.compact #bases .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tv.compact #bases .grid button {flex-direction:row;gap:5px;padding:2px;text-align:left}
+  .tv.compact #bases .land {height:58px}
+  .tv.compact #bases .head input {font-size:17px}
+  .tv #bases .row button {font-size:17.4px;padding-block:3px}
+  .tv #bases .inner>p {font-size:var(--small)}
+  .tv .land .sos {font-size:18px}
+}
 </style><script>
 mountMatch(gameModule,migrateMars,(restored,write,fresh)=>{
  match=restored

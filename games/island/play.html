@@ -134,7 +134,7 @@ function resolve(duels){
   }
   if(teams.some(t=>t.roll)){
     const rolls=teams.map(t=>({...t,outcome:outcome(t)+' <span class="coin" aria-hidden="true"></span>'}))
-    showDice(rolls,design,i=>name(teams[i]),()=>{})
+    showDice(rolls,design,i=>name(teams[i]),()=>party.refocus('#map .site:enabled'))
   }
 }
 
@@ -164,6 +164,7 @@ function render(){
   const {day,teams,chests}=session.position
   const {finished,winners}=gameModule.results(session)
   const rounds=session.settings.rounds
+  party.paint(match.data)
   const active=finished?null:teams[selected]
   const winning=teams.filter(t=>winners.includes(t.id)).map(name).join(' · ')
   el('day').innerHTML=localize(finished?(winners.length>1?'@@tie@@':'@@winner@@')+' · '+winning:'@@day@@ '+(day+1)+' / '+rounds)
@@ -186,6 +187,7 @@ function render(){
   el('go').hidden=finished
   el('go').disabled=match.phase()!=='ready'
   save(match.data)
+  party.settle('#map .site:enabled')
 }
 mountMatch(gameModule,()=>undefined,(restored,write,fresh)=>{
   match=restored

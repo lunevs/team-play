@@ -205,3 +205,23 @@ input {accent-color:var(--aqua)}
   mask-composite:intersect;
 }
 :fullscreen #screen-mode::before {mask:none}
+
+[data-theme=light] article {--mark:color-mix(in srgb,var(--deep) 80%,black)}
+[data-theme=light] .route button[aria-pressed=true] {color:white}
+@media(min-width:1600px) and (min-height:850px) {
+  main {width:97%;gap:8px;padding:8px 0}
+  .tv {
+    button,.stats,.route,.result {font-size:17.4px}
+    .status {padding:6px 14px;font-size:18px}
+    #map {min-height:520px}
+    .board {grid-template-columns:minmax(0,1fr) 390px}
+    .site {width:154px;font-size:19px}
+    .site small {font-size:18px}
+    .flags span,.crew strong span {width:27px;height:27px;font-size:18px}
+    article {padding:5px 12px;gap:3px}
+    .crew strong {font-size:19px}
+    #crews {gap:7px}
+    .route button {padding:4px 9px}
+    #go {font-size:21px}
+  }
+}

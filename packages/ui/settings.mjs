@@ -13,9 +13,73 @@ export function partyControls(){
     document.body.classList.toggle('long-game',rounds>12)
     document.querySelector('main').style.cssText='--count:'+teams
   }
+  // Fit the whole field into the window. A TV gets the 1280×720 layout, enlarged.
+  // Narrower windows than stackedBelow show a scrolling column instead.
+  let stackedBelow=960
+  function fit(){
+    const main=document.querySelector('main')
+    const tv=innerWidth>=1600&&innerHeight>=850
+    const scale=tv?Math.min(innerWidth/1280,innerHeight/720):1
+    document.body.classList.toggle('tv',tv)
+    main.style.zoom=scale
+    if(tv)document.body.style.setProperty('--scale',scale)
+    if(innerWidth<stackedBelow)return
+    const table=main.querySelector('.scroll')
+    const fits=()=>main.getBoundingClientRect().height<=innerHeight&&(!table||table.scrollWidth<=table.clientWidth)
+    if(fits())return
+    // Text rewraps as the zoom changes, so search for the largest size that fits.
+    let low=scale*.6,high=scale
+    for(let i=0;i<7;i++){
+      const middle=(low+high)/2
+      main.style.zoom=middle
+      if(fits())low=middle
+      else high=middle
+    }
+    main.style.zoom=low
+  }
+
+  // Rendering replaces the pressed control. Return keyboard focus to its successor.
+  let focused,keyboard=false
+  function locate(element){
+    const path=[]
+    let node=element
+    while(node&&!node.id&&node!==document.body){
+      path.unshift([...node.parentElement.children].indexOf(node))
+      node=node.parentElement
+    }
+    return {root:node?.id,path,tag:element.tagName,group:element.parentElement.className,
+      end:element.matches('#go,.go')}
+  }
+  function refocus(next=''){
+    if(!focused||!keyboard)return
+    const {activeElement}=document
+    if(!focused.end&&activeElement&&activeElement!==document.body&&!activeElement.disabled)return
+    let target=focused.end?null:document.getElementById(focused.root)
+    for(const index of focused.path)target=target?.children[index]
+    const same=target&&target.tagName===focused.tag&&target.parentElement.className===focused.group&&!target.disabled
+    if(!same){
+      if(document.querySelector('dialog[open]'))return
+      target=[...next.split(','),'main>section button:enabled','main>footer button:enabled']
+        .map(selector=>selector&&document.querySelector(selector)).find(Boolean)
+    }
+    target?.focus({preventScroll:true})
+  }
+  function settle(next,limit=960){
+    stackedBelow=limit
+    fit()
+    refocus(next)
+  }
+  function trackFocus(){
+    document.addEventListener('keydown',()=>{keyboard=true},true)
+    document.addEventListener('pointerdown',()=>{keyboard=false},true)
+    document.addEventListener('focusin',event=>{focused=locate(event.target)})
+    window.addEventListener('resize',fit)
+  }
+
   function install(read,update,fresh){
     const dialog=document.querySelector('#party-setup')
     if(!dialog)return
+    trackFocus()
     const id=gameModule.manifest.id
     const themeKey='rollio.'+id+'.theme'
     const root=document.documentElement
@@ -172,5 +236,5 @@ export function partyControls(){
     }
     return match
   }
-  return {paint,install,configure,design}
+  return {paint,settle,refocus,install,configure,design}
 }

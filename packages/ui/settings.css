@@ -111,3 +111,22 @@ main>section,main>header,main>footer,.inner,.stats,.stat,.row,.grid,.grid button
   background:#19334a;
   border-color:#58c7e6;
 }
+
+/* A TV shows the field enlarged by --scale. 17.4 px here is 26 px on a 1080p screen. */
+.tv{--small:17.4px}
+.tv.compact{--small:13.6px}
+.tv.compact main>header button{font-size:17.4px}
+.tv dialog{zoom:var(--scale)}
+.tv #party-setup{font-size:17.4px;width:680px;max-height:calc(94vh/var(--scale))}
+.tv #party-setup form{gap:14px}
+.tv #party-setup .change-note{font-size:17.4px}
+.tv dialog:not(#party-setup){max-height:calc(90vh/var(--scale))}
+.tv dialog:not(#party-setup) :is(p,li,td,th,button,small,b,label,div){font-size:max(17.4px,1em)}
+.tv #dice-stage:not([hidden]){--size:130px;font-size:27px}
+.tv .roll-card{width:330px}
+.tv .roll-value strong{font-size:44px}
+@media(min-width:821px){
+ #party-setup:has(.profile:nth-child(6)){width:min(94vw,960px)}
+ .tv #party-setup:has(.profile:nth-child(6)){width:1150px}
+ #party-setup .roster:has(.profile:nth-child(6)){grid-template-columns:repeat(2,minmax(0,1fr))}
+}

@@ -42,7 +42,7 @@
   --wash:9%;
 }
 * {box-sizing:border-box}
-[hidden],:is(#orders,#bar):empty {display:none}
+[hidden],:is(#orders,#bar):empty {display:none!important}
 body {
   margin:0;
   min-height:100vh;
@@ -277,4 +277,43 @@ dialog::backdrop,#party-setup::backdrop {background:#020819b8;backdrop-filter:bl
   #board td:nth-child(8) {grid-column:span 2;text-align:center}
   #board td:has(button) {grid-column:span 6}
   #board td button {width:100%}
+}
+
+@media(min-width:1600px) and (min-height:850px) {
+  main {width:97%;gap:8px;padding:8px 0}
+  .tv {
+    button,th,.previous,.moves p,.moves i,#hint,small,.quote small,#content td {font-size:17.4px}
+    .skyline {min-height:62px;padding-block:8px}
+    #bar {margin-top:6px}
+    .moves {gap:8px}
+    .moves>* {padding:7px 10px;gap:9px}
+    .moves p {line-height:1.16;margin-top:2px}
+    .art {width:58px}
+    td,th {padding:5px 6px}
+    td {font-size:19px}
+    td button {padding:5px 10px}
+    #go {font-size:20px;padding:9px 20px}
+    #month small {font-size:.7em}
+    .company b {max-width:230px}
+  }
+  /* Ten companies share the table, so the figures get the room and the labels tighten. */
+  body.tv:has(#board tr:nth-child(7)) {
+    main {gap:5px;padding:4px 0}
+    .skyline {min-height:44px;padding-block:4px}
+    #month {font-size:24px}
+    #bar {margin-top:3px}
+    .moves {gap:6px}
+    .moves>* {padding:4px 9px}
+    .moves p {font-size:16px;line-height:1.1;margin-top:0}
+    .art {width:46px}
+    #board :is(td,th) {padding-block:2px}
+    td button {padding-block:2px}
+    .badge {width:24px;height:24px;font-size:15px}
+    .quote {font-size:18px}
+    .quote small {display:inline;margin-left:6px}
+    .quote svg {height:20px}
+    .previous {line-height:1.05}
+    th,td button,.previous,.quote small,.previous small,#hint {font-size:16px}
+    .previous small {display:inline;margin-left:5px}
+  }
 }

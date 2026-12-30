@@ -197,6 +197,7 @@ function render(){
   el('progress').textContent=localize('@@answered@@')+' '+played.length+' / '+questions.length
   el('undo').disabled=!played.length||!!open
   save(match.data)
+  party.settle('.answer~.controls button,#board .primary,#board .category button:enabled')
   if(open?.until&&!open.revealed){
     clock=setInterval(tick,200)
     tick()

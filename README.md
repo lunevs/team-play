@@ -19,7 +19,7 @@ Team Play — статический сайт для командных игр �
 - **Каталог:** Next.js 16 со статическим экспортом, React 19, TypeScript, Zod.
 - **Игры:** автономные HTML/CSS/JS-страницы, использующие общий движок и контракт правил.
 - **Движок и данные:** детерминированная случайность, сценарные колоды, JSON Schema, сохранения в IndexedDB с резервом в localStorage.
-- **Проверки:** `node:test`, `fake-indexeddb`, эмуляция DOM в `node:vm`; Playwright и браузерные E2E пока не подключены.
+- **Проверки:** `node:test`, `fake-indexeddb`, эмуляция DOM в `node:vm`; браузерные проверки на Playwright в `e2e`.
 - **Поставка:** multi-stage Dockerfile, статическая раздача через Caddy, конфигурация Railway.
 
 ## Запуск через Docker
@@ -35,6 +35,7 @@ Team Play — статический сайт для командных игр �
 | Симуляция партий без браузера | `docker compose run --build --rm dev npm run simulate -- mars fortress business` |
 | Релизная сборка с проверками | `docker compose build web` |
 | Проверка релиза на http://localhost:8080 | `docker compose up --build web` |
+| Браузерные проверки пяти игр | `docker compose --profile e2e run --build --rm e2e` |
 | Остановка | `docker compose --profile production down` |
 
 Для симуляции можно зафиксировать seed: `docker compose run --build --rm -e SEED=153 dev npm run simulate -- mars fortress`. Публикация на Railway требует отдельного поручения.
@@ -50,6 +51,7 @@ Team Play — статический сайт для командных игр �
 - `packages/simulator` — запуск партий без интерфейса.
 - `games/<id>` — манифест, правила, сценарии, HTML-интерфейс, локали, графика и тема игры.
 - `tests` — автотесты движка, сценариев, сохранений, переводов и DOM-логики.
+- `e2e` — браузерные проверки: путь от каталога до финала, вёрстка, клавиатура и читаемость.
 - `backup` — неизменённые HTML-прототипы; в производственную сборку не входят.
 - `docs` — концепция и план разработки.
 

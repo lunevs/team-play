@@ -78,6 +78,50 @@ header nav{flex-wrap:wrap}
 [data-theme=dark] .bad {background:#702934}
 [data-theme=dark] :is(td,th) {border-color:var(--castle-edge)}
 [data-theme=dark] #party-setup :is(input,select) {background:#23324c;color:var(--castle-text)}
+[data-theme=dark] .shield {color:#302338}
+@media(min-width:821px) {
+  .compact #teams .name {gap:4px}
+  .compact #teams .delta {top:auto;bottom:0}
+  .compact #teams .name input {font-size:13px}
+  .compact #teams .name svg {width:25px;height:29px}
+  .compact #teams .score {font-size:14px;padding:2px 5px}
+  .compact #teams :is(.bubble,.result) {font-size:13px}
+  .out {font-size:14px}
+}
+@media(min-width:1101px) {
+  #teams .stat small,.compact #teams .stat small {font-size:13px}
+}
+@media(min-width:821px) and (max-height:820px) {
+  main {gap:7px;padding:5px 0}
+  .road svg {height:38px}
+  .scene,.compact #teams .scene {height:14vh}
+  .board,.compact #teams .board {padding:5px 9px 8px}
+  .paper {padding:7px 12px}
+  .card {padding:6px 9px;gap:3px}
+  .card svg {width:44px}
+  .final svg {width:54px}
+  .bubble svg {display:none}
+  .result strong {font-size:28px}
+}
+@media(min-width:1600px) and (min-height:850px) {
+  main {gap:8px;padding:6px 0;width:97%}
+  .road svg {height:38px}
+  .tv .scene,.tv.compact #teams .scene {height:105px}
+  .tv .board,.tv.compact #teams .board {padding:6px 10px 9px}
+  .tv .paper {padding:8px 13px}
+  .tv .card {padding:6px 9px;gap:3px}
+  .tv .card svg {width:46px}
+  .tv :is(header button,footer button,.shield,.title p,.out,.fx) {font-size:17.4px}
+  .tv.long-game .shield {font-size:16px}
+  .tv.compact .card :is(h3,.out) {font-size:17.4px}
+  .tv #teams .stat small,.tv #teams :is(.bubble,.result),.tv .delta {font-size:var(--small)}
+  .tv.compact #teams :is(.name input,.score) {font-size:13.4px}
+  .tv h1 {font-size:28px}
+  .tv header button {padding-inline:10px}
+  .tv .bubble svg {display:none}
+  .tv .result strong {font-size:30px}
+  .tv .go {font-size:22px;padding-block:5px}
+}
 </style><script src="rules.js"></script><script src="language.js"></script><script>
 function teamName(t){return t.customName?esc(t.name).replaceAll('@','&#64;'):esc(t.name)}
 
@@ -266,12 +310,6 @@ function teamCard(t,i,finished){
  ${finished||t.fallen?'':`<div class="choices">${Object.keys(LETTERS).map(k=>`<button class="choice ${t.choice===k?'selected':''}" aria-pressed="${t.choice===k}" ${choices.includes(k)?'':'disabled'} onclick="selectChoice(${i},'${k}')">${LETTERS[k]}</button>`).join('')}</div>`}</div>
  ${t.fallen?'<div class="stamp">@@fortressFallen@@</div>':''}</article>`;
 }
-function fit(){
- const board=document.querySelector('main');
- board.style.zoom=1;
- if(innerWidth>820)board.style.zoom=Math.min(1,(innerHeight-3)/board.offsetHeight);
-}
-window.addEventListener('resize',fit);
 function render(){
  if(!match)return
  party.paint(match.data)
@@ -290,7 +328,6 @@ function render(){
  const draw=live.length>1;
  $('mission').innerHTML=localize(`<div class="final">${live.length?svg(icons[4]):''}<h2>${!live.length?'@@bothFortressesFell@@':draw?'@@draw@@! '+live.map(teamName).join(', '):'⚑ @@winner@@ — '+teamName(live[0])+'!'}</h2></div>`);
  }else $('mission').innerHTML=localize(`<div class="title"><h2>${TURNS[r].title}</h2><p>${TURNS[r].desc}</p></div><div class="cards">${Object.keys(LETTERS).map(card).join('')}</div>`);
- fit();
       document.getElementById('tabs').innerHTML = localize(state.teams.map(t =>
         `<button type="button" class="tab ${t.id === state.tabTeamId ? 'active' : ''}" onclick="state.tabTeamId=${t.id};render()">${teamName(t)} (${score(t)}★)</button>`
       ).join(''));
@@ -322,6 +359,7 @@ function render(){
       document.getElementById('notes').innerHTML = localize(team.steps.length
         ? [...team.steps].reverse().map(s => `<div><strong>@@turn@@ ${s.turn} [${s.choice}]:</strong> ${esc(s.note)}</div>`).join('')
         : '<div>@@historyWillAppearAfterThe@@.</div>');
+      party.settle('#teams .choice:enabled',821)
     }
 
     mountMatch(gameModule,migrateFortress,(restored,write,fresh)=>{

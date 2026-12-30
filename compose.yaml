@@ -26,7 +26,7 @@ services:
         - action: rebuild
           path: ./package.json
   web:
-    profiles: [production]
+    profiles: [production, e2e]
     build:
       context: .
       target: production
@@ -34,3 +34,14 @@ services:
       PORT: ${PORT:-8080}
     ports:
       - "127.0.0.1:${PORT:-8080}:${PORT:-8080}"
+  e2e:
+    profiles: [e2e]
+    build: ./e2e
+    ipc: host
+    init: true
+    depends_on: [web]
+    environment:
+      BASE_URL: http://web:${PORT:-8080}
+      WORKERS: ${WORKERS:-4}
+    volumes:
+      - ./e2e/results:/e2e/results

@@ -228,6 +228,24 @@ test('business saves visible decisions, translates history and undoes a month',a
   assert.doesNotMatch(next.element('board').innerHTML,/polyline points=/)
 })
 
+test('Mars separates daily production from stocks and population in the resource table',()=>{
+  const app=openGame('mars',new Map([[languageKey,'ru']]))
+  app.run("Object.assign(game.s.teams[0],{m:850,p:115,e:75,w:60,f:120,b:['mine','farm','house'],site:3});render();book(0)")
+  const field=app.element('bases').innerHTML
+  assert.doesNotMatch(field,/class="check"/)
+  const rows=html=>Array.from(html.matchAll(/<tr[^>]*>(.*?)<\/tr>/gs),row=>
+    Array.from(row[1].matchAll(/<t[hd][^>]*>(.*?)<\/t[hd]>/gs),cell=>cell[1].replace(/<[^>]+>/g,'').trim()))
+  const table=field.match(/<table class="resources">.*?<\/table>/s)[0]
+  assert.deepEqual(rows(table),[
+    ['Ресурс','За день','Сейчас'],
+    ['Деньги','+250','850'],['Население','—','115'],['Энергия','−30','75'],
+    ['Вода','−25','60'],['Еда','+15','120']
+  ])
+  assert.match(app.element('page').innerHTML,/<th>Население<\/th>/)
+  const end=app.run('resourceTable(game.s.teams[0],game.s,null,true)')
+  assert.deepEqual(rows(end).slice(1).map(row=>row[1]),Array(5).fill('—'))
+})
+
 test('Mars offers the valley only on landing and stores surplus food',()=>{
   const app=openGame('mars',new Map())
   assert.match(app.element('mission').innerHTML,/Valle fértil/)

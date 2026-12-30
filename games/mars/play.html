@@ -52,12 +52,12 @@ header nav{flex-wrap:wrap}
 
 body {background:var(--screen);color:var(--white)}
 h1 {text-shadow:none}
-em,.head b,.grid small,.check b {color:var(--gold)}
-button,select,.stat,.brief aside,dialog,.event {background:var(--control);border:var(--control-border);color:var(--white)}
+em,.head b,.grid small {color:var(--gold)}
+button,select,.brief aside,dialog,.event {background:var(--control);border:var(--control-border);color:var(--white)}
 button,select {box-shadow:var(--shadow)}
 button:disabled {opacity:var(--disabled)}
 button:focus-visible,input:focus-visible {outline:2px solid var(--cyan)}
-#track span,.meter {background:var(--control);color:var(--text)}
+#track span {background:var(--control);color:var(--text)}
 #track .now {background:var(--cyan);color:var(--screen);box-shadow:var(--hud-glow)}
 #track .done {color:var(--green)}
 #mission {background:var(--hud);border:var(--hud-border);box-shadow:var(--hud-glow);backdrop-filter:blur(12px)}
@@ -67,20 +67,13 @@ button:focus-visible,input:focus-visible {outline:2px solid var(--cyan)}
 .row button {color:var(--text);--accent:var(--cyan)}
 .row button:hover {border-color:var(--accent)}
 .inner .row [aria-pressed=true] {background:var(--accent);border-color:var(--accent);color:var(--screen);box-shadow:var(--shadow)}
-.stat {--ink:var(--gold)}
-.stat:nth-child(2) {--ink:var(--white)}
-.stat:nth-child(3) {--ink:var(--gold)}
-.stat:nth-child(4) {--ink:var(--cyan)}
-.stat:nth-child(5) {--ink:var(--green)}
-.stat strong {color:var(--white);font-weight:700}
-.stat.alert {box-shadow:inset 0 0 0 2px var(--danger)}
 .neg {color:var(--danger)!important}
 .pos {color:var(--green)!important}
 #go {background:var(--finish);color:var(--screen);border-color:var(--gold);box-shadow:var(--finish-shadow)}
 </style><script src="rules.js"></script><script src="language.js"></script><script>
 function teamName(t){return t.customName?esc(t.name).replaceAll('@','&#64;'):esc(t.name)}
 
-const {productionDay,consumption,specialty,aidDays,income,scene,mechanic,illustration,ranges,buildings,rounds,info,ids,keys,labels,letters,colors,names,risk,odds,chance,demand,count,prod,checks,ready,score}=gameModule.view
+const {productionDay,consumption,specialty,aidDays,income,scene,mechanic,illustration,ranges,buildings,rounds,info,ids,keys,labels,letters,colors,names,risk,odds,chance,demand,count,prod,ready,score}=gameModule.view
 // UI
 const $=id=>document.getElementById(id),esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 let match,persist
@@ -171,22 +164,43 @@ function warnings(s){
  if(remaining===1)notices.push('🪙 @@warningAidLast@@');
  return notices.length?'<aside>'+notices.join('<br>')+'</aside>':'';
 }
-const sign=n=>n>0?'+'+n:String(n);
+const resourceIcons={
+ m:'<ellipse cx="9" cy="6" rx="7" ry="3"/><path d="M2 6v4c0 3.5 14 3.5 14 0V6M2 10v4c0 2 4 3 7 3"/><circle cx="16.5" cy="15.5" r="5"/>',
+ p:'<circle cx="9" cy="7" r="3.6"/><path d="M2 20v-2c0-6.5 14-6.5 14 0v2m0-16a3.5 3.5 0 0 1 0 7m2 3q4 1 4 6"/>',
+ e:'<path d="M14 2 4 14h7l-1 8 10-12h-7z" fill="currentColor" stroke-width="1"/>',
+ w:'<path d="M12 2C8 8 5 11 5 15a7 7 0 0 0 14 0c0-4-3-7-7-13z"/><path d="M9 15q.2 2.2 2.2 3"/>',
+ f:'<path d="M12 21v-4C12 11 9 9 2 9c0 5 3 8 10 8m0-4c0-6 3-9 10-9 0 6-4 9-10 9M7 21h10"/>'
+}
+const resources=['m','p',...keys]
+const resourceLabels=['@@money@@','@@populationLabel@@',...labels]
+const sign=n=>n>0?'+'+n:n<0?'−'+Math.abs(n):'0'
+function resourceTable(t,s,old,end){
+ const daily=productionDay(t)
+ const net={m:income(t,s)+daily.coins,...daily.net}
+ const output=prod(t)
+ const rows=resources.map((key,j)=>{
+  const rate=end?null:net[key]
+  const change=old?t[key]-old[key]:0
+  const alert=t[key]<0||key==='p'&&t.p<50||keys.includes(key)&&t[key]+rate<0
+  const detail=key==='p'?t.p+' @@of@@ 50':keys.includes(key)?output[key]+' @@of@@ '+consumption(t,key)+' @@perDay@@':''
+  return `<tr${detail?' title="'+detail+'"':''}>
+   <th scope="row"><svg aria-hidden="true" viewBox="0 0 24 24">${resourceIcons[key]}</svg>${resourceLabels[j]}</th>
+   <td class="${rate>0?'pos':rate<0?'neg':'neutral'}">${rate==null?'—':sign(rate)}</td>
+   <td class="${alert?'alert':''}">${t[key]}${change?`<b aria-hidden="true" class="delta ${change>0?'pos':'neg'}">${sign(change)}</b>`:''}</td>
+  </tr>`
+ }).join('')
+ return `<table class="resources">
+  <thead><tr><th scope="col">@@resourceLabel@@</th><th scope="col">@@dailyChange@@</th><th scope="col">@@currentValue@@</th></tr></thead>
+  <tbody>${rows}</tbody>
+ </table>`
+}
 function base(t,i,s){
- const p=s.picks[i],end=s.day===match.data.session.settings.rounds,q=prod(t),daily=productionDay(t),ok=checks(t),old=game.past.at(-1)?.teams[i];
+ const p=s.picks[i],end=s.day===match.data.session.settings.rounds,old=game.past.at(-1)?.teams[i];
  const effectFor=j=>j<3&&keys[j]===specialty[t.site<0?p.c:t.site]?['@@solarSite@@','@@iceSite@@','@@farmSite@@'][j]:buildings[j][3];
- const stats=['m','p',...keys].map((k,j)=>{
- const d=j>1?daily.net[k]:j===0?income(t,s)+daily.coins:0;
- const change=old?t[k]-old[k]:0;
- return `<div class="stat ${j>1&&t[k]+d<0||t[k]<0?'alert':''}"><small>${['@@money@@','@@populationLabel@@',...labels][j]}</small><strong>${t[k]}</strong>
- <small class="${d<0?'neg':'pos'}">${end?'':j===1?'':sign(d)+'/@@dayShort@@'}</small>
- ${change?`<b class="delta ${change>0?'pos':'neg'}">${sign(change)}</b>`:''}</div>`
- }).join('');
  return `<article style="--team:${party.design(match.data,i).light}">
  <div class="head"><span class="badge">${party.design(match.data,i).badge}</span><input aria-label="@@colonyName@@ ${i+1}" maxlength="23" value="${teamName(t)}" oninput="game.s.teams[${i}].customName=true;game.s.teams[${i}].name=this.value;save()"><b title="@@moneyPeople@@ × 20">★ ${score(t)}</b></div>
  ${landscape(t,i,p)}
- <div class="inner"><div class="panel"><div class="stats">${stats}</div></div>
- <div class="check">${ready(t)?'<b>★ @@selfSufficientBase@@</b>':ok.map((v,j)=>`<span class="${v?'pos':'neg'}" title="${j<3?q[keys[j]]+' @@of@@ '+consumption(t,keys[j])+' @@perDay@@':t.p+' @@of@@ 50'}">${v?'✓':'×'} ${[...labels,'@@populationLabel@@'][j]}</span>`).join('')}</div>
+ <div class="inner"><div class="panel">${resourceTable(t,s,old,end)}</div>
  ${s.day?`<div class="event" title="${esc(t.outcome)}">${t.roll?'🎲 '+t.roll+' '+t.outcome+' · ':t.rescue?t.outcome+' · ':t.outcome==='@@rescueCanceledDueToLow@@'?'@@rescueCanceled@@ · ':''}${t.event}</div>`:''}
  ${end?`<p>${ready(t)?'@@readyToLiveIndependently@@':'@@notEnoughProductionOrResidents@@'}</p>`:`
  <div class="row" style="grid-template-columns:repeat(${rounds[scene(s)][2].length},minmax(0,1fr))">${rounds[scene(s)][2].map((_,c)=>`<button aria-pressed="${p.c===c}" onclick="pick(${i},'c',${c})">${letters[c]}${risk[scene(s)]===c?' ⚄':''}</button>`).join('')}</div>
@@ -221,7 +235,7 @@ function book(n){
  <p>@@eachTeamRollsSeparatelyFor@@.</p>
  <p>@@afterProductionYouMayGet@@.</p>
  <p>@@jointRescuesSplitCostsAnd@@.</p>`:
- '<h2>@@missionLog@@</h2>'+(!s.day?'<p>@@entriesAppearAfterDayOne@@.</p>':'')+s.teams.map((t,i)=>`<h3>${teamName(t)}</h3><div class="scroll"><table><tr><th>@@dayLabel@@</th>${h.map(x=>'<th>'+x.day+'</th>').join('')}</tr>${['m','p',...keys].map((k,j)=>`<tr><th>${['@@money@@','@@residentsLabel@@',...labels][j]}</th>${h.map(x=>'<td>'+x.teams[i][k]+'</td>').join('')}</tr>`).join('')}</table></div>`).join('')+
+ '<h2>@@missionLog@@</h2>'+(!s.day?'<p>@@entriesAppearAfterDayOne@@.</p>':'')+s.teams.map((t,i)=>`<h3>${teamName(t)}</h3><div class="scroll"><table><tr><th>@@dayLabel@@</th>${h.map(x=>'<th>'+x.day+'</th>').join('')}</tr> ${resources.map((k,j)=>`<tr><th>${resourceLabels[j]}</th>${h.map(x=>'<td>'+x.teams[i][k]+'</td>').join('')}</tr>`).join('')}</table></div>`).join('')+
  h.slice(1).reverse().map(x=>`<h3>@@dayLabel@@ ${x.day} · ${rounds[scene(s,x.day-1)][0]}</h3>${x.teams.map((t,i)=>`<p>${teamName(t)} · ${t.action} · ${t.roll?'🎲 '+t.roll+' · ':''}${t.outcome} · ${buildings[ids.indexOf(h[x.day-1].picks[i].b)][1]} · ${t.event} · ★ ${score(t)}</p>`).join('')}`).join(''));
  if(n===2){
   const days=match.data.session.settings.rounds
@@ -231,12 +245,12 @@ function book(n){
 }
 </script>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#f8fbff;background:radial-gradient(ellipse at 50% 110%,#632d56,transparent 70%),radial-gradient(#80a5d94d 1px,transparent 1.5px) 0 0/43px 53px,#10132e;font:400 16px/1.23 Arial,sans-serif}main{width:97%;max-width:1700px;margin:auto;padding:14px 0;display:grid;gap:14px}header,footer,nav,#track,.brief,.head,.check,.item{display:flex;align-items:center;gap:10px}header,footer,.check{justify-content:space-between}h1,h2,p{margin:0}h1,h2,.head input,strong,#go{font-weight:700}h1{font-size:32px;letter-spacing:-1px;font-style:italic;text-shadow:0 4px #77466b}em{color:#ff9952}button,input,select{font:inherit;color:inherit}button,select{background:linear-gradient(#364775,#263561);border:2px solid #526292;border-radius:12px;padding:8px 12px;box-shadow:0 3px #090d22;cursor:pointer;font-weight:700}button:hover:enabled{filter:brightness(1.18);transform:translateY(-1px)}button:disabled{opacity:.5;cursor:default}button:active:enabled{transform:translateY(2px)}#track{gap:5px}#track span{display:grid;place-items:center;border-radius:50%;background:#2a3459;color:#a1b5e6;width:29px;height:29px;font-size:14px}#track .now{background:#ff9b52;color:#241733;box-shadow:0 0 0 3px #733c4b}#track .done{background:#23565e;color:#85ffea}
+*{box-sizing:border-box}body{margin:0;color:#f8fbff;background:radial-gradient(ellipse at 50% 110%,#632d56,transparent 70%),radial-gradient(#80a5d94d 1px,transparent 1.5px) 0 0/43px 53px,#10132e;font:400 16px/1.23 Arial,sans-serif}main{width:97%;max-width:1700px;margin:auto;padding:14px 0;display:grid;gap:14px}header,footer,nav,#track,.brief,.head,.item{display:flex;align-items:center;gap:10px}header,footer{justify-content:space-between}h1,h2,p{margin:0}h1,h2,.head input,strong,#go{font-weight:700}h1{font-size:32px;letter-spacing:-1px;font-style:italic;text-shadow:0 4px #77466b}em{color:#ff9952}button,input,select{font:inherit;color:inherit}button,select{background:linear-gradient(#364775,#263561);border:2px solid #526292;border-radius:12px;padding:8px 12px;box-shadow:0 3px #090d22;cursor:pointer;font-weight:700}button:hover:enabled{filter:brightness(1.18);transform:translateY(-1px)}button:disabled{opacity:.5;cursor:default}button:active:enabled{transform:translateY(2px)}#track{gap:5px}#track span{display:grid;place-items:center;border-radius:50%;background:#2a3459;color:#a1b5e6;width:29px;height:29px;font-size:14px}#track .now{background:#ff9b52;color:#241733;box-shadow:0 0 0 3px #733c4b}#track .done{background:#23565e;color:#85ffea}
 #mission,dialog{background:#212b50;border:2px solid #475682;border-radius:18px;padding:10px 14px}.robot{width:58px;flex:none}.brief{margin-bottom:8px}.brief p{color:#cbd7fc;font-size:15px}.brief aside{font-size:14px;margin-left:auto;color:#80eeff;background:#10233e;padding:9px 13px;border-radius:14px 14px 14px 2px}.options,.row,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.options>div{background:#374678;border:2px solid #50649a;border-radius:12px;padding:8px 12px}.options .risk{background:#503647;border-color:#ffb64c}.risk b{color:#ffdb80}.options small,.grid small{display:block;margin-top:3px;font-size:14px}.options small{color:#e0e8ff}
 #bases{display:grid;gap:15px}article{border-radius:20px;border:3px solid var(--team);background:#202848;overflow:hidden;box-shadow:0 5px #070c21}.head{background:var(--team);color:#122345;padding:6px 12px}.head input{flex:1;width:0;font-size:20px;background:none;border:0}.head b{background:#111c3e;color:#ffdb60;border-radius:18px;padding:5px 12px}.badge{font-size:26px}.land{height:clamp(112px,16vh,185px);position:relative;overflow:hidden;background:linear-gradient(#93457a,#ff9774 50%)}.land>*{position:absolute}.terrain{inset:0;width:100%;height:100%}.flag{left:13%;bottom:47%;width:7%;max-width:30px;text-align:center;font-size:clamp(10px,1.5vh,15px);line-height:1.1;color:#10132e;background:var(--team);border:2px solid #1d2547;transform:skewY(-8deg)}.flag:after{content:'';position:absolute;left:-2px;top:100%;height:27px;border-left:3px solid #1d2547}.unit{width:16%;height:44%}
 .unit .building{width:100%;height:100%;min-height:0;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 1px #44213288)}.dome{inset:1% 2% 5%;border:3px solid #96fffc;border-radius:60% 60% 10% 10%/100% 100% 10% 10%;background:#20d5ff28;box-shadow:inset 0 8px 18px #4eeaffaa}.ghost{opacity:.52;filter:brightness(1.5)}.land>b,.lander,.depart,.wreck{right:8%;top:3%;height:30%;font-size:28px}.wreck{transform:rotate(120deg);top:21%}.day2:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(170deg,#ffad4b55 0 5px,#ffbc6433 5px 14px)}.day3 b{color:#7affbd;text-shadow:0 0 12px lime}.day9{background:#501c52}.day9 b{color:#fff1a2;text-shadow:-60px -8px #ff9c39,-130px 2px #ff8142}.day6 b{filter:drop-shadow(0 0 10px cyan)}
-.inner{padding:9px;display:grid;gap:8px}.stat{position:relative}.stat.alert{box-shadow:inset 0 0 0 2px #ff5367}.check,.event,.hint{font-size:14px;text-align:center}.check{justify-content:space-around;gap:3px}.check b,.grid small{color:#ffd15e}.event{color:#fff2cd;background:#3a3659;padding:4px;border-radius:8px}.neg{color:#ff939e!important}.pos{color:#81f4c4!important}.hint{color:#cddbf8}.row,.grid{gap:7px}.row button{font-size:19px;padding:5px}.grid .building{object-fit:contain;filter:drop-shadow(0 2px 3px #0004)}.inner [aria-pressed=true]{border-color:var(--team);box-shadow:inset 0 0 0 2px var(--team);background:#101937}.row [aria-pressed=true]{background:var(--team);color:#121938}.row [aria-pressed=true]:before{content:'✓ '}.inner select{width:100%;padding:2px}#go{background:linear-gradient(#ffc054,#ff7629);border-color:#ffcf76;color:#371b2b;box-shadow:0 4px #a13935;font-size:21px;padding:10px 22px}dialog{color:white;width:min(94%,980px);max-height:85vh;padding:22px}dialog::backdrop{background:#080d25cc}.close{float:right}dialog p{margin:12px 0}.item .building{width:64px;height:64px;object-fit:contain;flex:none}.scroll{overflow:auto}table{width:100%;border-collapse:collapse}th,td{border:1px solid #56699a;padding:6px;text-align:center}
-.delta{display:none}.arrival .delta{display:block;position:absolute;left:15%;top:0;padding:4px 7px;border-radius:10px;background:#101634;animation:float 1.8s forwards}.arrival .latest,.arrival .person{animation:build .55s}.arrival .lander,.arrival .land>b,.arrival .wreck,.day0 .lander{animation:land .9s}.arrival .depart{animation:land 1s reverse forwards}.arrival .day2:after{animation:wind 1s}.arrival .robot{animation:build .6s}
+.inner{padding:9px;display:grid;gap:8px}.event,.hint{font-size:14px;text-align:center}.grid small{color:#ffd15e}.event{color:#fff2cd;background:#3a3659;padding:4px;border-radius:8px}.neg{color:#ff939e!important}.pos{color:#81f4c4!important}.hint{color:#cddbf8}.row,.grid{gap:7px}.row button{font-size:19px;padding:5px}.grid .building{object-fit:contain;filter:drop-shadow(0 2px 3px #0004)}.inner [aria-pressed=true]{border-color:var(--team);box-shadow:inset 0 0 0 2px var(--team);background:#101937}.row [aria-pressed=true]{background:var(--team);color:#121938}.row [aria-pressed=true]:before{content:'✓ '}.inner select{width:100%;padding:2px}#go{background:linear-gradient(#ffc054,#ff7629);border-color:#ffcf76;color:#371b2b;box-shadow:0 4px #a13935;font-size:21px;padding:10px 22px}dialog{color:white;width:min(94%,980px);max-height:85vh;padding:22px}dialog::backdrop{background:#080d25cc}.close{float:right}dialog p{margin:12px 0}.item .building{width:64px;height:64px;object-fit:contain;flex:none}.scroll{overflow:auto}table{width:100%;border-collapse:collapse}th,td{border:1px solid #56699a;padding:6px;text-align:center}
+.delta{display:none}.arrival .delta{display:block;position:absolute;right:80%;top:0;z-index:1;padding:2px 5px;border-radius:6px;background:var(--sheet);animation:float 1.8s forwards}.arrival .latest,.arrival .person{animation:build .55s}.arrival .lander,.arrival .land>b,.arrival .wreck,.day0 .lander{animation:land .9s}.arrival .depart{animation:land 1s reverse forwards}.arrival .day2:after{animation:wind 1s}.arrival .robot{animation:build .6s}
 @keyframes land{from{translate:25px -65px}to{translate:0 0}}@keyframes build{from{translate:0 28px;opacity:0}70%{translate:0 -6px}}@keyframes wind{to{background-position:220px 0}}@keyframes float{to{translate:0 -50px;opacity:0}}
 @media(max-width:1180px){body{font-size:14px}h1{font-size:26px}}
 @media(max-width:959px){
@@ -335,21 +349,6 @@ button,select,.brief aside,dialog,.event {background:var(--tile);border:var(--li
   background:linear-gradient(transparent,transparent 45%,var(--night));
 }
 #bases .terrain {filter:brightness(.72) saturate(.78)}
-#bases .stat {
-  display:grid;
-  justify-items:center;
-  align-content:start;
-  gap:2px;
-  padding:5px 2px;
-  border-radius:8px;
-  line-height:1.12;
-}
-#bases .stat strong {font-size:var(--value-size)}
-#bases .stat small {font-size:var(--detail-size);white-space:nowrap;color:var(--secondary)}
-#bases .stat small:nth-of-type(2) {font-weight:700}
-#bases .stat.alert {box-shadow:inset 0 0 0 2px var(--danger)}
-
-
 #bases .row button {font-size:16px;padding:5px}
 #bases .inner [aria-pressed=true] {background:color-mix(in srgb,var(--team) 22%,var(--card));color:var(--white);border-color:var(--team);box-shadow:inset 0 0 0 1px var(--team)}
 #go:disabled {opacity:.88;box-shadow:none}
@@ -411,7 +410,7 @@ body {
   font-variant-numeric:tabular-nums;
 }
 h1 {letter-spacing:-1.3px;text-shadow:none}
-em,.check b,#bases .grid small {color:var(--money)}
+em,#bases .grid small {color:var(--money)}
 #mission, #bases article, dialog {
   background:var(--glass);
   backdrop-filter:blur(18px);
@@ -450,17 +449,14 @@ em,.check b,#bases .grid small {color:var(--money)}
 #bases .terrain {filter:saturate(1.08) brightness(.94)}
 #bases .land {background:linear-gradient(175deg,var(--team),#ffad76 65%)}
 .land::before {background:linear-gradient(transparent 65%,#160f363d)}
-button,select,#track span,.brief aside,.event,#bases .stat {
+button,select,#track span,.brief aside,.event {
   border:1px solid var(--edge);
   background:var(--button);
   color:var(--type);
   box-shadow:inset 0 1px 0 #ffffff1a;
 }
-#bases .stat,.brief aside,.event {background:var(--surface)}
-#bases .stat strong {color:var(--money)}
-#bases .stat:nth-child(2) strong {color:var(--type)}
-#bases .stat:nth-child(4) strong {color:var(--focus)}
-#bases .stat:nth-child(5) strong,#track .done {color:var(--good)}
+.brief aside,.event {background:var(--surface)}
+#track .done {color:var(--good)}
 #track .now {color:var(--sky);background:var(--focus)}
 body .pos {color:var(--good)!important}
 body .neg {color:var(--bad)!important}
@@ -499,22 +495,53 @@ dialog,#party-setup {background:var(--sheet);color:var(--type)}
 /* Size labels and building controls to the actual width of each colony. */
 #bases article {
   --detail-size:14px;
-  --value-size:21px;
   --icon-size:40px;
 }
 /* Containment on the article or .inner would disable the shared row tracks. */
 #bases .head,#bases .panel {container-type:inline-size}
 #bases .head {padding:5px 7px;gap:5px}
 .compact #bases article {--detail-size:13px}
-.compact #bases .check {justify-content:center;column-gap:7px}
 #bases .head input {min-width:0;line-height:1.2;text-overflow:ellipsis;padding:0}
 #bases .head b {white-space:nowrap;font-size:var(--detail-size);padding:3px 8px}
 #bases .badge {font-size:20px}
 #bases .inner {padding:6px;gap:5px}
-#bases .stats {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-#bases .check,#bases .event,#bases .hint,#bases select {font-size:var(--detail-size);line-height:1.2}
-#bases .check {flex-wrap:wrap;gap:2px 6px;font-weight:700}
-#bases .check span {white-space:nowrap}
+.resources {
+  --inset:12px;
+  --pad:2px;
+  table-layout:fixed;
+  font-size:max(15px,var(--detail-size));
+  line-height:1.2;
+}
+.resources :is(th,td) {
+  border:0;
+  padding:var(--pad) var(--inset);
+  text-align:right;
+  font-weight:400;
+  white-space:nowrap;
+}
+.resources th:first-child {width:43%;text-align:left}
+.resources thead th {font-size:max(13px,calc(var(--detail-size) - 1px));padding-bottom:calc(var(--pad) + 3px)}
+.resources thead,.resources .neutral {color:var(--secondary)}
+.resources tbody tr {border-top:1px solid color-mix(in srgb,var(--secondary) 14%,transparent)}
+.resources svg {
+  width:1.13em;
+  height:1.13em;
+  margin-right:.6em;
+  vertical-align:-.2em;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.85;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  color:var(--money);
+}
+.resources tr:nth-child(2) svg {color:var(--secondary)}
+.resources tr:nth-child(4) svg {color:var(--focus)}
+.resources tr:nth-child(5) svg {color:var(--good)}
+.resources td {font-weight:700}
+.resources td:last-child {position:relative;font-size:1.067em}
+.resources .alert {color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+#bases .event,#bases .hint,#bases select {font-size:var(--detail-size);line-height:1.2}
 #bases .hint,#bases .event {display:grid;align-content:center;text-wrap:balance}
 #bases .grid button {
   position:relative;
@@ -564,27 +591,18 @@ dialog,#party-setup {background:var(--sheet);color:var(--type)}
   }
 }
 @container (max-width:387px) {
-  #bases .stats,#bases .grid {--value-size:18px;--icon-size:36px}
+  #bases .grid {--icon-size:36px}
   #bases .head input {font-size:17px}
-  #bases .stats {grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
-  #bases .stat {grid-column:span 2;padding-block:3px}
-  #bases .stat:nth-child(-n+2) {
-    grid-column:span 3;
-    grid-template-columns:1fr auto;
-    align-content:center;
-    align-items:center;
-    justify-items:start;
-    padding-inline:6px;
-  }
-  #bases .stat small:empty {display:none}
-  #bases .stat:nth-child(-n+2) strong {grid-row:1 / span 2;grid-column:2;align-self:center}
+  .resources {--inset:6px;--pad:1px;font-size:var(--detail-size)}
+  .resources svg {margin-right:.4em}
   #bases .grid {gap:5px}
 }
 @container (max-width:293px) {
   #bases .head input {font-size:15px}
   #bases .head b {padding:3px 5px}
   #bases .badge {font-size:16px}
-  #bases .stats,#bases .grid {--value-size:16px;--icon-size:32px}
+  .resources {--inset:3px}
+  #bases .grid {--icon-size:32px}
   #bases .grid button {padding-block:3px;letter-spacing:-.2px}
 }
 @container (max-width:264px) {
@@ -597,14 +615,13 @@ dialog,#party-setup {background:var(--sheet);color:var(--type)}
   #bases .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
   #bases .grid:not(:lang(ru)) button {flex-direction:column}
   #bases .grid:not(:lang(ru)) sup {bottom:auto;top:2px}
-  #bases .stat:nth-child(-n+2) {grid-template-columns:1fr;justify-items:center}
-  #bases .stat:nth-child(-n+2) strong {grid-area:auto}
+  .resources svg {display:none}
 }
 @media(min-width:960px) {
   /* Shared tracks keep decisions aligned even if only one event wraps. */
-  #bases {--rows:7}
-  #bases:has(.event) {--rows:8}
-  #bases:has(.inner>p) {--rows:6}
+  #bases {--rows:6}
+  #bases:has(.event) {--rows:7}
+  #bases:has(.inner>p) {--rows:5}
   #bases article,#bases .inner {display:grid;grid-template-rows:subgrid}
   #bases article {grid-row:span var(--rows);row-gap:0}
   #bases .inner {grid-row:span calc(var(--rows) - 2)}
@@ -624,7 +641,8 @@ dialog,#party-setup {background:var(--sheet);color:var(--type)}
   #bases .land {height:12vh}
   .compact #bases .land {height:9vh}
   #bases article {--icon-size:34px}
-  #bases .head,#bases .stat,#bases .row button,#bases .grid button {padding-block:3px}
+  .resources {--pad:1px;line-height:1.1}
+  #bases .head,#bases .row button,#bases .grid button {padding-block:3px}
 }
 @media(min-width:960px) and (max-height:680px) {
   .compact #bases article {--detail-size:14px}
@@ -634,6 +652,8 @@ dialog,#party-setup {background:var(--sheet);color:var(--type)}
 @media(min-width:1600px) and (min-height:850px) {
   main,.compact main {max-width:none;gap:6px;padding:4px 0}
   .tv.compact {--small:14px}
+  .tv .resources {--pad:0px;line-height:1.1}
+  .tv .resources thead th {font-size:var(--small)}
   .tv #mission {padding-block:6px}
   .tv .brief {margin-bottom:5px}
   .tv .brief aside {padding:5px 9px}
@@ -641,7 +661,7 @@ dialog,#party-setup {background:var(--sheet);color:var(--type)}
   .tv #bases article,.tv #bases .inner {--detail-size:var(--small);--icon-size:36px}
   .tv #bases .head b,.tv #mission .options b span {font-size:var(--small)}
   .tv #bases .inner {gap:5px;padding:6px}
-  .tv #bases .stat,.tv #bases .grid button {padding-block:3px}
+  .tv #bases .grid button {padding-block:3px}
   .tv #bases .land {height:78px}
   .tv #bases:has(article:nth-child(3):last-child) .land {height:66px}
   .tv #bases:has(article:nth-child(3):last-child) .inner {gap:4px;padding-block:4px}

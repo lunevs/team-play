@@ -9,15 +9,15 @@ import {createContext,runInContext} from 'node:vm'
 import {languages,detect,languageKey,locales} from '../packages/i18n/languages.ts'
 import {installLanguage} from '../packages/i18n/play.mjs'
 
-function openGame(id,storage,legacy=false,indexedDB){
+function openGame(id,storage,legacy=false,indexedDB,console){
   const elements={},listeners={}
-  const element=id=>elements[id]??={style:{},add(){},setAttribute(){},showModal(){}}
+  const element=id=>elements[id]??={style:{},add(){},setAttribute(){},showModal(){},append(...nodes){(this.children??=[]).push(...nodes)}}
   const context=createContext({
-    indexedDB,navigator:{languages:['es-MX']},innerWidth:640,addEventListener(type,fn){(listeners[type]??=[]).push(fn)},
+    indexedDB,console,clearInterval(){},setInterval(){},navigator:{languages:['es-MX']},innerWidth:640,addEventListener(type,fn){(listeners[type]??=[]).push(fn)},
     localStorage:{removeItem:k=>storage.delete(k),getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},
     NodeFilter:{},Option:class {},structuredClone,
     document:{documentElement:{},body:{classList:{toggle(){}}},
-      createTreeWalker:()=>({nextNode:()=>false}),getElementById:element,querySelector:id=>id==='#party-setup'?null:element(id)}
+      createTreeWalker:()=>({nextNode:()=>false}),createElement:()=>({}),getElementById:element,querySelector:id=>id==='#party-setup'?null:element(id)}
   })
   context.window=context
   const run=code=>runInContext(code,context)
@@ -237,3 +237,46 @@ test('Mars offers the valley only on landing and stores surplus food',()=>{
   assert.equal(app.run('game.s.teams[0].f'),120)
   assert.doesNotMatch(app.element('page').innerHTML,/Venta/)
 })
+
+for(const id of ['mars','fortress','business','island','easter']){
+  test(id+' lets players leave or replace a save from another version',async()=>{
+    modules[id]??=await loadGame(id)
+    const key='rollio.pending.'+id
+    for(const lang of locales){
+      const storage=new Map([[languageKey,lang]])
+      openGame(id,storage)
+      const old=JSON.parse(storage.get(key))
+      old.session.version='0.9.0'
+      old.preferences.muted=true
+      const saved=JSON.stringify(old)
+      storage.set(key,saved)
+
+      const app=openGame(id,storage,false,undefined,{error(){}})
+      const notice=app.element('storage-error')
+      const text=name=>app.run(`messages.${lang}.${name}`)
+      assert.equal(app.element('main').inert,true)
+      assert.equal(notice.hidden,false)
+      assert.equal(notice.textContent,text('restoreError'))
+      const [menu,restart]=notice.children
+      assert.deepEqual([menu.textContent,restart.textContent],['← '+text('mainMenu'),text('restartMatch')])
+      app.run("window.location={assign:url=>window.opened=url};window.confirm=question=>{window.asked=question;return false}")
+      menu.onclick()
+      assert.equal(app.run('opened'),'/')
+
+      restart.onclick()
+      assert.equal(app.run('asked'),text('replaceMatch'))
+      assert.equal(app.element('main').inert,true)
+      assert.equal(storage.get(key),saved)
+
+      app.run('window.confirm=()=>true')
+      restart.onclick()
+      assert.equal(app.element('main').inert,false)
+      assert.equal(notice.hidden,true)
+      const next=openGame(id,storage)
+      assert.equal(next.element('main').inert,false)
+      assert.equal(next.run('match.data.session.version'),modules[id].game.manifest.version)
+      assert.equal(next.run('match.data.session.turn'),0)
+      assert.equal(next.run('match.data.preferences.muted'),undefined)
+    }
+  })
+}

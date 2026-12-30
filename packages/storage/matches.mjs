@@ -49,15 +49,29 @@ export function matchStore(id, host=globalThis) {
   return {load,save}
 }
 
-// Keep the field inert until the first read. Never replace an incompatible save.
+// Keep the field inert until the first read. Replace an incompatible save only when the player asks.
 export function mountMatch(game, migrate, ready) {
   const store=matchStore(game.manifest.id)
   const board=document.querySelector('main')
+  const notice=document.getElementById('storage-error')
   board.inert=true
   const report=key=>{
-    const notice=document.getElementById('storage-error')
     notice.textContent=localize(key)
     notice.hidden=false
+  }
+  function start(match,fresh){
+    board.inert=false
+    return ready(match,data=>store.save(data).then(ok=>{
+      if(!ok)report('@@saveError@@')
+    }),fresh)
+  }
+  // The board and its menu stay inert, so the way out lives in the notice.
+  function offer(label,action){
+    const button=document.createElement('button')
+    button.type='button'
+    button.textContent=localize(label)
+    button.onclick=action
+    notice.append(button)
   }
   return store.load(saved=>{
     let match,old
@@ -69,11 +83,14 @@ export function mountMatch(game, migrate, ready) {
     } catch(error){
       console.error(error)
       report('@@restoreError@@')
+      offer('← @@mainMenu@@',()=>location.assign('/'))
+      offer('@@restartMatch@@',()=>{
+        if(!confirm(localize('@@replaceMatch@@')))return
+        notice.hidden=true
+        start(createMatch(game),true)
+      })
       return
     }
-    board.inert=false
-    ready(match,data=>store.save(data).then(ok=>{
-      if(!ok)report('@@saveError@@')
-    }),!saved&&!old)
+    start(match,!saved&&!old)
   })
 }

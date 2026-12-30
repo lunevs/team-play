@@ -81,6 +81,8 @@ main>section,main>header,main>footer,.inner,.stats,.stat,.row,.grid,.grid button
  .long-game .shield{width:24px;height:25px}
  #bases .stat small{overflow-wrap:anywhere}
 }
+#storage-error{padding:12px;background:#912c30;color:white}
+#storage-error button{margin:4px 0 4px 10px}
 .screen-notice{position:fixed;z-index:20;right:2vw;top:68px;max-width:min(380px,95vw);padding:14px 18px;border-radius:14px;background:#211d38;color:white;font:600 16px/1.4 system-ui;box-shadow:0 5px 20px #150e3477}
 
 #party-setup .theme-switch {

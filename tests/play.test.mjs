@@ -79,6 +79,7 @@ for(const id of ['mars','fortress']){
       const {turns}=simulate(modules[id].game,704)
       app.run('match.data.seed=704')
       for(let i=0;i<10;i++){
+        if(mars)assert.doesNotMatch(app.element('mission').innerHTML,/<aside\b/)
         app.run(mars?turn.replace('risk[game.s.day]','risk[scene(game.s)]'):
           `state.teams.forEach(t=>t.choice=${JSON.stringify(turns[i])}.find(c=>c.teamId===t.id)?.action??null);resolveTurn()`)
         const text=history(app)+app.element('mission').innerHTML+app.element(mars?'bases':'teams').innerHTML

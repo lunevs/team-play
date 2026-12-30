@@ -483,9 +483,5 @@
   "solarSite": "Solar plant +40 ⚡",
   "iceSite": "Extractor +40 💧",
   "farmSite": "Greenhouse +40 🌱",
-  "specialProduction": "Specialized buildings produce 40 units instead of 25. Surplus production goes into storage. Each mine consumes 5 power per day, even if it earns nothing.",
-  "warningShortage": "Current production cannot cover the next turn",
-  "warningConsumption": "Consumption exceeds production",
-  "warningAidTwo": "Earth aid ends after the next two turns",
-  "warningAidLast": "Last turn with Earth aid"
+  "specialProduction": "Specialized buildings produce 40 units instead of 25. Surplus production goes into storage. Each mine consumes 5 power per day, even if it earns nothing."
 }

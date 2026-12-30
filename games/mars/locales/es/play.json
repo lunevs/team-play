@@ -483,9 +483,5 @@
   "solarSite": "Planta solar +40 ⚡",
   "iceSite": "Extractor +40 💧",
   "farmSite": "Invernadero +40 🌱",
-  "specialProduction": "Cada edificio especializado produce 40 unidades en vez de 25. El excedente se añade a las reservas. Cada mina consume 5 de energía al día, aunque no genere ingresos.",
-  "warningShortage": "La producción actual no cubre el próximo turno",
-  "warningConsumption": "El consumo supera la producción",
-  "warningAidTwo": "La ayuda terrestre termina tras los próximos dos turnos",
-  "warningAidLast": "Último turno con ayuda terrestre"
+  "specialProduction": "Cada edificio especializado produce 40 unidades en vez de 25. El excedente se añade a las reservas. Cada mina consume 5 de energía al día, aunque no genere ingresos."
 }

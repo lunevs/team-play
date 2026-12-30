@@ -96,10 +96,10 @@ const mines=team=>team.b.filter(b=>b==='mine').length
 const mars={
   // Close every gap, then grow the population.
   settler:marsPlan('expected',({view,team,left})=>gap(view,team)??grow(view,team,left,'house')),
-  // Mines first, life support next, houses near the end.
+  // The three mines that pay first, life support next, then houses.
   miner:marsPlan('expected',({view,team,left,rounds})=>{
-    if(left>Math.max(6,rounds/2) && mines(team)<rounds/4)return 'mine'
-    return gap(view,team)??grow(view,team,left,left>4?'mine':'house')
+    if(left>Math.max(6,rounds/2) && mines(team)<Math.min(3,rounds/4))return 'mine'
+    return gap(view,team)??grow(view,team,left,left>4&&mines(team)<3?'mine':'house')
   }),
   // A shield, then growth, then one spare building of each kind.
   careful:marsPlan('careful',({view,team,left})=>{
@@ -272,8 +272,13 @@ function quizPlan(rate,steal=.3){
     const picked=open.map(q=>[rate(q)+random('pick:'+q.id)*.5,q]).sort((a,b)=>b[0]-a[0])[0][1]
     const rivals=session.position.teams.filter(t=>t.id!==teamId)
     let recipient='skip'
-    if(random('answer')<chances(picked.points))recipient=teamId
-    else if(random('steal')<steal)recipient=rivals[Math.floor(random('rival')*rivals.length)].id
+    // On the shared question either team may be the first to answer.
+    const first=game.view.shared(session.position)&&random('first')<.5?rivals[0].id:teamId
+    if(random('answer')<chances(picked.points))recipient=first
+    else if(random('steal')<steal){
+      const others=session.position.teams.filter(t=>t.id!==first)
+      recipient=others[Math.floor(random('rival')*others.length)].id
+    }
     return best(menu,c=>c.action===picked.id+'/'+recipient?1:0)
   }
 }

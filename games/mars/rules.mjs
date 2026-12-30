@@ -26,10 +26,12 @@ export function createRules(deck) {
     const rounds=s.schedule?.ids.length??s.route?.length??10
     return (s.day<aidDays(rounds)?100:0)+(demand(t)-20)*10
   }
+  // Every mine uses power, but only the first three pay. An upgrade counts as one more.
+  const PAID_MINES=3
   const count=(t,k)=>t.b.filter(x=>x===k).length;
   function prod(t){
    const n=k=>count(t,k)+(t.upgrade===k?1:0);
-   return {e:n('solar')*(t.site===0?40:25)+(t.tech===1?20:0),w:n('water')*(t.site===1?40:25)+(t.tech===0?20:0),f:n('farm')*(t.site===3?40:25)+t.food,m:n('mine')*(t.site===2?125:100)};
+   return {e:n('solar')*(t.site===0?40:25)+(t.tech===1?20:0),w:n('water')*(t.site===1?40:25)+(t.tech===0?20:0),f:n('farm')*(t.site===3?40:25)+t.food,m:Math.min(PAID_MINES,n('mine'))*(t.site===2?125:100)};
   }
   const specialty=['e','w',null,'f']
   const consumption=(t,k)=>demand(t)+(k==='e'?5*count(t,'mine'):0)

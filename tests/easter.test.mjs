@@ -37,6 +37,20 @@ test('the host can transfer points, skip and undo but cannot score a used questi
   assert.deepEqual(play(restored.data.session,'9/skip').position.teams.map(t=>t.score),[0,0,0])
 })
 
+test('only the last question of a two-team match is open to both teams',()=>{
+  const {shared}=game.view
+  for(const teams of [2,3]){
+    let s=game.create({teams,rounds:15})
+    for(let id=0;id<15;id++){
+      assert.equal(shared(s.position),teams===2&&id===14)
+      if(id===14)for(const t of s.position.teams)
+        assert.equal(play(s,'14/'+t.id).position.teams[t.id].score,t.score+50)
+      s=play(s,id+'/skip')
+    }
+    assert.equal(shared(s.position),false)
+  }
+})
+
 test('equal highest scores give all leaders a shared win',()=>{
   let s=game.create()
   for(let id=0;id<15;id++)s=play(s,id+'/'+Math.floor(id/5))

@@ -10,7 +10,7 @@ function month(ids){
  return game.advance(s,commands.reverse()).position.teams.map(t=>[t.cash/10,t.tech,t.staff,t.rep])
 }
 test('workbook monthly amounts and exclusive markets',()=>{
- assert.deepEqual(month('123456'),[[65,1,10,2],[66,1,13,1],[43,3,14,1],[45,1,18,2],[47,1,10,4],[50,1,7,0]])
+ assert.deepEqual(month('123456'),[[65,1,10,2],[66,1,13,1],[43,2,14,1],[45,1,18,2],[47,1,10,4],[50,1,7,0]])
  assert.deepEqual(month('1122').map(t=>t[0]),[60,60,61,61])
  assert.deepEqual(month('336')[2],[55,6,10,1])
  assert.deepEqual(month('555566')[5],[50,1,0,-3])

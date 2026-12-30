@@ -5,6 +5,8 @@ export const registry={
   chance:false,deltas:true,joint:{caravan:'A',beacon:'A',volley:'C'}
 }
 export function createRules(deck) {
+  const OPENING = { walls: 5, supplies: 5, energy: 5, spirit: 4 };
+  // Matches saved before the start was stored began with these values.
   const START = { walls: 10, supplies: 10, energy: 10, spirit: 5 };
   const LETTERS = { A: '@@choiceA@@', B: '@@choiceB@@', C: '@@choiceC@@' };
 
@@ -178,7 +180,7 @@ export function createRules(deck) {
   return {
    initial({teams,rounds=10}){
      const bonus=Math.round((rounds-10)/3)
-     const start={...START,supplies:START.supplies+bonus,energy:START.energy+bonus}
+     const start={...OPENING,supplies:OPENING.supplies+bonus,energy:OPENING.energy+bonus}
      return {turnIndex:0,start,teams:freshTeams(teams,start)}
    },
    turn:s=>s.turnIndex,actions:availableChoices,

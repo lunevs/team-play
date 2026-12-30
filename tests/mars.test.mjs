@@ -87,6 +87,16 @@ test('mines pay a fixed daily amount immediately, including after a legacy save'
   assert.equal(t.m,750)
 })
 
+test('only the first three mines pay, but every mine uses power',()=>{
+  const t=day(0).position.teams[0]
+  for(const [site,coins] of [[0,100],[2,125]])for(let mines=0;mines<=5;mines++){
+    const base={...t,site,b:Array(mines).fill('mine')}
+    assert.equal(prod(base).m,coins*Math.min(mines,3))
+    assert.equal(game.view.consumption(base,'e'),20+5*mines)
+    assert.equal(prod({...base,upgrade:'mine'}).m,coins*Math.min(mines+1,3))
+  }
+})
+
 test('dome blocks storms and meteors, reduces repair risk and cannot be duplicated',()=>{
   const next=play(day(4),['0/shield','0/house'],{die:0,event:.6,target:0})
   const [a,b]=next.position.teams

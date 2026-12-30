@@ -24,6 +24,9 @@ export function createRules(){
     }
   }
 
+  // Fifteen questions cannot be split between two teams, so both may answer the last one.
+  const shared=({teams,played})=>teams.length===2 && played.length===questions.length-1
+
   function actions(position){
     const available=position.open===null?questions.map(q=>q.id):[position.open.id]
     const recipients=['skip',...position.teams.map(t=>t.id)]
@@ -49,6 +52,6 @@ export function createRules(){
     commands:p=>p.open?.decision?[{teamId:p.teams.find(t=>t.active).id,action:p.open.decision}]:[],
     active:t=>t.active,eligible:()=>true,finished:()=>false,conflict:()=>null,
     score:t=>t.score,
-    view:{names,themes,questions,timers:[30,45,60]}
+    view:{names,themes,questions,timers:[30,45,60],shared}
   }
 }

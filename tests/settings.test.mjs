@@ -43,7 +43,7 @@ test('fortress alliance includes only matching active participants',async()=>{
   s.turnIndex=session.turn=2
   s.teams[4].fallen=true
   const next=game.advance(session,['A','C','A','A'].map((action,teamId)=>({teamId,action})))
-  assert.deepEqual(next.position.teams.map(t=>t.supplies),[13,10,13,13,10])
+  assert.deepEqual(next.position.teams.map(t=>t.supplies),[8,5,8,8,5])
 })
 
 test('a group cannot deadlock on two unaffordable joint volleys',async()=>{
@@ -59,12 +59,24 @@ test('a group cannot deadlock on two unaffordable joint volleys',async()=>{
 
 test('fortress starting stores scale equally and survive restoration',async()=>{
   const {game}=await loadGame('fortress')
-  for(const [rounds,stock] of [[10,10],[15,12],[20,13]]){
+  for(const [rounds,stock] of [[10,5],[15,7],[20,8]]){
     const match=createMatch(game,{seed:4,settings:{teams:5,rounds}})
     const {start,teams}=createMatch(game,{saved:structuredClone(match.data)}).data.session.position
-    assert.deepEqual(start,{walls:10,supplies:stock,energy:stock,spirit:5})
+    assert.deepEqual(start,{walls:5,supplies:stock,energy:stock,spirit:4})
     for(const team of teams)for(const key in start)assert.equal(team[key],start[key])
   }
+})
+
+test('a fortress match saved before the change keeps its own start',async()=>{
+  const {game}=await loadGame('fortress')
+  const {data}=createMatch(game,{seed:4,settings:{teams:2,rounds:10}})
+  const old={walls:10,supplies:10,energy:10,spirit:5}
+  Object.assign(data.session.position,{start:old,teams:data.session.position.teams.map(t=>({...t,...old}))})
+  const {position}=createMatch(game,{saved:structuredClone(data)}).data.session
+  assert.deepEqual(position.start,old)
+  assert.equal(position.teams[0].walls,10)
+  // Even older saves have no start field. The log then uses the original values.
+  assert.deepEqual(game.view.START,old)
 })
 
 test('fall, undo, solo defence, shared victory and total defeat with 2–5 teams',async()=>{

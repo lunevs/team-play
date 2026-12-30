@@ -18,6 +18,7 @@
     </nav>
   </header>
   <section id="scores"></section>
+  <p id="both" class="reference" hidden>@@lastQuestion@@</p>
   <section id="board"></section>
   <footer>
     <button id="undo" onclick="undo()">↶ @@undo@@</button>
@@ -34,7 +35,7 @@
 <script src="language.js"></script>
 <script>
 const el=id=>document.getElementById(id)
-const {themes,questions,timers}=gameModule.view
+const {themes,questions,timers,shared}=gameModule.view
 const answerTime=()=>match.data.preferences.answerTime??timers[0]
 const position=()=>match.data.session.position
 const name=t=>t.customName?t.name.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('@','&#64;'):t.name
@@ -52,16 +53,17 @@ function help(){
 }
 function historyLog(){
   const {teams,played}=position()
-  const rows=played.map(({id,asked,awarded})=>{
+  const rows=played.map(({id,asked,awarded},index)=>{
     const q=questions[id]
     const result=awarded===null?'@@skip@@':name(teams[awarded])+' +'+q.points
-    return `<article><b>${label(q)} · ${name(teams[asked])}</b>
+    const answering=shared({teams,played:played.slice(0,index)})?'@@bothTeams@@':name(teams[asked])
+    return `<article><b>${label(q)} · ${answering}</b>
       <p>${q.question}</p><p>${q.answer} ${q.reference}</p><strong>${result}</strong></article>`
   })
   popup('@@history@@',rows.reverse().join('')||'@@noLog@@')
 }
 function select(id){
-  if(position().open||match.phase()==='finished')return
+  if(position().open||shared(position())||match.phase()==='finished')return
   for(const t of position().teams)t.active=t.id===id
   render()
 }
@@ -174,9 +176,11 @@ function render(){
   party.paint(match.data)
   const {teams,played,open}=position()
   const {finished,winners}=gameModule.results(match.data.session)
+  const both=!finished&&!open?.expired&&shared(position())
+  el('both').hidden=!both||!!open?.revealed
   const scores=teams.map(t=>{
     const badge=party.design(match.data,t.id)
-    const selected=!finished&&t.active
+    const selected=!finished&&(t.active||both)
     return `<button style="--color:${badge.light};--deep:${badge.dark}" aria-pressed="${selected}"
       onclick="select(${t.id})" ${open||finished?'disabled':''}>
       <span>${badge.badge} ${name(t)}</span><b>${t.score}</b>

@@ -13,7 +13,7 @@ export function createRules(){
       switch(a){
         case '1':t.cash+=sales*(count(a)===1?15:10);t.rep++;break
         case '2':t.cash+=sales*(count(a)===1?16:11);t.staff+=3;break
-        case '3':t.cash-=7*sales;t.tech+=2;t.staff+=4;break
+        case '3':t.cash-=7*sales;t.tech++;t.staff+=4;break
         case '4':t.cash-=5*sales;t.staff+=8;t.rep++;break
         case '5':t.cash-=3*sales;t.rep+=spies?3:1;break
         case '6':

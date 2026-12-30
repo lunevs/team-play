@@ -55,22 +55,6 @@ main>section,main>header,main>footer,.inner,.stats,.stat,.row,.grid,.grid button
 @media(min-width:960px){
  main #bases{grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:10px}
  #bases article{min-width:0}
- .compact #bases .inner{padding:6px;gap:6px}
- .compact #bases .head{gap:4px;padding:5px 6px}
- .compact #bases .head input{font-size:15px;min-width:0;text-overflow:ellipsis}
- .compact #bases .head b{padding:4px 7px;font-size:14px;white-space:nowrap}
- .compact #bases .badge{font-size:21px}
- .compact #bases .land{height:clamp(90px,14vh,155px)}
- .compact #bases .stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
- .compact #bases .stat strong{font-size:16px;overflow-wrap:anywhere}
- .compact #bases .stat small{font-size:11px;line-height:1.12;overflow-wrap:anywhere}
- .compact #bases .stat small:first-child{font-size:0}
- .compact #bases .stat small:first-child::first-letter{font-size:17px}
- .compact #bases .row,.compact #bases .grid{gap:5px}
- .compact #bases .grid button{flex-direction:column;gap:0;font-size:12px;overflow-wrap:anywhere;padding:3px 1px}
- .compact #bases .grid svg{width:30px}
- .compact #bases .grid small{font-size:12px;margin-top:0}
- .compact #bases .check,.compact #bases .hint,.compact #bases .event{font-size:12px;flex-wrap:wrap}
  .compact main{padding:8px 0;gap:10px}
  .compact main>header button{font-size:14px;padding:7px}
 }

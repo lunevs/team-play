@@ -16,6 +16,11 @@ export function layout(page){
       return (el.parentElement&&!el.id?own(el.parentElement)+'>':'')+own(el)
     }
     const visible=el=>el.checkVisibility({opacityProperty:true,visibilityProperty:true})
+    // В Марсе события разной длины не должны сдвигать кнопки соседних команд.
+    if(innerWidth>=960)for(const selector of ['#bases .row','#bases .grid']){
+      const tops=[...root.querySelectorAll(selector)].filter(visible).map(el=>el.getBoundingClientRect().top)
+      if(tops.length>1&&Math.max(...tops)-Math.min(...tops)>1)add('misaligned',selector,tops.join(', '))
+    }
     const texts=[]
     const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT)
     while(walker.nextNode()){
@@ -132,7 +137,7 @@ export async function readability(page){
       if(!el.checkVisibility())continue
       if(el.matches('input:not([type=checkbox],[type=radio]),select'))measure(el,el.value,el.getBoundingClientRect())
       const after=getComputedStyle(el,'::after')
-      // Подписи ресурсов Марса выводятся через content:attr(title).
+      // Учитываем и подписи, которые добавляет CSS через content.
       if(/[\p{L}]{2}/u.test(after.content)&&after.content!=='none'&&after.content!=='normal')
         measure(el,after.content.replaceAll('"',''),el.getBoundingClientRect(),after,false)
     }

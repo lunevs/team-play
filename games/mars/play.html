@@ -184,20 +184,19 @@ function base(t,i,s){
  const stats=['m','p',...keys].map((k,j)=>{
  const d=j>1?daily.net[k]:j===0?income(t,s)+daily.coins:0;
  const change=old?t[k]-old[k]:0;
- return `<div class="stat ${j>1&&t[k]+d<0||t[k]<0?'alert':''}"><small title="${['@@money@@','@@populationLabel@@',...labels][j]}">${['🪙 @@money@@','👨‍🚀 @@populationLabel@@','⚡ @@powerLabel@@','💧 @@waterLabel@@','🌱 @@foodLabel@@'][j]}</small><strong>${t[k]}</strong>
- <div class="meter"><i style="width:${Math.max(0,Math.min(100,t[k]/[2000,200,150,150,150][j]*100))}%"></i></div>
+ return `<div class="stat ${j>1&&t[k]+d<0||t[k]<0?'alert':''}"><small>${['@@money@@','@@populationLabel@@',...labels][j]}</small><strong>${t[k]}</strong>
  <small class="${d<0?'neg':'pos'}">${end?'':j===1?'':sign(d)+'/@@dayShort@@'}</small>
  ${change?`<b class="delta ${change>0?'pos':'neg'}">${sign(change)}</b>`:''}</div>`
  }).join('');
  return `<article style="--team:${party.design(match.data,i).light}">
  <div class="head"><span class="badge">${party.design(match.data,i).badge}</span><input aria-label="@@colonyName@@ ${i+1}" maxlength="23" value="${teamName(t)}" oninput="game.s.teams[${i}].customName=true;game.s.teams[${i}].name=this.value;save()"><b title="@@moneyPeople@@ × 20">★ ${score(t)}</b></div>
  ${landscape(t,i,p)}
- <div class="inner"><div class="stats">${stats}</div>
+ <div class="inner"><div class="panel"><div class="stats">${stats}</div></div>
  <div class="check">${ready(t)?'<b>★ @@selfSufficientBase@@</b>':ok.map((v,j)=>`<span class="${v?'pos':'neg'}" title="${j<3?q[keys[j]]+' @@of@@ '+consumption(t,keys[j])+' @@perDay@@':t.p+' @@of@@ 50'}">${v?'✓':'×'} ${[...labels,'@@populationLabel@@'][j]}</span>`).join('')}</div>
  ${s.day?`<div class="event" title="${esc(t.outcome)}">${t.roll?'🎲 '+t.roll+' '+t.outcome+' · ':t.rescue?t.outcome+' · ':t.outcome==='@@rescueCanceledDueToLow@@'?'@@rescueCanceled@@ · ':''}${t.event}</div>`:''}
  ${end?`<p>${ready(t)?'@@readyToLiveIndependently@@':'@@notEnoughProductionOrResidents@@'}</p>`:`
  <div class="row" style="grid-template-columns:repeat(${rounds[scene(s)][2].length},minmax(0,1fr))">${rounds[scene(s)][2].map((_,c)=>`<button aria-pressed="${p.c===c}" onclick="pick(${i},'c',${c})">${letters[c]}${risk[scene(s)]===c?' ⚄':''}</button>`).join('')}</div>
- <div class="grid">${buildings.map(([k,title,cost,effect],j)=>`<button title="${title} · ${effectFor(j)}" aria-pressed="${p.b===k}" onclick="pick(${i},'b','${k}')" ${k==='shield'&&t.b.includes(k)?'disabled':''}>${buildingImage(k)}<span>${short[j]}<small>🪙 ${cost}</small></span>${count(t,k)?'<sup>'+count(t,k)+'</sup>':''}</button>`).join('')}</div>
+ <div class="panel"><div class="grid">${buildings.map(([k,title,cost,effect],j)=>`<button title="${title} · ${effectFor(j)}" aria-pressed="${p.b===k}" onclick="pick(${i},'b','${k}')" ${k==='shield'&&t.b.includes(k)?'disabled':''}>${buildingImage(k)}<span>${short[j]}<small>🪙 ${cost}</small></span>${count(t,k)?'<sup>'+count(t,k)+'</sup>':''}</button>`).join('')}</div></div>
  ${!end&&mechanic(scene(s))===8&&p.c===1?`<select aria-label="@@upgradeWhichBuilding@@" onchange="pick(${i},'u',this.value)"><option value="">@@upgradeWhichBuilding@@?</option>${ids.slice(0,4).filter(k=>t.b.includes(k)||k===p.b).map(k=>`<option value="${k}" ${k===p.u?'selected':''}>${short[ids.indexOf(k)]}</option>`).join('')}</select>`:`<div class="hint">${p.b?effectFor(ids.indexOf(p.b)):'@@chooseAnActionAndA@@'}</div>`}
  `}</div></article>`;
 }
@@ -213,7 +212,7 @@ function render(newDay=false){
  const winners=s.teams.filter(t=>result.winners.includes(t.id));
  const title=end?(winners.length?'🏆 '+winners.map(t=>teamName(t)).join(' @@and@@ '):'@@noColonyIsSelfSufficient@@'):rounds[r][0];
  $('mission').innerHTML=localize(`<div class="brief">${draw(2,'robot')}<div><h2>${end?'@@finish@@':'@@dayLabel@@ '+(s.day+1)} · ${title}</h2><p>${end?'@@finalScore@@ = @@scoreFormula@@ × 20':rounds[r][1]}</p></div>${warnings(s)}</div>
- ${end?'':`<div class="options ${s.day===0?'landing':''}">${rounds[r][2].map((name,j)=>`<div class="${j===risk[r]?'risk':''}"><b>${letters[j]} ${name}</b>${j===risk[r]?`<small>🎲 ${chance[r]} · ${ranges[r].map((label,i)=>label+': '+odds[r][i]).join(' · ')}</small>`:`<small>${info[r][j]}</small>`}</div>`).join('')}</div>`}</div>`);
+ ${end?'':`<div class="options ${s.day===0?'landing':''}">${rounds[r][2].map((name,j)=>`<div class="${j===risk[r]?'risk':''}"><b><span>${letters[j]}</span> ${name}</b>${j===risk[r]?`<small>🎲 ${chance[r]} · ${ranges[r].map((label,i)=>label+': '+odds[r][i]).join(' · ')}</small>`:`<small>${info[r][j]}</small>`}</div>`).join('')}</div>`}</div>`);
  $('bases').innerHTML=localize(s.teams.map((t,i)=>base(t,i,s)).join(''));
  $('go').hidden=end;$('go').disabled=!canAdvance();
  document.body.classList.toggle('arrival',newDay);
@@ -238,15 +237,26 @@ function book(n){
 }
 </script>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#f8fbff;background:radial-gradient(ellipse at 50% 110%,#632d56,transparent 70%),radial-gradient(#80a5d94d 1px,transparent 1.5px) 0 0/43px 53px,#10132e;font:600 16px/1.23 "Trebuchet MS",Arial,sans-serif}main{width:97%;max-width:1700px;margin:auto;padding:14px 0;display:grid;gap:14px}header,footer,nav,#track,.brief,.head,.check,.item{display:flex;align-items:center;gap:10px}header,footer,.check{justify-content:space-between}h1,h2,p{margin:0}h1,h2,.head input,strong,#go{font-family:"Arial Black",Arial,sans-serif;font-weight:1000}h1{font-size:32px;letter-spacing:-1px;font-style:italic;text-shadow:0 4px #77466b}em{color:#ff9952}button,input,select{font:inherit;color:inherit}button,select{background:linear-gradient(#364775,#263561);border:2px solid #526292;border-radius:12px;padding:8px 12px;box-shadow:0 3px #090d22;cursor:pointer;font-weight:800}button:hover:enabled{filter:brightness(1.18);transform:translateY(-1px)}button:disabled{opacity:.5;cursor:default}button:active:enabled{transform:translateY(2px)}#track{gap:5px}#track span{display:grid;place-items:center;border-radius:50%;background:#2a3459;color:#a1b5e6;width:29px;height:29px;font-size:14px}#track .now{background:#ff9b52;color:#241733;box-shadow:0 0 0 3px #733c4b}#track .done{background:#23565e;color:#85ffea}
+*{box-sizing:border-box}body{margin:0;color:#f8fbff;background:radial-gradient(ellipse at 50% 110%,#632d56,transparent 70%),radial-gradient(#80a5d94d 1px,transparent 1.5px) 0 0/43px 53px,#10132e;font:400 16px/1.23 Arial,sans-serif}main{width:97%;max-width:1700px;margin:auto;padding:14px 0;display:grid;gap:14px}header,footer,nav,#track,.brief,.head,.check,.item{display:flex;align-items:center;gap:10px}header,footer,.check{justify-content:space-between}h1,h2,p{margin:0}h1,h2,.head input,strong,#go{font-weight:700}h1{font-size:32px;letter-spacing:-1px;font-style:italic;text-shadow:0 4px #77466b}em{color:#ff9952}button,input,select{font:inherit;color:inherit}button,select{background:linear-gradient(#364775,#263561);border:2px solid #526292;border-radius:12px;padding:8px 12px;box-shadow:0 3px #090d22;cursor:pointer;font-weight:700}button:hover:enabled{filter:brightness(1.18);transform:translateY(-1px)}button:disabled{opacity:.5;cursor:default}button:active:enabled{transform:translateY(2px)}#track{gap:5px}#track span{display:grid;place-items:center;border-radius:50%;background:#2a3459;color:#a1b5e6;width:29px;height:29px;font-size:14px}#track .now{background:#ff9b52;color:#241733;box-shadow:0 0 0 3px #733c4b}#track .done{background:#23565e;color:#85ffea}
 #mission,dialog{background:#212b50;border:2px solid #475682;border-radius:18px;padding:10px 14px}.robot{width:58px;flex:none}.brief{margin-bottom:8px}.brief p{color:#cbd7fc;font-size:15px}.brief aside{font-size:14px;margin-left:auto;color:#80eeff;background:#10233e;padding:9px 13px;border-radius:14px 14px 14px 2px}.options,.row,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.options>div{background:#374678;border:2px solid #50649a;border-radius:12px;padding:8px 12px}.options .risk{background:#503647;border-color:#ffb64c}.risk b{color:#ffdb80}.options small,.grid small{display:block;margin-top:3px;font-size:14px}.options small{color:#e0e8ff}
 #bases{display:grid;gap:15px}article{border-radius:20px;border:3px solid var(--team);background:#202848;overflow:hidden;box-shadow:0 5px #070c21}.head{background:var(--team);color:#122345;padding:6px 12px}.head input{flex:1;width:0;font-size:20px;background:none;border:0}.head b{background:#111c3e;color:#ffdb60;border-radius:18px;padding:5px 12px}.badge{font-size:26px}.land{height:clamp(112px,16vh,185px);position:relative;overflow:hidden;background:linear-gradient(#93457a,#ff9774 50%)}.land>*{position:absolute}.terrain{inset:0;width:100%;height:100%}.ship{bottom:11%;left:1%;width:16%;height:73%}.flag{left:18%;bottom:35%;color:#10132e;background:var(--team);border:2px solid #1d2547;padding:0 5px;transform:skewY(-8deg)}.flag:after{content:'';position:absolute;left:-2px;top:100%;height:27px;border-left:3px solid #1d2547}.person{left:13%;height:30%;bottom:2%}.unit{width:16%;height:44%}
 .unit .building{width:100%;height:100%;min-height:0;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 1px #44213288)}.dome{inset:1% 2% 5%;border:3px solid #96fffc;border-radius:60% 60% 10% 10%/100% 100% 10% 10%;background:#20d5ff28;box-shadow:inset 0 8px 18px #4eeaffaa}.ghost{opacity:.52;filter:brightness(1.5)}.land>b,.lander,.depart,.wreck{right:8%;top:3%;height:30%;font-size:28px}.wreck{transform:rotate(120deg);top:21%}.day2:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(170deg,#ffad4b55 0 5px,#ffbc6433 5px 14px)}.day3 b{color:#7affbd;text-shadow:0 0 12px lime}.day9{background:#501c52}.day9 b{color:#fff1a2;text-shadow:-60px -8px #ff9c39,-130px 2px #ff8142}.day6 b{filter:drop-shadow(0 0 10px cyan)}
-.inner{padding:9px;display:grid;gap:8px}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.stat{position:relative;text-align:center;background:#151d39;padding:6px 0;border-radius:10px;--ink:#ffdb63}.stat:nth-child(2){--ink:#c1caff}.stat:nth-child(3){--ink:#ffb434}.stat:nth-child(4){--ink:#55cdff}.stat:nth-child(5){--ink:#76ee83}.stat small{font-size:12px;color:var(--ink);display:block}.stat strong{font-size:22px}.meter{height:4px;background:#343c61;margin:3px 8px;border-radius:5px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ink)}.stat.alert{box-shadow:inset 0 0 0 2px #ff5367}.check,.event,.hint{font-size:14px;text-align:center}.check{justify-content:space-around;gap:3px}.check b,.grid small{color:#ffd15e}.event{color:#fff2cd;background:#3a3659;padding:4px;border-radius:8px}.neg{color:#ff939e!important}.pos{color:#81f4c4!important}.hint{color:#cddbf8}.row,.grid{gap:7px}.row button{font-size:19px;padding:5px}.grid button{font-size:14px;display:flex;align-items:center;justify-content:center;gap:3px;padding:5px 2px;position:relative}.grid .building{width:44px;height:44px;object-fit:contain;flex:none;filter:drop-shadow(0 2px 3px #0004)}.grid sup{position:absolute;top:-5px;right:-3px;background:#121934;border-radius:50%;width:18px;line-height:18px;color:white}.inner [aria-pressed=true]{border-color:var(--team);box-shadow:inset 0 0 0 2px var(--team);background:#101937}.row [aria-pressed=true]{background:var(--team);color:#121938}.row [aria-pressed=true]:before{content:'✓ '}.inner select{width:100%;padding:2px}#go{background:linear-gradient(#ffc054,#ff7629);border-color:#ffcf76;color:#371b2b;box-shadow:0 4px #a13935;font-size:21px;padding:10px 22px}dialog{color:white;width:min(94%,980px);max-height:85vh;padding:22px}dialog::backdrop{background:#080d25cc}.close{float:right}dialog p{margin:12px 0}.item .building{width:64px;height:64px;object-fit:contain;flex:none}.scroll{overflow:auto}table{width:100%;border-collapse:collapse}th,td{border:1px solid #56699a;padding:6px;text-align:center}
+.inner{padding:9px;display:grid;gap:8px}.stat{position:relative}.stat.alert{box-shadow:inset 0 0 0 2px #ff5367}.check,.event,.hint{font-size:14px;text-align:center}.check{justify-content:space-around;gap:3px}.check b,.grid small{color:#ffd15e}.event{color:#fff2cd;background:#3a3659;padding:4px;border-radius:8px}.neg{color:#ff939e!important}.pos{color:#81f4c4!important}.hint{color:#cddbf8}.row,.grid{gap:7px}.row button{font-size:19px;padding:5px}.grid .building{object-fit:contain;filter:drop-shadow(0 2px 3px #0004)}.inner [aria-pressed=true]{border-color:var(--team);box-shadow:inset 0 0 0 2px var(--team);background:#101937}.row [aria-pressed=true]{background:var(--team);color:#121938}.row [aria-pressed=true]:before{content:'✓ '}.inner select{width:100%;padding:2px}#go{background:linear-gradient(#ffc054,#ff7629);border-color:#ffcf76;color:#371b2b;box-shadow:0 4px #a13935;font-size:21px;padding:10px 22px}dialog{color:white;width:min(94%,980px);max-height:85vh;padding:22px}dialog::backdrop{background:#080d25cc}.close{float:right}dialog p{margin:12px 0}.item .building{width:64px;height:64px;object-fit:contain;flex:none}.scroll{overflow:auto}table{width:100%;border-collapse:collapse}th,td{border:1px solid #56699a;padding:6px;text-align:center}
 .delta{display:none}.arrival .delta{display:block;position:absolute;left:15%;top:0;padding:4px 7px;border-radius:10px;background:#101634;animation:float 1.8s forwards}.arrival .latest,.arrival .person{animation:build .55s}.arrival .lander,.arrival .land>b,.arrival .wreck,.day0 .lander{animation:land .9s}.arrival .depart{animation:land 1s reverse forwards}.arrival .day2:after{animation:wind 1s}.arrival .robot{animation:build .6s}
 @keyframes land{from{translate:25px -65px}to{translate:0 0}}@keyframes build{from{translate:0 28px;opacity:0}70%{translate:0 -6px}}@keyframes wind{to{background-position:220px 0}}@keyframes float{to{translate:0 -50px;opacity:0}}
-@media(max-width:1180px){body{font-size:14px}h1{font-size:26px}#track span{width:22px;height:22px}.grid button,.stat small{font-size:12px}.brief aside{max-width:25%}.check{font-size:12px}.head input{font-size:17px}.grid small{font-size:12px}.grid button{flex-direction:column}.stat strong{font-size:18px}}
-@media(max-width:959px){header,footer,.brief,nav{flex-wrap:wrap}#bases,.options{grid-template-columns:1fr}.brief aside{max-width:100%;margin:0}.grid button{flex-direction:row}#track{order:3}.land{height:145px}#go{width:100%}button{padding:7px}.inner{padding:6px}main{max-width:640px}.stats small{font-size:11px}.check{font-size:11px}.stat strong{font-size:16px}nav{gap:5px}}
+@media(max-width:1180px){body{font-size:14px}h1{font-size:26px}}
+@media(max-width:959px){
+  header,footer,.brief,nav{flex-wrap:wrap}
+  #bases,.options{grid-template-columns:1fr}
+  .brief aside{width:100%;margin:0}
+  .brief>div{flex:1;min-width:0}
+  #track{order:3}
+  .land{height:145px}
+  #go{width:100%}
+  button{padding:7px}
+  main{max-width:640px}
+  nav{gap:5px;justify-content:center}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.arrival .delta{display:none}}
 .mood{display:none;left:14%;bottom:27%;font-size:22px}.arrival .mood{display:block;animation:float 1.6s forwards}.land .sos{font-size:14px;color:#fff;text-shadow:0 2px #471526}.day7:after{content:'●';position:absolute;right:6%;top:12%;color:#46304a;opacity:.65;text-shadow:5px -10px 4px #342338,12px -20px 6px #1a1634}.day3 b{top:24%;right:45%;font-size:20px}.arrival .event{animation:reveal .7s}.arrival .day9 b{animation:meteor .85s}.arrival .day6 b{animation:blink .22s 3}
 @keyframes meteor{from{translate:55px -40px}to{translate:0 0}}@keyframes blink{50%{opacity:.4}}@keyframes reveal{from{background:#c26335;transform:scale(.95)}}
@@ -261,7 +271,6 @@ function book(n){
   position:relative;
   display:flex;
   flex-direction:column;
-  justify-content:center;
   min-height:62px;
   padding:7px 9px 7px 38px;
   background:var(--option);
@@ -275,20 +284,25 @@ function book(n){
 #mission .options b {
   display:block;
   color:var(--white);
-  font:700 15px/18px Arial,sans-serif;
+  font-size:15px;
+  line-height:1.2;
 }
-#mission .options b::first-letter {
-  float:left;
-  margin-left:-30px;
-  padding:0 6px;
-  font:700 15px/23px monospace;
+#mission .options b span {
+  position:absolute;
+  left:7px;
+  display:grid;
+  place-items:center;
+  width:24px;
+  height:24px;
+  font-size:14px;
   color:var(--accent);
   border:1px solid currentColor;
   border-radius:50%;
 }
 #mission .options small {
-  margin-top:1px;
-  font:500 13px/1.2 Arial,sans-serif;
+  margin-top:3px;
+  font-size:14px;
+  line-height:1.2;
   color:var(--white);
 }
 
@@ -298,7 +312,7 @@ em,.head b,.grid small {color:var(--gold)}
 button,select,.brief aside,dialog,.event {background:var(--tile);border:var(--line);border-radius:9px;color:var(--white)}
 #mission {background:var(--banner);border:2px solid var(--hud-accent);box-shadow:var(--shine);border-radius:15px;padding:9px 11px}
 .brief p,.hint {color:var(--muted)}
-.brief aside {background:var(--night);font:500 13px/1.18 Arial,sans-serif}
+.brief aside {background:var(--night);font-size:14px;line-height:1.22}
 .robot {width:45px}
 #track span {background:var(--tile);color:var(--muted);width:20px;height:20px;font-size:12px}
 #track .now {background:var(--cyan);color:var(--screen);box-shadow:var(--shine)}
@@ -323,30 +337,21 @@ button,select,.brief aside,dialog,.event {background:var(--tile);border:var(--li
   background:linear-gradient(transparent,transparent 45%,var(--night));
 }
 #bases .terrain {filter:brightness(.72) saturate(.78)}
-#bases .stats {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
 #bases .stat {
-  grid-column:span 2;
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  padding:5px;
-  background:var(--tile);
-  border:var(--line);
-  border-radius:7px;
+  display:grid;
+  justify-items:center;
+  align-content:start;
+  gap:2px;
+  padding:5px 2px;
+  border-radius:8px;
+  line-height:1.12;
 }
-#bases .stat:nth-child(-n+2) {grid-column:span 3}
-#bases .stat strong {color:var(--ink);font-weight:700;line-height:1.05}
-#bases .stat:nth-child(2) strong {color:var(--white)}
-body #bases .stats .stat small:first-child {font-size:0;color:var(--text)}
-body #bases .stats .stat small:first-child::first-letter {font-size:0}
-#bases .stat small:first-child::after {content:attr(title);font:500 12px/1 Arial,sans-serif}
-#bases .meter {display:none}
-#bases .stat small:nth-of-type(2) {text-align:left;width:100%;font-weight:700}
+#bases .stat strong {font-size:var(--value-size)}
+#bases .stat small {font-size:var(--detail-size);white-space:nowrap;color:var(--secondary)}
+#bases .stat small:nth-of-type(2) {font-weight:700}
 #bases .stat.alert {box-shadow:inset 0 0 0 2px var(--danger)}
 
 
-#bases .grid button {flex-direction:column;gap:0}
 #bases .row button {font-size:16px;padding:5px}
 #bases .inner [aria-pressed=true] {background:color-mix(in srgb,var(--team) 22%,var(--card));color:var(--white);border-color:var(--team);box-shadow:inset 0 0 0 1px var(--team)}
 #go:disabled {opacity:.88;box-shadow:none}
@@ -355,13 +360,7 @@ body #bases .stats .stat small:first-child::first-letter {font-size:0}
   main,.compact main {width:98%;padding:6px 0;gap:9px}
   #track {gap:3px}
   header button,footer button {padding:7px 9px;font-size:14px}
-  .compact #bases .stats {grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
-  .compact #bases .stat small:first-child::after {font-size:10px}
-  .compact #bases .stat strong {font-size:14px}
-  .compact #bases .stat {padding:4px}
-
-  .compact #bases .head b {font-size:12px;padding:3px 6px}
-  .compact #bases .badge {font-size:16px}
+  header nav {gap:6px}
 }
 
 :root {
@@ -411,7 +410,7 @@ body {
   background:radial-gradient(ellipse at 12% 0%,var(--aurora),transparent 50%),
     radial-gradient(ellipse at 95% 85%,var(--horizon),transparent 54%),var(--sky);
   background-attachment:fixed;
-  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;
 }
 h1 {letter-spacing:-1.3px;text-shadow:none}
 em,.check b,#bases .grid small {color:var(--money)}
@@ -434,8 +433,7 @@ em,.check b,#bases .grid small {color:var(--money)}
   border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);
   box-shadow:inset 0 1px 0 #ffffff12;
 }
-#mission .options b,#bases .stat small:first-child::after {color:var(--type)}
-#mission .options b::first-letter {background:transparent}
+#mission .options b {color:var(--type)}
 #bases article {
   --identity:color-mix(in srgb,var(--team) 85%,var(--team-base));
   --aura:color-mix(in srgb,var(--team) 24%,transparent);
@@ -479,6 +477,18 @@ body .neg {color:var(--bad)!important}
   box-shadow:inset 0 0 0 1px var(--identity),0 0 11px var(--aura);
 }
 #go {background:linear-gradient(120deg,#ffe484,#ffad37);color:#241601;box-shadow:0 4px 17px #ffa62355}
+/* The fullscreen glyph is missing from some system fonts. */
+:root:not(:fullscreen) #screen-mode {font-size:0;padding:8px}
+:root:not(:fullscreen) #screen-mode::after {
+  content:"";
+  display:block;
+  width:15px;
+  height:15px;
+  border:2px solid currentColor;
+  mask:linear-gradient(to right,#000 35%,transparent 35% 65%,#000 65%),
+    linear-gradient(#000 35%,transparent 35% 65%,#000 65%);
+  mask-composite:intersect;
+}
 dialog,#party-setup {background:var(--sheet);color:var(--type)}
 #party-setup input,#party-setup select {background:var(--surface);color:var(--type);border-color:var(--edge)}
 #party-setup .theme-switch {display:flex;gap:5px;background:var(--surface);padding:4px;border-radius:13px}
@@ -488,72 +498,165 @@ dialog,#party-setup {background:var(--sheet);color:var(--type)}
 /* Dense field: every label stays legible when five bases share a small screen. */
 :root[data-theme=light] {--good:#005f3d;--bad:#981b38}
 [data-theme=light] #track .done {background:#c5ecdb;color:#00543a}
-@media(min-width:960px) {
-  #bases .land,.compact #bases .land {height:clamp(58px,13vh,150px)}
-  #bases .inner,.compact #bases .inner {gap:5px;padding:6px}
-  .brief aside {font-size:14px}
-  #track span {width:23px;height:23px;font-size:14px}
-  .long-game #track span {width:21px;height:21px;font-size:13px}
-  #bases .stat small:nth-of-type(2),#bases .stat small:first-child::after {font-size:13px}
-  #bases .grid button {flex-direction:row;gap:6px;text-align:left;line-height:1.12}
-  #bases .grid .building {width:38px;height:38px}
-  #bases .grid sup {font-size:13px;top:0;right:auto;left:0;text-align:center}
-  #mission .options small {font-size:14px}
-  .compact #bases .grid button,.compact #bases .grid small,.compact #bases .check,.compact #bases .hint,
-  .compact #bases .event,.compact #bases .head b {font-size:13px}
-  .compact #bases .check {gap:0 8px;line-height:1.15}
-  .compact #bases .stats {grid-template-columns:repeat(24,minmax(0,1fr))}
-  .compact #bases .stat:nth-child(-n+2) {grid-column:span 12}
-  .compact #bases .stat:nth-child(3) {grid-column:span 9}
-  .compact #bases .stat:nth-child(4) {grid-column:span 7}
-  .compact #bases .stat:nth-child(5) {grid-column:span 8}
-  .compact #bases .stat {padding-inline:3px}
-  .compact #bases .grid button {
-    text-align:center;
-    padding-inline:1px;
-    letter-spacing:-.3px;
+/* Size labels and building controls to the actual width of each colony. */
+#bases article {
+  --detail-size:14px;
+  --value-size:21px;
+  --icon-size:40px;
+}
+/* Containment on the article or .inner would disable the shared row tracks. */
+#bases .head,#bases .panel {container-type:inline-size}
+#bases .head {padding:5px 7px;gap:5px}
+.compact #bases article {--detail-size:13px}
+.compact #bases .check {justify-content:center;column-gap:7px}
+#bases .head input {min-width:0;line-height:1.2;text-overflow:ellipsis;padding:0}
+#bases .head b {white-space:nowrap;font-size:var(--detail-size);padding:3px 8px}
+#bases .badge {font-size:20px}
+#bases .inner {padding:6px;gap:5px}
+#bases .stats {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#bases .check,#bases .event,#bases .hint,#bases select {font-size:var(--detail-size);line-height:1.2}
+#bases .check {flex-wrap:wrap;gap:2px 6px;font-weight:700}
+#bases .check span {white-space:nowrap}
+#bases .hint,#bases .event {display:grid;align-content:center;text-wrap:balance}
+#bases .grid button {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  padding:4px 1px;
+  font-size:var(--detail-size);
+  line-height:1.15;
+}
+#bases .grid .building {width:var(--icon-size);height:var(--icon-size);flex:none}
+#bases .grid small {font-size:inherit;line-height:1.15;white-space:nowrap;margin-top:1px}
+#bases .grid sup {
+  position:absolute;
+  top:2px;
+  right:2px;
+  min-width:1.4em;
+  padding:0 .2em;
+  line-height:1.4;
+  border-radius:1em;
+  font-size:inherit;
+  text-align:center;
+  background:var(--surface);
+  color:var(--type);
+}
+@container (min-width:388px) and (max-width:497px) {
+  .tv #bases .grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+}
+@container (min-width:388px) {
+  .tv #bases .grid button>span {min-width:5.8em}
+  .tv #bases .grid button {
+    flex-direction:row;
+    gap:6px;
+    text-align:left;
+    padding-inline:4px 1.6em;
   }
-  .compact #bases .grid button>span {min-width:0}
-  .compact #bases .grid .building {width:34px;height:34px}
-  .compact #bases .stat small:first-child::after,.compact #bases .stat small:nth-of-type(2) {font-size:13px}
+}
+@container (min-width:498px) {
+  #bases .grid button>span {min-width:5.8em}
+  #bases .grid button {
+    flex-direction:row;
+    gap:7px;
+    text-align:left;
+    padding:5px 1.6em 5px 4px;
+  }
+}
+@container (max-width:387px) {
+  #bases .stats,#bases .grid {--value-size:18px;--icon-size:36px}
+  #bases .head input {font-size:17px}
+  #bases .stats {grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  #bases .stat {grid-column:span 2;padding-block:3px}
+  #bases .stat:nth-child(-n+2) {
+    grid-column:span 3;
+    grid-template-columns:1fr auto;
+    align-content:center;
+    align-items:center;
+    justify-items:start;
+    padding-inline:6px;
+  }
+  #bases .stat small:empty {display:none}
+  #bases .stat:nth-child(-n+2) strong {grid-row:1 / span 2;grid-column:2;align-self:center}
+  #bases .grid {gap:5px}
+}
+@container (max-width:293px) {
+  #bases .head input {font-size:15px}
+  #bases .head b {padding:3px 5px}
+  #bases .badge {font-size:16px}
+  #bases .stats,#bases .grid {--value-size:16px;--icon-size:32px}
+  #bases .grid button {padding-block:3px;letter-spacing:-.2px}
+}
+@container (max-width:264px) {
+  #bases .grid:not(:lang(ru)) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #bases .grid:not(:lang(ru)) button {flex-direction:row;gap:2px;padding:4px 1px}
+  #bases .grid:not(:lang(ru)) .building {width:28px;height:28px}
+  #bases .grid:not(:lang(ru)) sup {top:auto;bottom:1px;right:1px}
+}
+@container (max-width:222px) {
+  #bases .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #bases .grid:not(:lang(ru)) button {flex-direction:column}
+  #bases .grid:not(:lang(ru)) sup {bottom:auto;top:2px}
+  #bases .stat:nth-child(-n+2) {grid-template-columns:1fr;justify-items:center}
+  #bases .stat:nth-child(-n+2) strong {grid-area:auto}
+}
+@media(min-width:960px) {
+  /* Shared tracks keep decisions aligned even if only one event wraps. */
+  #bases {--rows:7}
+  #bases:has(.event) {--rows:8}
+  #bases:has(.inner>p) {--rows:6}
+  #bases article,#bases .inner {display:grid;grid-template-rows:subgrid}
+  #bases article {grid-row:span var(--rows);row-gap:0}
+  #bases .inner {grid-row:span calc(var(--rows) - 2)}
+  #bases .land {height:clamp(70px,13vh,150px)}
+  #track span {width:23px;height:23px;font-size:14px;font-weight:700}
+  .long-game #track span {width:21px;height:21px;font-size:13px}
+}
+@media(max-width:1220px), (min-width:1600px) and (min-height:850px) {
+  .long-game #track {display:grid;grid-template-columns:repeat(10,auto);gap:3px}
 }
 @media(min-width:960px) and (max-height:820px) {
   main,.compact main {gap:6px;padding:4px 0}
   #mission {padding:6px 9px}
   .brief {margin-bottom:5px}
   .robot {width:36px}
-  #mission .options>div {min-height:0;padding-block:4px}
+  #mission .options>div {min-height:0;padding-block:6px}
   #bases .land {height:12vh}
   .compact #bases .land {height:9vh}
-  #bases .head,.compact #bases .head {padding-block:3px}
-  #bases .stat {padding:2px 5px}
-  #bases .row button,#bases .grid button {padding-block:3px}
-  #bases .grid .building {width:34px;height:34px}
+  #bases article {--icon-size:34px}
+  #bases .head,#bases .stat,#bases .row button,#bases .grid button {padding-block:3px}
+}
+@media(min-width:960px) and (max-height:680px) {
+  .compact #bases article {--detail-size:14px}
+  .compact .brief aside {columns:2;column-gap:12px;width:68%;padding:5px 8px}
+  .compact #bases .inner {gap:4px}
 }
 @media(min-width:1600px) and (min-height:850px) {
-  main,.compact main {max-width:none;gap:7px;padding:5px 0}
-  body.tv #bases .land {height:78px}
-  .tv:not(.compact) #bases .stats {grid-template-columns:1.1fr 1.3fr 1.2fr 1fr 1.1fr}
-  .tv:not(.compact) #bases .stat {grid-column:span 1}
+  main,.compact main {max-width:none;gap:6px;padding:4px 0}
+  .tv.compact {--small:14px}
+  .tv #mission {padding-block:6px}
+  .tv .brief {margin-bottom:5px}
+  .tv .brief aside {padding:5px 9px}
+  .tv #bases .head {padding-block:3px}
+  .tv #bases article,.tv #bases .inner {--detail-size:var(--small);--icon-size:36px}
+  .tv #bases .head b,.tv #mission .options b span {font-size:var(--small)}
+  .tv #bases .inner {gap:5px;padding:6px}
+  .tv #bases .stat,.tv #bases .grid button {padding-block:3px}
+  .tv #bases .land {height:78px}
+  .tv #bases:has(article:nth-child(3):last-child) .land {height:66px}
+  .tv #bases:has(article:nth-child(3):last-child) .inner {gap:4px;padding-block:4px}
+  .tv #bases:has(article:nth-child(3):last-child) .grid button {padding-block:1px;line-height:1.05}
+  .tv #bases:has(article:nth-child(3):last-child) .grid small {line-height:1.05;margin:0}
+  .tv.compact #bases .land {height:66px}
   .tv header button,.tv footer button,.tv .brief p,.tv #mission .options :is(b,small),
   .tv #track span,.tv .brief aside {font-size:17.4px}
   .tv #track span {width:27px;height:27px}
-  .tv.long-game #track span {width:24px;font-size:16px}
+  .tv.long-game #track span {width:23px;height:23px;font-size:var(--small)}
   .tv #go {font-size:21px}
-  .tv #mission .options b {line-height:1.2}
-  .tv #mission .options>div {min-height:0;padding-block:5px}
-  .tv.compact .brief aside {font-size:13.5px;columns:2;column-gap:12px;width:68%}
-  .tv #bases :is(.check,.event,.hint,.grid button,.grid small,.grid sup,.head b,.stat small:nth-of-type(2),.stat small:first-child::after),
-  .tv #bases .stat small:first-child::after {font-size:var(--small)}
-  .tv #bases .grid button {gap:4px}
-  .tv #bases .grid .building {width:32px;height:32px}
-  .tv #bases .grid sup {width:22px;line-height:22px}
-  .tv #bases .inner select {font-size:var(--small)}
-  .tv.compact #bases .grid sup {left:auto;right:0;top:0;width:17px;line-height:17px}
-  .tv.compact #bases .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tv.compact #bases .grid button {flex-direction:row;gap:5px;padding:2px;text-align:left}
-  .tv.compact #bases .land {height:58px}
-  .tv.compact #bases .head input {font-size:17px}
+  .tv #mission .options>div {min-height:0;padding-block:6px}
+  .tv.compact .brief aside {font-size:var(--small);columns:2;column-gap:12px;width:68%}
   .tv #bases .row button {font-size:17.4px;padding-block:3px}
   .tv #bases .inner>p {font-size:var(--small)}
   .tv .land .sos {font-size:18px}

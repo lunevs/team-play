@@ -135,16 +135,10 @@ function revealDay(){
  beep(s.day===match.data.session.settings.rounds?[420,535,665,840,1060]:[110,155,310,820,1100,...(s.teams.some(t=>t.event.includes('@@meteorDestroyed@@'))?[90,63,43]:[540,720])]);
  render(true);
 }
-const characters=[
- '<path fill="#ffb22c" d="M23 38L29 59L38 38Z"/><path fill="var(--team,#ff744b)" d="M22 26L8 48L30 40L52 48L38 26Z"/><path fill="white" d="M21 40Q13 18 30 2Q47 18 39 40Z"/><circle cx="30" cy="21" r="6" fill="#66dfff"/>',
- '<path fill="white" d="M16 55V34H44V55H35V46H25V55Z"/><rect fill="white" x="9" y="4" width="42" height="35" rx="16"/><rect x="14" y="11" width="32" height="21" rx="10" fill="#21375b"/><path stroke="#81faff" d="M22 18L30 16"/><path stroke="var(--team,#ff8051)" d="M19 41H41"/>',
- '<path stroke="#ffe96d" d="M30 13V2"/><circle cx="30" cy="4" r="3" fill="#ff8454"/><rect x="4" y="13" width="52" height="36" rx="13" fill="#e8effa"/><rect x="9" y="18" width="42" height="25" rx="10" fill="#172442"/><path stroke="#5efbff" stroke-width="5" d="M20 26V32M40 26V32"/><path stroke="#57efff" fill="none" d="M26 35Q30 39 34 35"/><path fill="#ff9048" d="M19 49H41L36 57H24Z"/>'
-];
-const buildingImage=id=>`<img class="building" src="${id}.webp" alt="" draggable="false">`
-const draw=(n,cls='')=>`<svg class="${cls}" viewBox="0 0 60 60" stroke="#192342" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${characters[n]}</svg>`;
+const sprite=(id,cls='building')=>`<img class="${cls}" src="${id}.webp" alt="" draggable="false">`
 const drone='<svg class="lander" viewBox="0 0 90 46" stroke="#212647" stroke-width="3"><path d="M10 8H80M16 8V20L72 20V8" fill="none"/><rect x="25" y="11" width="40" height="30" rx="8" fill="white"/><path stroke="#ef3542" stroke-width="6" d="M45 16V36M35 26H55"/></svg>';
 const sky=[
- draw(0,'lander'),'<b>🪂</b>','<b>≋ ≋ ≋</b>','<b>◉ )))</b>',draw(0,'lander'),drone,'<b>⚡ ⌬ ⚡</b>',draw(0,'wreck')+'<b class="sos">SOS</b>',draw(0,'depart'),'<b>☄</b>','<b>★</b>'
+ sprite('rocket','lander'),'<b>🪂</b>','<b>≋ ≋ ≋</b>','<b>◉ )))</b>',sprite('rocket','lander'),drone,'<b>⚡ ⌬ ⚡</b>',sprite('rocket','wreck')+'<b class="sos">SOS</b>',sprite('rocket','depart'),'<b>☄</b>','<b>★</b>'
 ];
 function landscape(t,i,p){
  const structures=t.b.concat(p.b||[]).filter(k=>k!=='shield').slice(-10);
@@ -156,8 +150,8 @@ function landscape(t,i,p){
  <path fill="#d76241" d="M0 75Q100 65 225 92T440 60V140H0"/><path fill="#fa8551" d="M0 99Q138 74 220 107T440 85V140H0"/>
  <path stroke="#954044" fill="none" stroke-width="4" d="M14 126H42M332 92h26M200 129h18M66 88h22"/>
  </svg>${sky[game.s.day===match.data.session.settings.rounds?10:illustration(scene(game.s))]}
- <div class="flag">${party.design(match.data,i).badge}</div>${draw(0,'ship')}${draw(1,'person')+`<span class="mood">${t.roll===6?'🤩':t.roll&&t.roll<=2?'😵':t.event?.includes('−')?'😱':'👍'}</span>`}
- ${structures.map((k,j)=>`<div class="unit ${j===structures.length-1?'latest':''} ${j>=t.b.filter(x=>x!=='shield').length?'ghost':''}" style="left:${19+j%5*15+(j>=5?4:0)}%;bottom:${j>=5?3:31}%">${buildingImage(k)}</div>`).join('')}
+ <div class="flag">${party.design(match.data,i).badge}</div>${sprite('rocket','ship')}${sprite('astronaut','person')+`<span class="mood">${t.roll===6?'🤩':t.roll&&t.roll<=2?'😵':t.event?.includes('−')?'😱':'👍'}</span>`}
+ ${structures.map((k,j)=>`<div class="unit ${j===structures.length-1?'latest':''} ${j>=t.b.filter(x=>x!=='shield').length?'ghost':''}" style="left:${21+j%5*14.5+(j>=5?4:0)}%;bottom:${j>=5?3:31}%">${sprite(k)}</div>`).join('')}
  ${t.b.includes('shield')||p.b==='shield'?`<div class="dome ${p.b==='shield'?'ghost':''}"></div>`:''}</div>`;
 }
 const short=['@@solar@@','@@well@@','@@greenhouse@@','@@mine@@','@@dome@@','@@habitatShort@@'];
@@ -196,7 +190,7 @@ function base(t,i,s){
  ${s.day?`<div class="event" title="${esc(t.outcome)}">${t.roll?'🎲 '+t.roll+' '+t.outcome+' · ':t.rescue?t.outcome+' · ':t.outcome==='@@rescueCanceledDueToLow@@'?'@@rescueCanceled@@ · ':''}${t.event}</div>`:''}
  ${end?`<p>${ready(t)?'@@readyToLiveIndependently@@':'@@notEnoughProductionOrResidents@@'}</p>`:`
  <div class="row" style="grid-template-columns:repeat(${rounds[scene(s)][2].length},minmax(0,1fr))">${rounds[scene(s)][2].map((_,c)=>`<button aria-pressed="${p.c===c}" onclick="pick(${i},'c',${c})">${letters[c]}${risk[scene(s)]===c?' ⚄':''}</button>`).join('')}</div>
- <div class="panel"><div class="grid">${buildings.map(([k,title,cost,effect],j)=>`<button title="${title} · ${effectFor(j)}" aria-pressed="${p.b===k}" onclick="pick(${i},'b','${k}')" ${k==='shield'&&t.b.includes(k)?'disabled':''}>${buildingImage(k)}<span>${short[j]}<small>🪙 ${cost}</small></span>${count(t,k)?'<sup>'+count(t,k)+'</sup>':''}</button>`).join('')}</div></div>
+ <div class="panel"><div class="grid">${buildings.map(([k,title,cost,effect],j)=>`<button title="${title} · ${effectFor(j)}" aria-pressed="${p.b===k}" onclick="pick(${i},'b','${k}')" ${k==='shield'&&t.b.includes(k)?'disabled':''}>${sprite(k)}<span>${short[j]}<small>🪙 ${cost}</small></span>${count(t,k)?'<sup>'+count(t,k)+'</sup>':''}</button>`).join('')}</div></div>
  ${!end&&mechanic(scene(s))===8&&p.c===1?`<select aria-label="@@upgradeWhichBuilding@@" onchange="pick(${i},'u',this.value)"><option value="">@@upgradeWhichBuilding@@?</option>${ids.slice(0,4).filter(k=>t.b.includes(k)||k===p.b).map(k=>`<option value="${k}" ${k===p.u?'selected':''}>${short[ids.indexOf(k)]}</option>`).join('')}</select>`:`<div class="hint">${p.b?effectFor(ids.indexOf(p.b)):'@@chooseAnActionAndA@@'}</div>`}
  `}</div></article>`;
 }
@@ -211,7 +205,7 @@ function render(newDay=false){
  $('track').innerHTML=localize(route.map((index,i)=>`<span class="${i<s.day?'done':i===s.day?'now':''}" title="${index==null?'@@dayLabel@@ '+(i+1):rounds[index][0]}">${i+1}</span>`).join(''));
  const winners=s.teams.filter(t=>result.winners.includes(t.id));
  const title=end?(winners.length?'🏆 '+winners.map(t=>teamName(t)).join(' @@and@@ '):'@@noColonyIsSelfSufficient@@'):rounds[r][0];
- $('mission').innerHTML=localize(`<div class="brief">${draw(2,'robot')}<div><h2>${end?'@@finish@@':'@@dayLabel@@ '+(s.day+1)} · ${title}</h2><p>${end?'@@finalScore@@ = @@scoreFormula@@ × 20':rounds[r][1]}</p></div>${warnings(s)}</div>
+ $('mission').innerHTML=localize(`<div class="brief">${sprite('robot','robot')}<div><h2>${end?'@@finish@@':'@@dayLabel@@ '+(s.day+1)} · ${title}</h2><p>${end?'@@finalScore@@ = @@scoreFormula@@ × 20':rounds[r][1]}</p></div>${warnings(s)}</div>
  ${end?'':`<div class="options ${s.day===0?'landing':''}">${rounds[r][2].map((name,j)=>`<div class="${j===risk[r]?'risk':''}"><b><span>${letters[j]}</span> ${name}</b>${j===risk[r]?`<small>🎲 ${chance[r]} · ${ranges[r].map((label,i)=>label+': '+odds[r][i]).join(' · ')}</small>`:`<small>${info[r][j]}</small>`}</div>`).join('')}</div>`}</div>`);
  $('bases').innerHTML=localize(s.teams.map((t,i)=>base(t,i,s)).join(''));
  $('go').hidden=end;$('go').disabled=!canAdvance();
@@ -220,7 +214,7 @@ function render(newDay=false){
 }
 function book(n){
  const s=game.s,h=[...game.past,s];
- $('page').innerHTML=localize(n===1?'<h2>@@buildingCatalog@@</h2>'+buildings.map(([k,name,cost,effect])=>`<p class="item">${buildingImage(k)} ${name} · ${cost} 🪙 · ${effect}</p>`).join(''):n===2?`<h2>@@howToWin@@</h2>
+ $('page').innerHTML=localize(n===1?'<h2>@@buildingCatalog@@</h2>'+buildings.map(([k,name,cost,effect])=>`<p class="item">${sprite(k)} ${name} · ${cost} 🪙 · ${effect}</p>`).join(''):n===2?`<h2>@@howToWin@@</h2>
  <p>@@buildASelfSufficientColony@@.</p>
  <p>@@chooseABOrC@@.</p>
  <p>@@specialProduction@@</p>
@@ -239,7 +233,7 @@ function book(n){
 <style>
 *{box-sizing:border-box}body{margin:0;color:#f8fbff;background:radial-gradient(ellipse at 50% 110%,#632d56,transparent 70%),radial-gradient(#80a5d94d 1px,transparent 1.5px) 0 0/43px 53px,#10132e;font:400 16px/1.23 Arial,sans-serif}main{width:97%;max-width:1700px;margin:auto;padding:14px 0;display:grid;gap:14px}header,footer,nav,#track,.brief,.head,.check,.item{display:flex;align-items:center;gap:10px}header,footer,.check{justify-content:space-between}h1,h2,p{margin:0}h1,h2,.head input,strong,#go{font-weight:700}h1{font-size:32px;letter-spacing:-1px;font-style:italic;text-shadow:0 4px #77466b}em{color:#ff9952}button,input,select{font:inherit;color:inherit}button,select{background:linear-gradient(#364775,#263561);border:2px solid #526292;border-radius:12px;padding:8px 12px;box-shadow:0 3px #090d22;cursor:pointer;font-weight:700}button:hover:enabled{filter:brightness(1.18);transform:translateY(-1px)}button:disabled{opacity:.5;cursor:default}button:active:enabled{transform:translateY(2px)}#track{gap:5px}#track span{display:grid;place-items:center;border-radius:50%;background:#2a3459;color:#a1b5e6;width:29px;height:29px;font-size:14px}#track .now{background:#ff9b52;color:#241733;box-shadow:0 0 0 3px #733c4b}#track .done{background:#23565e;color:#85ffea}
 #mission,dialog{background:#212b50;border:2px solid #475682;border-radius:18px;padding:10px 14px}.robot{width:58px;flex:none}.brief{margin-bottom:8px}.brief p{color:#cbd7fc;font-size:15px}.brief aside{font-size:14px;margin-left:auto;color:#80eeff;background:#10233e;padding:9px 13px;border-radius:14px 14px 14px 2px}.options,.row,.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.options>div{background:#374678;border:2px solid #50649a;border-radius:12px;padding:8px 12px}.options .risk{background:#503647;border-color:#ffb64c}.risk b{color:#ffdb80}.options small,.grid small{display:block;margin-top:3px;font-size:14px}.options small{color:#e0e8ff}
-#bases{display:grid;gap:15px}article{border-radius:20px;border:3px solid var(--team);background:#202848;overflow:hidden;box-shadow:0 5px #070c21}.head{background:var(--team);color:#122345;padding:6px 12px}.head input{flex:1;width:0;font-size:20px;background:none;border:0}.head b{background:#111c3e;color:#ffdb60;border-radius:18px;padding:5px 12px}.badge{font-size:26px}.land{height:clamp(112px,16vh,185px);position:relative;overflow:hidden;background:linear-gradient(#93457a,#ff9774 50%)}.land>*{position:absolute}.terrain{inset:0;width:100%;height:100%}.ship{bottom:11%;left:1%;width:16%;height:73%}.flag{left:18%;bottom:35%;color:#10132e;background:var(--team);border:2px solid #1d2547;padding:0 5px;transform:skewY(-8deg)}.flag:after{content:'';position:absolute;left:-2px;top:100%;height:27px;border-left:3px solid #1d2547}.person{left:13%;height:30%;bottom:2%}.unit{width:16%;height:44%}
+#bases{display:grid;gap:15px}article{border-radius:20px;border:3px solid var(--team);background:#202848;overflow:hidden;box-shadow:0 5px #070c21}.head{background:var(--team);color:#122345;padding:6px 12px}.head input{flex:1;width:0;font-size:20px;background:none;border:0}.head b{background:#111c3e;color:#ffdb60;border-radius:18px;padding:5px 12px}.badge{font-size:26px}.land{height:clamp(112px,16vh,185px);position:relative;overflow:hidden;background:linear-gradient(#93457a,#ff9774 50%)}.land>*{position:absolute}.terrain{inset:0;width:100%;height:100%}.flag{left:13%;bottom:47%;width:7%;max-width:30px;text-align:center;font-size:clamp(10px,1.5vh,15px);line-height:1.1;color:#10132e;background:var(--team);border:2px solid #1d2547;transform:skewY(-8deg)}.flag:after{content:'';position:absolute;left:-2px;top:100%;height:27px;border-left:3px solid #1d2547}.unit{width:16%;height:44%}
 .unit .building{width:100%;height:100%;min-height:0;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 1px #44213288)}.dome{inset:1% 2% 5%;border:3px solid #96fffc;border-radius:60% 60% 10% 10%/100% 100% 10% 10%;background:#20d5ff28;box-shadow:inset 0 8px 18px #4eeaffaa}.ghost{opacity:.52;filter:brightness(1.5)}.land>b,.lander,.depart,.wreck{right:8%;top:3%;height:30%;font-size:28px}.wreck{transform:rotate(120deg);top:21%}.day2:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(170deg,#ffad4b55 0 5px,#ffbc6433 5px 14px)}.day3 b{color:#7affbd;text-shadow:0 0 12px lime}.day9{background:#501c52}.day9 b{color:#fff1a2;text-shadow:-60px -8px #ff9c39,-130px 2px #ff8142}.day6 b{filter:drop-shadow(0 0 10px cyan)}
 .inner{padding:9px;display:grid;gap:8px}.stat{position:relative}.stat.alert{box-shadow:inset 0 0 0 2px #ff5367}.check,.event,.hint{font-size:14px;text-align:center}.check{justify-content:space-around;gap:3px}.check b,.grid small{color:#ffd15e}.event{color:#fff2cd;background:#3a3659;padding:4px;border-radius:8px}.neg{color:#ff939e!important}.pos{color:#81f4c4!important}.hint{color:#cddbf8}.row,.grid{gap:7px}.row button{font-size:19px;padding:5px}.grid .building{object-fit:contain;filter:drop-shadow(0 2px 3px #0004)}.inner [aria-pressed=true]{border-color:var(--team);box-shadow:inset 0 0 0 2px var(--team);background:#101937}.row [aria-pressed=true]{background:var(--team);color:#121938}.row [aria-pressed=true]:before{content:'✓ '}.inner select{width:100%;padding:2px}#go{background:linear-gradient(#ffc054,#ff7629);border-color:#ffcf76;color:#371b2b;box-shadow:0 4px #a13935;font-size:21px;padding:10px 22px}dialog{color:white;width:min(94%,980px);max-height:85vh;padding:22px}dialog::backdrop{background:#080d25cc}.close{float:right}dialog p{margin:12px 0}.item .building{width:64px;height:64px;object-fit:contain;flex:none}.scroll{overflow:auto}table{width:100%;border-collapse:collapse}th,td{border:1px solid #56699a;padding:6px;text-align:center}
 .delta{display:none}.arrival .delta{display:block;position:absolute;left:15%;top:0;padding:4px 7px;border-radius:10px;background:#101634;animation:float 1.8s forwards}.arrival .latest,.arrival .person{animation:build .55s}.arrival .lander,.arrival .land>b,.arrival .wreck,.day0 .lander{animation:land .9s}.arrival .depart{animation:land 1s reverse forwards}.arrival .day2:after{animation:wind 1s}.arrival .robot{animation:build .6s}
@@ -313,7 +307,11 @@ button,select,.brief aside,dialog,.event {background:var(--tile);border:var(--li
 #mission {background:var(--banner);border:2px solid var(--hud-accent);box-shadow:var(--shine);border-radius:15px;padding:9px 11px}
 .brief p,.hint {color:var(--muted)}
 .brief aside {background:var(--night);font-size:14px;line-height:1.22}
-.robot {width:45px}
+.robot {width:45px;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 2px 4px #10243d55)}
+.land>img {object-fit:contain;object-position:center bottom;filter:drop-shadow(0 2px 1px #44213288)}
+.land>img:is(.lander,.depart) {right:5%;height:24%;top:1%}
+.ship {left:0;width:14%;height:79%;bottom:11%}
+.person {left:10.5%;width:10%;height:40%;bottom:3%}
 #track span {background:var(--tile);color:var(--muted);width:20px;height:20px;font-size:12px}
 #track .now {background:var(--cyan);color:var(--screen);box-shadow:var(--shine)}
 #track .done {color:var(--green)}

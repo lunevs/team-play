@@ -29,7 +29,7 @@ for(const {id,entry,cover,banner} of games){
   }
   mkdirSync(folder,{recursive:true})
   const assets=id==='business'?[cover,'city.svg','moves.svg','exchange.css']:[cover]
-  if(id==='mars')assets.push('rocket.webp','astronaut.webp','robot.webp',...game.view.ids.map(key=>key+'.webp'))
+  if(id==='mars')assets.push('rocket.webp','astronaut.webp','robot.webp','terrain.webp','terrain-wide.webp',...game.view.ids.map(key=>key+'.webp'))
   if(id==='island')assets.push('island.css','chart.svg')
   if(id==='easter')assets.push('quiz.css')
   if(banner)assets.push(banner)

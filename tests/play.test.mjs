@@ -11,7 +11,7 @@ import {installLanguage} from '../packages/i18n/play.mjs'
 
 function openGame(id,storage,legacy=false,indexedDB,console){
   const elements={},listeners={}
-  const element=id=>elements[id]??={style:{},add(){},setAttribute(){},showModal(){},append(...nodes){(this.children??=[]).push(...nodes)}}
+  const element=id=>elements[id]??={style:{},classList:{toggle(){}},add(){},setAttribute(){},showModal(){},append(...nodes){(this.children??=[]).push(...nodes)}}
   const context=createContext({
     indexedDB,console,clearInterval(){},setInterval(){},navigator:{languages:['es-MX']},innerWidth:640,addEventListener(type,fn){(listeners[type]??=[]).push(fn)},
     localStorage:{removeItem:k=>storage.delete(k),getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)},
@@ -280,3 +280,49 @@ for(const id of ['mars','fortress','business','island','easter']){
     }
   })
 }
+
+test('olympiad questions start a clock and close unanswered when it runs out',async()=>{
+  modules.easter??=await loadGame('easter')
+  const storage=new Map(),app=openGame('easter',storage)
+  const wait=(seconds,target=app)=>target.run(`position().open.until-=${seconds*1000};render()`)
+  const left=()=>app.run('remaining(position().open)')
+  const scores=()=>app.run('position().teams.map(t=>t.score).join()')
+  app.run('openQuestion(0)')
+  assert.equal(left(),30)
+  wait(29)
+  assert.equal(app.run('match.data.session.turn'),0)
+  app.run('resetClock()')
+  assert.equal(left(),30)
+
+  wait(30)
+  assert.equal(app.run('JSON.stringify(position().played)'),'[{"id":0,"asked":0,"awarded":null}]')
+  assert.equal(scores(),'0,0,0')
+  assert.match(app.element('board').innerHTML,/Tiempo agotado/)
+  app.run('award(1)')
+  assert.equal(scores(),'0,0,0')
+  const restored=openGame('easter',storage)
+  assert.match(restored.element('board').innerHTML,/Tiempo agotado/)
+  assert.equal(restored.run('match.data.session.turn'),1)
+  app.run('returnToBoard();undo()')
+  assert.equal(app.run('match.data.session.turn+"/"+position().open'),'0/null')
+
+  // A new limit applies to the next question without restarting the match.
+  for(const seconds of [45,60]){
+    app.run(`match=party.configure(match,match.data.session.settings,position().teams.map((t,i)=>({name:t.name,color:i,badge:i})),true,false,${seconds});openQuestion(1)`)
+    assert.equal(left(),seconds)
+    app.run('returnToBoard()')
+  }
+  app.run('openQuestion(1);reveal()')
+  wait(600)
+  app.run('award(2)')
+  assert.equal(scores(),'0,0,20')
+
+  for(let id=0;id<15;id++)if(id!==1){
+    app.run(`openQuestion(${id})`)
+    wait(60)
+    if(id===14)assert.match(app.element('board').innerHTML,/Tiempo agotado/)
+    app.run('returnToBoard()')
+  }
+  assert.equal(app.run('match.phase()'),'finished')
+  assert.match(app.element('board').innerHTML,/class="card final"/)
+})

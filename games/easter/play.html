@@ -34,7 +34,8 @@
 <script src="language.js"></script>
 <script>
 const el=id=>document.getElementById(id)
-const {themes,questions}=gameModule.view
+const {themes,questions,timers}=gameModule.view
+const answerTime=()=>match.data.preferences.answerTime??timers[0]
 const position=()=>match.data.session.position
 const name=t=>t.customName?t.name.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('@','&#64;'):t.name
 const active=()=>position().teams.find(t=>t.active)
@@ -67,8 +68,8 @@ function select(id){
 function openQuestion(id){
   const p=position()
   if(p.open||p.played.some(row=>row.id===id)||match.phase()==='finished')return
-  p.open={id,seconds:45,until:0,hint:false,revealed:false}
-  render()
+  p.open={id,hint:false,revealed:false}
+  resetClock()
 }
 function returnToBoard(){
   position().open=null
@@ -88,13 +89,14 @@ function toggleClock(){
   if(card.until){
     card.seconds=remaining(card)
     card.until=0
-  }else if(card.seconds){
+  }else{
     card.until=Date.now()+card.seconds*1000
   }
   render()
 }
 function resetClock(){
-  Object.assign(position().open,{seconds:45,until:0})
+  const seconds=answerTime()
+  Object.assign(position().open,{seconds,until:Date.now()+seconds*1000})
   render()
 }
 function tick(){
@@ -102,19 +104,22 @@ function tick(){
   const seconds=remaining(card)
   el('seconds').textContent=seconds
   el('seconds').classList.toggle('urgent',seconds<=10)
-  if(card.until&&seconds===0){
-    card.until=0
-    card.seconds=0
-    render()
-    if(!match.data.preferences.muted && window.AudioContext){
-      const ctx=new AudioContext(),note=ctx.createOscillator(),gain=ctx.createGain()
-      note.connect(gain).connect(ctx.destination)
-      gain.gain.value=.08
-      note.frequency.value=740
-      note.onended=()=>ctx.close()
-      note.start()
-      note.stop(ctx.currentTime+.3)
-    }
+  if(seconds===0)render()
+}
+// Nobody earned the points in time. Record the question now and keep the answer on screen.
+function expire(){
+  const {id}=position().open
+  position().open.decision=id+'/skip'
+  match.commit()
+  position().open={id,expired:true}
+  if(!match.data.preferences.muted && window.AudioContext){
+    const ctx=new AudioContext(),note=ctx.createOscillator(),gain=ctx.createGain()
+    note.connect(gain).connect(ctx.destination)
+    gain.gain.value=.08
+    note.frequency.value=740
+    note.onended=()=>ctx.close()
+    note.start()
+    note.stop(ctx.currentTime+.3)
   }
 }
 function reveal(){
@@ -132,16 +137,13 @@ function award(recipient){
   render()
 }
 
-function questionScreen(card){
+function questionScreen(card,finished){
   const q=questions[card.id]
-  const timerLabel=card.until?'@@pause@@':card.seconds===45?'@@clock@@':'@@resume@@'
-  const timer=card.seconds
-    ?`<button onclick="toggleClock()">${timerLabel}</button>`
-    :'<strong>@@timeup@@</strong>'
   const hint=q.reference&&!card.hint
     ?'<button onclick="position().open.hint=true;render()">@@hint@@</button>':''
   const controls=`<div class="controls">
-    <b id="seconds">${remaining(card)}</b>${timer}
+    <b id="seconds">${remaining(card)}</b>
+    <button onclick="toggleClock()">${card.until?'@@pause@@':'@@resume@@'}</button>
     <button onclick="resetClock()">@@reset@@</button>${hint}
     <button class="primary" onclick="reveal()">@@reveal@@</button>
   </div>`
@@ -151,19 +153,24 @@ function questionScreen(card){
   const answer=`<div class="answer">
     <strong>${q.suggested?'@@suggested@@':'@@answer@@'}</strong>
     <p>${q.answer}</p>
-  </div>
-  <h3>@@award@@</h3>
+  </div>`
+  const decision=`<h3>@@award@@</h3>
   <div class="controls">${choices}<button onclick="award('skip')">@@skip@@</button></div>`
+  const outcome=`<div class="controls"><strong role="status">@@timeup@@</strong></div>
+  ${answer}
+  <div class="controls"><button class="primary" onclick="returnToBoard()">${finished?'@@finish@@':'@@backBoard@@'}</button></div>`
   return `<article class="card theme${q.theme}">
-    <div class="line"><b>${label(q)}</b><button onclick="returnToBoard()">← @@backBoard@@</button></div>
+    <div class="line"><b>${label(q)}</b>${card.expired?'':'<button onclick="returnToBoard()">← @@backBoard@@</button>'}</div>
     <h2>${q.question}</h2>
-    ${q.reference&&(card.hint||card.revealed)?'<p class="reference">'+q.reference+'</p>':''}
-    ${card.revealed?answer:controls}
+    ${q.reference&&(card.hint||card.revealed||card.expired)?'<p class="reference">'+q.reference+'</p>':''}
+    ${card.expired?outcome:card.revealed?answer+decision:controls}
   </article>`
 }
 function render(){
   if(!match)return
   clearInterval(clock)
+  const current=position().open
+  if(current&&!current.revealed&&!current.expired&&!remaining(current))expire()
   party.paint(match.data)
   const {teams,played,open}=position()
   const {finished,winners}=gameModule.results(match.data.session)
@@ -178,12 +185,12 @@ function render(){
   })
   el('scores').innerHTML=localize(scores.join(''))
   let field
-  if(finished){
+  if(open){
+    field=questionScreen(open,finished)
+  }else if(finished){
     const names=teams.filter(t=>winners.includes(t.id)).map(name).join(' · ')
     field=`<article class="card final"><strong>@@finish@@</strong>
       <h2>${winners.length>1?'@@tie@@':'@@winner@@'} · ${names}</h2></article>`
-  }else if(open){
-    field=questionScreen(open)
   }else{
     field=themes.map((theme,index)=>{
       const tiles=questions.filter(q=>q.theme===index).map(q=>{

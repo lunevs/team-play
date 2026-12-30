@@ -149,6 +149,7 @@ export function partyControls(){
       const opts=values=>values.map((value,i)=>'<option value="'+i+'">'+value+'</option>').join('')
       const range=({min,max})=>Array.from({length:max-min+1},(_,i)=>'<option>'+(min+i)+'</option>').join('')
       const labels=localize('@@palette@@').split(',')
+      const timers=gameModule.view.timers
       dialog.innerHTML=localize(`
         <form>
           <div class="setup-row"><h2 id="setup-title">@@partySetup@@</h2><button type="button" class="cancel" aria-label="@@close@@">×</button></div>
@@ -156,6 +157,7 @@ export function partyControls(){
             <label>@@teamCount@@ <select name="count">${range(limits.teams)}</select></label>
             <label>@@roundCount@@ <select name="rounds">${range(limits.rounds)}</select></label>
             <label><input type="checkbox" name="sound"> @@soundLabel@@</label>
+            ${timers?`<label>@@answerTime@@ <select name="timer">${timers.map(n=>`<option value="${n}">${n} @@secondsShort@@</option>`).join('')}</select></label>`:''}
           </div>
           <div class="roster">${Array.from({length:limits.teams.max},(_,i)=>`
             <div class="profile">
@@ -172,11 +174,12 @@ export function partyControls(){
         </form>`)
       const form=dialog.querySelector('form')
       addThemeControl(form)
-      const {count,rounds,sound}=form.elements
+      const {count,rounds,sound,timer}=form.elements
       count.value=settings.teams
       rounds.value=settings.rounds
       if(limits.rounds.min===limits.rounds.max)rounds.parentElement.hidden=true
       sound.checked=!(preferences.muted??preferences.mute)
+      if(timers)timer.value=preferences.answerTime??timers[0]
       const rows=[...form.querySelectorAll('.profile')]
       const defaults=gameModule.view.names
       rows.forEach((row,i)=>{
@@ -207,7 +210,7 @@ export function partyControls(){
           const customName=!!value && (value!==localize(defaults[i]) || !!position.teams[i]?.customName)
           return {name:customName?value:defaults[i],customName,badge:Number(icon.value),color:Number(color.value)}
         })
-        update({teams:profiles.length,rounds:Number(rounds.value)},profiles,!sound.checked,replace)
+        update({teams:profiles.length,rounds:Number(rounds.value)},profiles,!sound.checked,replace,timers&&Number(timer.value))
         dialog.close()
       }
       count.onchange=rounds.onchange=refresh
@@ -223,10 +226,11 @@ export function partyControls(){
       if(fresh)open()
     }
   }
-  function configure(match,settings,profiles,muted,replace){
+  function configure(match,settings,profiles,muted,replace,answerTime){
     if(replace)match=createMatch(gameModule,{settings})
     const {preferences,session,journal}=match.data
     preferences.muted=muted
+    if(answerTime)preferences.answerTime=answerTime
     preferences.design=profiles.map(({color,badge})=>({color,badge}))
     for(const pos of [session.position,...journal.map(entry=>entry.before)]){
       pos.teams.forEach((team,i)=>{

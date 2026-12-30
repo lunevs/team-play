@@ -41,5 +41,7 @@
   "screenDenied": "La pantalla completa no está disponible aquí. Prueba la opción del menú del navegador.",
   "gameTheme": "Tema del juego",
   "darkTheme": "Oscuro",
-  "lightTheme": "Claro"
+  "lightTheme": "Claro",
+  "answerTime": "Tiempo por pregunta",
+  "secondsShort": "s"
 }

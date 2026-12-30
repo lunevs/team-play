@@ -154,6 +154,7 @@ button:disabled {cursor:default}
 .primary,#party-setup .accept {background:linear-gradient(#ffe5a4,#f4bc5d);color:#3b230b;border-color:#ffdf94}
 #seconds {color:var(--gold);font-size:36px;min-width:2ch;font-variant-numeric:tabular-nums}
 #seconds.urgent,.controls strong {color:var(--error)}
+.controls strong {font-size:clamp(20px,2.2vw,28px)}
 .answer {padding:16px;border-radius:16px;background:var(--page);font-size:clamp(19px,2vw,26px)}
 .answer strong {color:var(--accent);font-size:17px}
 .answer p {margin-top:5px}

@@ -41,5 +41,7 @@
   "screenDenied": "Full screen is unavailable here. Try the full screen option in your browser menu.",
   "gameTheme": "Game theme",
   "darkTheme": "Dark",
-  "lightTheme": "Light"
+  "lightTheme": "Light",
+  "answerTime": "Time per question",
+  "secondsShort": "s"
 }

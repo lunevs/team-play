@@ -49,6 +49,6 @@ export function createRules(){
     commands:p=>p.open?.decision?[{teamId:p.teams.find(t=>t.active).id,action:p.open.decision}]:[],
     active:t=>t.active,eligible:()=>true,finished:()=>false,conflict:()=>null,
     score:t=>t.score,
-    view:{names,themes,questions}
+    view:{names,themes,questions,timers:[30,45,60]}
   }
 }
